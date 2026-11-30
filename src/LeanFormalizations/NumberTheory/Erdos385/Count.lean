@@ -137,7 +137,7 @@ theorem bad_subset (X y : ℕ) :
           ((range (X + 1)).filter (fun m => m.Prime ∧ (m + (p - 1)).Prime)).image (· + p))) := by
   rintro n ⟨hX, h5, hb⟩
   simp only [coe_union, coe_biUnion, coe_image, coe_filter, mem_range, Set.mem_union,
-    Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image, mem_coe, Nat.mem_primesLE]
+    Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_image, mem_coe, Nat.mem_primesLE]
   by_cases hy : n < y + 2
   · exact Or.inl (Or.inl hy)
   rcases primorial_dvd_or_exists_prime_pair_of_bad (y := y) h5 hb (by omega) with hd | ⟨p, hp, hp3, hpy, hq⟩
@@ -161,9 +161,9 @@ theorem card_prime_pair_le (CB : ℝ)
       ≤ ({n : ℕ | n ≤ X ∧ n.Prime ∧ (n + (p - 1)).Prime}.ncard) := by
     refine (card_image_le).trans ?_
     rw [← Set.ncard_coe_finset]
-    apply Set.ncard_le_ncard _ ((Set.finite_Iic X).subset fun n hn => hn.1)
+    apply Set.ncard_le_ncard _ ((Set.finite_Iic X).subset fun n hn => by exact hn.1)
     intro m hm
-    simp only [coe_filter, mem_range, Set.mem_setOf_eq] at hm
+    simp only [coe_filter, mem_range, Set.mem_ofPred_eq] at hm
     exact ⟨by omega, hm.2⟩
   have hb := hCB X (p - 1) hX (by omega)
   have hdp := hdt (p - 1) (by omega)

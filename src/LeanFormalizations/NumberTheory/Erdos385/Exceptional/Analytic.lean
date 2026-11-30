@@ -41,7 +41,7 @@ theorem primorial_le_mul_prod_sub_one (y : ℕ) (hy : 1 ≤ y) :
   have hle : ∏ k ∈ Icc 2 y, (1 - 1 / (k : ℝ)) ≤ ∏ p ∈ ps y, (1 - 1 / (p : ℝ)) := by
     rw [← prod_sdiff hsub]
     have h1 : ∏ k ∈ Icc 2 y \ ps y, (1 - 1 / (k : ℝ)) ≤ 1 := by
-      apply prod_le_one
+      apply prod_le_one₀
       · intro k hk
         have : (2 : ℝ) ≤ k := by exact_mod_cast (mem_Icc.1 (mem_sdiff.1 hk).1).1
         rw [sub_nonneg, div_le_one (by linarith)]; linarith

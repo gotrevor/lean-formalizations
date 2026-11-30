@@ -23,6 +23,8 @@ import LeanFormalizations.GeometricMeasureTheory.Kakeya2D.Tube
 
 open Set MeasureTheory Metric
 
+noncomputable section
+
 namespace LeanFormalizations.Kakeya2D
 
 /-- The closed **δ-neighbourhood** of a set `S` in the plane (`Sδ`). The δ-discretization lives
@@ -57,3 +59,5 @@ theorem exists_tube_subset_thickening {S : Set Plane} (h : IsKakeya S) {δ : ℝ
   exact ⟨a, tube_subset_thickening ha⟩
 
 end LeanFormalizations.Kakeya2D
+
+end

@@ -72,7 +72,7 @@ theorem isIntegral_of_aroots_trace (hL : Stephan2026CZLemma4) {α : ℝ}
   haveI : FiniteDimensional ℚ ℚ⟮a⟯ := adjoin.finiteDimensional hintC
   have key := hL halgC hS (q := fun _ ↦ q) (fun n _ ↦ hq) ?_ ?_
   · rw [ha] at key
-    exact (isIntegral_algebraMap_iff (R := ℤ) hinjRC).mp key
+    exact (isIntegral_algebraMap_iff (R := ℤ)).mp key
   · exact (tendsto_const_div_atTop_nhds_zero_nat (Real.log q)).mono_left inf_le_left
   · intro n hn
     obtain ⟨t, ht0, ht⟩ := htr n hn

@@ -601,7 +601,7 @@ theorem factorization_prod_primes {n : ℕ} (p : Fin n → Nat.Primes)
   · intro i _ hij
     rw [Nat.Prime.factorization_pow (p := (p i : ℕ)) (hp := (p i).2)]
     simp only [Finsupp.single_apply]
-    exact if_neg (fun h => hij (hp (Subtype.ext h)))
+    exact ite_eq_right (fun h => hij (hp (Subtype.ext h)))
   · simp
 
 open Real in
@@ -747,11 +747,11 @@ theorem eq_zero_of_algebraicIndependent_linear {R A : Type} [CommRing R] [CommRi
     exact hrel
   have hP0 : P = 0 := h (by simpa using haev)
   constructor
-  · have := congrArg (fun p => MvPolynomial.coeff 0 p) hP0
+  · have := congrArg (fun p => p.coeff 0) hP0
     simpa [hP, MvPolynomial.coeff_C, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul,
       MvPolynomial.coeff_X'] using this
   · intro i
-    have := congrArg (fun p => MvPolynomial.coeff (Finsupp.single i 1) p) hP0
+    have := congrArg (fun p => p.coeff (Finsupp.single i 1)) hP0
     simpa [hP, MvPolynomial.coeff_C, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul,
       MvPolynomial.coeff_X', Finsupp.single_eq_single_iff, eq_comm] using this
 

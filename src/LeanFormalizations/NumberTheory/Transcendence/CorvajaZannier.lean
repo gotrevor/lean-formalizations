@@ -525,7 +525,7 @@ theorem iSup_le_prod_max_one {ι : Type*} [Fintype ι] [Nonempty ι] (f : ι →
   rw [← Finset.prod_erase_mul Finset.univ (fun j ↦ max (f j) 1) (Finset.mem_univ i)]
   refine le_mul_of_one_le_left (le_trans zero_le_one (h1 i)) ?_
   calc (1 : ℝ) = ∏ _j ∈ Finset.univ.erase i, (1 : ℝ) := by rw [Finset.prod_const_one]
-    _ ≤ _ := Finset.prod_le_prod (fun j _ ↦ zero_le_one) (fun j _ ↦ h1 j)
+    _ ≤ _ := Finset.prod_le_prod₀ (fun j _ ↦ zero_le_one) (fun j _ ↦ h1 j)
 
 /-- For an `S`-unit the `mulHeight₁` product over finite places collapses to `Sfin`. -/
 theorem mulHeight₁_eq_prod_S {Sfin : Finset (FinitePlace K)} {u : K} (hu : IsSUnit Sfin u) :
@@ -557,9 +557,9 @@ theorem mulHeight_le_prod_mulHeight₁ {ι : Type*} [Fintype ι] [Nonempty ι]
   have hnn : ∀ (v : AbsoluteValue K ℝ), (⨆ i, v (x i)) ≤ ∏ i, max (v (x i)) 1 := fun v ↦
     iSup_le_prod_max_one _ fun i ↦ v.nonneg _
   refine mul_le_mul ?_ ?_ ?_ ?_
-  · exact Finset.prod_le_prod (fun v _ ↦ pow_nonneg (le_of_lt (iSup_pos_of_isSUnit hx v.1)) _)
+  · exact Finset.prod_le_prod₀ (fun v _ ↦ pow_nonneg (le_of_lt (iSup_pos_of_isSUnit hx v.1)) _)
       (fun v _ ↦ pow_le_pow_left₀ (le_of_lt (iSup_pos_of_isSUnit hx v.1)) (hnn v.1) _)
-  · exact Finset.prod_le_prod (fun v _ ↦ le_of_lt (iSup_pos_of_isSUnit hx v.1))
+  · exact Finset.prod_le_prod₀ (fun v _ ↦ le_of_lt (iSup_pos_of_isSUnit hx v.1))
       (fun v _ ↦ hnn v.1)
   · exact Finset.prod_nonneg fun v _ ↦ le_of_lt (iSup_pos_of_isSUnit hx v.1)
   · exact Finset.prod_nonneg fun v _ ↦ pow_nonneg
@@ -754,7 +754,7 @@ theorem prod_S_int_mul_sUnit_le {Sfin : Finset (FinitePlace K)} (q : ℤ) {u : K
   rw [hsplit, prod_places_eq_one_of_isSUnit hu, mul_one]
   have hfin : (∏ v ∈ Sfin, v ((q : K))) ≤ 1 := by
     calc (∏ v ∈ Sfin, v ((q : K))) ≤ ∏ _v ∈ Sfin, (1 : ℝ) :=
-          Finset.prod_le_prod (fun v _ ↦ v.1.nonneg _) (fun v _ ↦ finitePlace_intCast_le_one v q)
+          Finset.prod_le_prod₀ (fun v _ ↦ v.1.nonneg _) (fun v _ ↦ finitePlace_intCast_le_one v q)
       _ = 1 := Finset.prod_const_one
   have hinf : (∏ v : InfinitePlace K, v ((q : K)) ^ v.mult) = (|q| : ℝ) ^ Module.finrank ℚ K := by
     have hq : ∀ v : InfinitePlace K, v ((q : K)) = (|q| : ℝ) := by

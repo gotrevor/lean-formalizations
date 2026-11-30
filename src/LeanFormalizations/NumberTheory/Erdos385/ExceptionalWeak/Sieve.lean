@@ -142,7 +142,7 @@ theorem sieve_count_weak {C : ℝ} (h1 : LSWith C) {X y Q R j : ℕ} (s : ℕ) (
     refine mul_le_mul hfirst ?_ ?_ (le_trans hnn hfirst)
     · have hc := (mem_powersetCard.1 hT).2
       rw [← hc, ← prod_const]
-      refine prod_le_prod (fun _ _ => by positivity) fun q hq => ?_
+      refine prod_le_prod₀ (fun _ _ => by positivity) fun q hq => ?_
       obtain ⟨hqp, hyq, hqR⟩ := hpool q ((mem_powersetCard.1 hT).1 hq)
       have hqps : q ∉ ps y := by
         intro h; have := mem_range.1 (mem_filter.1 h).1; omega

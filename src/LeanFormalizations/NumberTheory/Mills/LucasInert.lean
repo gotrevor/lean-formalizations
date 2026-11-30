@@ -166,7 +166,7 @@ theorem lucasU_frobenius_inert {P Q : ℤ} {c : ℕ} (hc : c.Prime)
     · exfalso
       have hne : (C a * X + C b : (ZMod c)[X]) ≠ 0 := by
         intro h0
-        have h1 := congrArg (fun r => Polynomial.coeff r 1) h0
+        have h1 := congrArg (fun r => r.coeff 1) h0
         simp at h1
         exact ha h1
       have h2 := Polynomial.natDegree_le_of_dvd hdvd hne

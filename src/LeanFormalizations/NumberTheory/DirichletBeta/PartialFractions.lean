@@ -88,7 +88,7 @@ lemma Rep.mono {n σ : ℕ} {f : ℚ → ℚ} (hf : Rep n σ f) : Rep n (σ + 1)
   · by_cases h : i < σ
     · obtain ⟨z, hz⟩ := ha i (mem_range.2 h) k hk
       refine ⟨Nat.lcmUpto n * z, ?_⟩
-      simp only [h, if_true]
+      simp only [h, ite_true]
       rw [Nat.add_sub_cancel, show σ - i = (σ - 1 - i) + 1 by omega, pow_succ]
       push_cast
       rw [← hz]; ring
@@ -97,7 +97,7 @@ lemma Rep.mono {n σ : ℕ} {f : ℚ → ℚ} (hf : Rep n σ f) : Rep n (σ + 1)
     simp only [pfSum]
     refine sum_congr rfl fun k _ => ?_
     rw [sum_range_succ]
-    simp only [lt_self_iff_false, if_false, zero_div, add_zero]
+    simp only [lt_self_iff_false, ite_false, zero_div, add_zero]
     refine sum_congr rfl fun i hi => ?_
     simp [mem_range.1 hi]
 

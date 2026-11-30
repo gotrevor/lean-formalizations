@@ -128,14 +128,14 @@ theorem sieve_count (h1 : ArithLargeSieve) {X y Q R j : ℕ} (s : ℕ) (A pool :
       refine prod_congr rfl fun p hp => ?_
       have hp' := (mem_filter.1 hp).2
       simp only [hΩ]
-      rw [if_pos hp, card_erase_of_mem (by simp [Nat.mod_lt _ hp'.pos]), card_range]
+      rw [ite_eq_left hp, card_erase_of_mem (by simp [Nat.mod_lt _ hp'.pos]), card_range]
       have : (1 : ℕ) ≤ p := hp'.one_lt.le
       push_cast [this]
       ring_nf
     refine mul_le_mul hfirst ?_ ?_ (le_trans hnn hfirst)
     · have hc := (mem_powersetCard.1 hT).2
       rw [← hc, ← prod_const]
-      refine prod_le_prod (fun _ _ => by positivity) fun q hq => ?_
+      refine prod_le_prod₀ (fun _ _ => by positivity) fun q hq => ?_
       obtain ⟨hqp, hyq, hqR⟩ := hpool q ((mem_powersetCard.1 hT).1 hq)
       have hqps : q ∉ ps y := by
         intro h; have := mem_range.1 (mem_filter.1 h).1; omega

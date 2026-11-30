@@ -42,7 +42,7 @@ theorem two_le_pw_add (m n : ℕ) (h : m % 2 = n % 2) : 2 ≤ pw m + pw n := by
 /-- The Graeffe identity for the small-conjugate symmetric functions along `N = 2^j`. -/
 theorem eSmall_graeffe (β : ℝ) (n j : ℕ) :
     (-1 : ℂ) ^ n * eSmall β n (2 ^ (j + 1))
-      = ∑ p ∈ Finset.antidiagonal (2 * n),
+      = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal (2 * n),
           (-1) ^ p.1 * eSmall β p.1 (2 ^ j) * eSmall β p.2 (2 ^ j) := by
   have hmap : (otherConj β).map (· ^ 2 ^ (j + 1))
       = ((otherConj β).map (· ^ 2 ^ j)).map (· ^ 2) := by
@@ -56,16 +56,16 @@ theorem eSmall_graeffe (β : ℝ) (n j : ℕ) :
 theorem eSmall_graeffe_isolate (β : ℝ) {k : ℕ} (hk : 1 ≤ k) (j : ℕ) :
     2 * eSmall β (2 * k) (2 ^ j)
       = (-1 : ℂ) ^ k * eSmall β k (2 ^ (j + 1))
-        - ∑ p ∈ {p ∈ Finset.antidiagonal (2 * k) | p.1 ≠ 0 ∧ p.2 ≠ 0},
+        - ∑ p ∈ {p ∈ Finset.HasAntidiagonal.antidiagonal (2 * k) | p.1 ≠ 0 ∧ p.2 ≠ 0},
             (-1) ^ p.1 * eSmall β p.1 (2 ^ j) * eSmall β p.2 (2 ^ j) := by
   classical
-  have hsplit := Finset.sum_filter_add_sum_filter_not (Finset.antidiagonal (2 * k))
+  have hsplit := Finset.sum_filter_add_sum_filter_not (Finset.HasAntidiagonal.antidiagonal (2 * k))
     (fun p : ℕ × ℕ => p.1 ≠ 0 ∧ p.2 ≠ 0)
     (fun p => (-1 : ℂ) ^ p.1 * eSmall β p.1 (2 ^ j) * eSmall β p.2 (2 ^ j))
-  have hset : {p ∈ Finset.antidiagonal (2 * k) | ¬(p.1 ≠ 0 ∧ p.2 ≠ 0)}
+  have hset : {p ∈ Finset.HasAntidiagonal.antidiagonal (2 * k) | ¬(p.1 ≠ 0 ∧ p.2 ≠ 0)}
       = {((0 : ℕ), 2 * k), (2 * k, (0 : ℕ))} := by
     ext p
-    simp only [Finset.mem_filter, Finset.mem_antidiagonal, Finset.mem_insert,
+    simp only [Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal, Finset.mem_insert,
       Finset.mem_singleton, not_and_or, not_not, Prod.ext_iff]
     constructor
     · rintro ⟨hsum, h0 | h0⟩ <;> omega
@@ -166,15 +166,15 @@ theorem weight_bound (hβ : IsPisot β) {U : ℝ} {J₀ : ℕ}
               _ ≤ C * qq β j ^ 2 :=
                   mul_le_mul_of_nonneg_left (qq_pow_le hβ1 (by have := pw_pos k; omega)) hC0
           -- bound the sum
-          have hterm2 : ‖∑ p ∈ {p ∈ Finset.antidiagonal (2 * k) | p.1 ≠ 0 ∧ p.2 ≠ 0},
+          have hterm2 : ‖∑ p ∈ {p ∈ Finset.HasAntidiagonal.antidiagonal (2 * k) | p.1 ≠ 0 ∧ p.2 ≠ 0},
               (-1 : ℂ) ^ p.1 * eSmall β p.1 (2 ^ j) * eSmall β p.2 (2 ^ j)‖
               ≤ (2 * k + 1) * (C ^ 2 * qq β j ^ 2) := by
             refine le_trans (norm_sum_le _ _) ?_
-            have hb : ∀ p ∈ {p ∈ Finset.antidiagonal (2 * k) | p.1 ≠ 0 ∧ p.2 ≠ 0},
+            have hb : ∀ p ∈ {p ∈ Finset.HasAntidiagonal.antidiagonal (2 * k) | p.1 ≠ 0 ∧ p.2 ≠ 0},
                 ‖(-1 : ℂ) ^ p.1 * eSmall β p.1 (2 ^ j) * eSmall β p.2 (2 ^ j)‖
                   ≤ C ^ 2 * qq β j ^ 2 := by
               intro p hp
-              rw [Finset.mem_filter, Finset.mem_antidiagonal] at hp
+              rw [Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal] at hp
               obtain ⟨hsum, hp1, hp2⟩ := hp
               have h1 : ‖eSmall β p.1 (2 ^ j)‖ ≤ C * qq β j ^ pw p.1 :=
                 hJ p.1 (by omega) (by omega) j hj
@@ -191,15 +191,15 @@ theorem weight_bound (hβ : IsPisot β) {U : ℝ} {J₀ : ℕ}
                 _ = C ^ 2 * qq β j ^ (pw p.1 + pw p.2) := by rw [pow_add]; ring
                 _ ≤ C ^ 2 * qq β j ^ 2 :=
                     mul_le_mul_of_nonneg_left hple (by positivity)
-            calc ∑ p ∈ {p ∈ Finset.antidiagonal (2 * k) | p.1 ≠ 0 ∧ p.2 ≠ 0},
+            calc ∑ p ∈ {p ∈ Finset.HasAntidiagonal.antidiagonal (2 * k) | p.1 ≠ 0 ∧ p.2 ≠ 0},
                   ‖(-1 : ℂ) ^ p.1 * eSmall β p.1 (2 ^ j) * eSmall β p.2 (2 ^ j)‖
-                ≤ ∑ _p ∈ {p ∈ Finset.antidiagonal (2 * k) | p.1 ≠ 0 ∧ p.2 ≠ 0},
+                ≤ ∑ _p ∈ {p ∈ Finset.HasAntidiagonal.antidiagonal (2 * k) | p.1 ≠ 0 ∧ p.2 ≠ 0},
                     C ^ 2 * qq β j ^ 2 := Finset.sum_le_sum hb
-              _ = ({p ∈ Finset.antidiagonal (2 * k) | p.1 ≠ 0 ∧ p.2 ≠ 0}.card : ℝ)
+              _ = ({p ∈ Finset.HasAntidiagonal.antidiagonal (2 * k) | p.1 ≠ 0 ∧ p.2 ≠ 0}.card : ℝ)
                     * (C ^ 2 * qq β j ^ 2) := by rw [Finset.sum_const, nsmul_eq_mul]
               _ ≤ (2 * k + 1) * (C ^ 2 * qq β j ^ 2) := by
                   refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-                  have := Finset.card_filter_le (Finset.antidiagonal (2 * k))
+                  have := Finset.card_filter_le (Finset.HasAntidiagonal.antidiagonal (2 * k))
                     (fun p : ℕ × ℕ => p.1 ≠ 0 ∧ p.2 ≠ 0)
                   rw [Finset.Nat.card_antidiagonal] at this
                   exact_mod_cast this

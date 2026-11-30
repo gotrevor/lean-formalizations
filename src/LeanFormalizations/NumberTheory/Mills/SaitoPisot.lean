@@ -162,7 +162,7 @@ theorem rootPowSum_mem_int {β : ℝ} (hint : IsIntegral ℤ β) (n : ℕ) :
   have hgmap : algebraMap ℚ⟮β⟯ ℝ g = β := IntermediateField.AdjoinSimple.algebraMap_gen ℚ β
   -- `gⁿ` is an algebraic integer, so its trace is a rational integer
   have hgint : IsIntegral ℤ g := by
-    rw [← isIntegral_algebraMap_iff (R := ℤ) hinj, hgmap]; exact hint
+    rw [← isIntegral_algebraMap_iff (R := ℤ) (B := ℝ), hgmap]; exact hint
   have htr : IsIntegral ℤ (Algebra.trace ℚ ℚ⟮β⟯ (g ^ n)) :=
     Algebra.isIntegral_trace (hgint.pow n)
   obtain ⟨t, ht⟩ := IsIntegrallyClosed.isIntegral_iff.1 htr
@@ -324,7 +324,7 @@ theorem pisot_two_le_natDegree {β : ℝ} (hβ : IsPisot β) (hnotint : ∀ t : 
   rw [minpoly.two_le_natDegree_iff halg]
   rintro ⟨q, rfl⟩
   have hqint : IsIntegral ℤ q := by
-    rwa [isIntegral_algebraMap_iff (R := ℤ) (algebraMap ℚ ℝ).injective] at hint
+    rwa [isIntegral_algebraMap_iff (R := ℤ)] at hint
   obtain ⟨t, ht⟩ := IsIntegrallyClosed.isIntegral_iff.1 hqint
   exact hnotint t (by rw [← ht]; simp)
 

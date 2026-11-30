@@ -101,7 +101,7 @@ theorem class_count {C : ℝ} (h1 : LSWith C) (hC : 0 ≤ C) {X y Y Q R : ℕ} (
       _ ≤ ∑ n ∈ S, ∏ a ∈ A, (∑ p ∈ Pa a, u n a p + v n a) := by
           refine sum_le_sum fun n hn => ?_
           obtain ⟨hnI, hns, hnRY, hn5, hb⟩ := mem_filter.1 hn
-          refine Finset.one_le_prod fun a ha => ?_
+          refine Finset.one_le_prod₀ fun a ha => ?_
           obtain ⟨ha1, haY⟩ := hA1 a ha
           have hcop : ∀ p, p.Prime → p ≤ y → n % p ≠ a % p := fun p hp hpy => by
             rw [hmodp n hns p hp hpy]; exact hAy a ha p hp hpy

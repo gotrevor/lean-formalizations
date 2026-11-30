@@ -207,7 +207,7 @@ theorem coeff_dvd_of_aeval_dvd (B : Matrix (Fin d) (Fin d) ℤ) {c : ℕ} (hc : 
         refine eq_zero_of_aeval_mapMatrix_eq_zero B hc hirr ?_ hmap
         exact lt_of_le_of_lt (Polynomial.natDegree_map_le) hdeg
       intro i
-      have := congrArg (fun p => Polynomial.coeff p i) hz
+      have := congrArg (fun p => p.coeff i) hz
       simp only [Polynomial.coeff_map, Polynomial.coeff_zero, eq_intCast] at this
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 this
     obtain ⟨r₁, hr₁⟩ := (Polynomial.C_dvd_iff_dvd_coeff (c : ℤ) r).2 h1
@@ -426,7 +426,7 @@ theorem root_pow_frobenius_injOn {c : ℕ} [Fact c.Prime] {f : (ZMod c)[X]} (hm 
         rw [Polynomial.natDegree_X_pow, Polynomial.natDegree_X]; omega
       rw [hP, Polynomial.natDegree_sub_eq_left_of_natDegree_lt hXd, Polynomial.natDegree_X_pow]
     have hPne : P ≠ 0 := fun h => by
-      have := congrArg (fun q => Polynomial.coeff q (c ^ m)) h
+      have := congrArg (fun q => q.coeff (c ^ m)) h
       simp [hP, Polynomial.coeff_X, show (1 : ℕ) ≠ c ^ m by omega] at this
     have hsub : (Finset.univ : Finset K) ⊆ P.roots.toFinset := by
       intro z _
@@ -567,7 +567,7 @@ theorem orbit_sum_poly (A : Matrix (Fin d) (Fin d) ℤ) {c : ℕ} (hc : c.Prime)
     have hcoeff : ∀ i, (c : ZMod (c ^ (n + 1))) ∣ (p - gb * q).coeff i := by
       intro i
       refine dvd_of_castHom_eq_zero hcd ?_
-      have hcc := congrArg (fun r => Polynomial.coeff r i) hzero
+      have hcc := congrArg (fun r => r.coeff i) hzero
       simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at hcc
       exact hcc
     obtain ⟨s, hs⟩ := (Polynomial.C_dvd_iff_dvd_coeff (c : ZMod (c ^ (n + 1))) _).2 hcoeff

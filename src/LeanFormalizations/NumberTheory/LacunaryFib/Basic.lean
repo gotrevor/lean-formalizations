@@ -157,7 +157,7 @@ theorem doubling_tail_algebraic (a : ℕ) (ha : 0 < a) :
 
 theorem v2_eq_iff {x a : ℕ} (hx : x ≠ 0) :
     padicValNat 2 x = a ↔ 2 ^ a ∣ x ∧ ¬ 2 ^ (a + 1) ∣ x := by
-  rw [padicValNat_dvd_iff_le hx, padicValNat_dvd_iff_le hx]; omega
+  rw [Nat.padicValNat_def, multiplicity_dvd_iff_le hx, multiplicity_dvd_iff_le hx]; omega
 
 /-- For `K ⊆ [0, N)`, the period `2^N` preserves membership of `v₂`. -/
 theorem v2_add_pow_mem_iff {K : Set ℕ} {N : ℕ} (hK : ∀ k ∈ K, k < N) {m : ℕ} (hm : 0 < m) :
@@ -172,9 +172,9 @@ theorem v2_add_pow_mem_iff {K : Set ℕ} {N : ℕ} (hK : ∀ k ∈ K, k < N) {m 
         (dvd_refl _)), fun h => h2 ((Nat.dvd_add_left hd).1 h)⟩
     rw [this]
   · push Not at hv
-    have h1 : 2 ^ N ∣ m := (padicValNat_dvd_iff_le hm').2 hv
-    have h2 : N ≤ padicValNat 2 (m + 2 ^ N) :=
-      (padicValNat_dvd_iff_le hmN).1 (dvd_add h1 dvd_rfl)
+    have h1 : 2 ^ N ∣ m := (multiplicity_dvd_iff_le hm').2 (by rwa [← Nat.padicValNat_def])
+    have h2 : N ≤ padicValNat 2 (m + 2 ^ N) := by
+      rw [Nat.padicValNat_def]; exact (multiplicity_dvd_iff_le hmN).1 (dvd_add h1 dvd_rfl)
     exact ⟨fun h => absurd (hK _ h) (by omega), fun h => absurd (hK _ h) (by omega)⟩
 
 /-- **Node D (believed ~99%): which `2`-adic supports are periodic.**  If `K` is finite with
@@ -270,7 +270,7 @@ theorem restricted_sum_eq_tiling (K : Set ℕ) (hK : ∀ k ∈ K, 1 ≤ k) :
   have hcomp : g ∘ e = fun p => x ^ ((2 * p.2 + 1) * 2 ^ (p.1 : ℕ)) := by
     ext ⟨⟨k, hk⟩, j⟩
     simp only [Function.comp, hg, he]
-    rw [if_pos ⟨by positivity, by rw [v2_two_pow_mul_odd]; exact hk⟩]
+    rw [ite_eq_left ⟨by positivity, by rw [v2_two_pow_mul_odd]; exact hk⟩]
   have hsum : HasSum (fun p : K × ℕ => √5 * x ^ ((2 * p.2 + 1) * 2 ^ (p.1 : ℕ))) (√5 * ∑' m, g m) := by
     refine HasSum.mul_left _ ?_
     rw [← hcomp, he_inj.hasSum_iff hrange]; exact hgs.hasSum

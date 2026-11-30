@@ -54,7 +54,7 @@ theorem genPoly_coeff (s : Multiset R) (k : ℕ) :
   | empty =>
       match k with
       | 0 => simp [Multiset.esymm_zero']
-      | (n + 1) => simp [Multiset.esymm, coeff_one]
+      | (n + 1) => simp [Multiset.esymm, coeff_one, Multiset.powersetCard_zero_right]
   | cons a s ih =>
       rw [genPoly_cons, sub_mul, one_mul, coeff_sub]
       match k with
@@ -82,7 +82,7 @@ theorem expand_genPoly_map_sq (s : Multiset R) :
 /-- **The Graeffe identity**: `(−1)^k eₖ(s²) = Σ_{i+j=2k} (−1)^i eᵢ(s) e_j(s)`. -/
 theorem esymm_map_sq (s : Multiset R) (k : ℕ) :
     (-1 : R) ^ k * (s.map (· ^ 2)).esymm k
-      = ∑ p ∈ Finset.antidiagonal (2 * k), (-1) ^ p.1 * s.esymm p.1 * s.esymm p.2 := by
+      = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal (2 * k), (-1) ^ p.1 * s.esymm p.1 * s.esymm p.2 := by
   have h1 : (genPoly (s.map (· ^ 2))).coeff k
       = ((expand R 2) (genPoly (s.map (· ^ 2)))).coeff (2 * k) := by
     rw [coeff_expand_mul' (by norm_num)]

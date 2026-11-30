@@ -42,7 +42,8 @@ lemma fourierInv_gauss_mul_fourier {f : V → ℂ} (hf : Integrable f) {c : ℝ}
   have h1 : 𝓕⁻ (fun w ↦ cexp (-c⁻¹ * ‖w‖ ^ 2) • 𝓕 f w) v =
       ∫ w : V, cexp (- c⁻¹ * ‖w‖ ^ 2 + 2 * Real.pi * I * ⟪v, w⟫) • (𝓕 f) w := by
     rw [Real.fourierInv_eq]
-    congr 1 with w
+    refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
+    beta_reduce
     rw [Circle.smul_def, Real.fourierChar_apply, smul_eq_mul, smul_eq_mul, ← mul_assoc, ← Complex.exp_add, real_inner_comm]
     congr 2
     push_cast
@@ -54,7 +55,8 @@ lemma fourierInv_gauss_mul_fourier {f : V → ℂ} (hf : Integrable f) {c : ℝ}
   rw [h1, h2, gaussSmooth]
   congr with w
   rw [fourier_gaussian_innerProductSpace' (by simpa)]
-  congr
+  refine congrArg (· • f w) (congrArg₂ (· * ·)
+    (congrArg (· ^ ((finrank ℝ V : ℂ) / 2)) ?_) (congrArg cexp ?_))
   · simp
   · simp; ring
 

@@ -80,7 +80,7 @@ lemma nuOne_sqfree {d : ℕ} (hd : Squarefree d) : nuOne d = 1 / d := by
 noncomputable def probSieve (lo R : ℤ) (N z : ℕ) : BoundingSieve where
   support := (Ico lo (lo + N)).image (fun k => (k - R).toNat)
   prodPrimes := primorial (z - 1)
-  prodPrimes_squarefree := squarefree_primorial _
+  prodPrimes_squarefree := _root_.Erdos385.Brun.squarefree_primorial _
   weights := fun _ => 1
   weights_nonneg := fun _ => zero_le_one
   totalMass := N
@@ -118,7 +118,7 @@ lemma probSieve_multSum (d : ℕ) :
 
 lemma probSieve_abs_rem_le {d : ℕ} (hd : d ∣ primorial (z - 1)) :
     |(probSieve lo R N z).rem d| ≤ 1 := by
-  have hsq : Squarefree d := (squarefree_primorial _).squarefree_of_dvd hd
+  have hsq : Squarefree d := (_root_.Erdos385.Brun.squarefree_primorial _).squarefree_of_dvd hd
   have hd0 : 0 < d := Nat.pos_of_ne_zero hsq.ne_zero
   unfold BoundingSieve.rem
   rw [probSieve_multSum hR N z d]
@@ -183,7 +183,7 @@ lemma probSieve_siftedSum {r : ℕ → ℤ} (hcrt : ∀ q, q.Prime → q < z →
 
 lemma probSieve_selbergTerms {d : ℕ} (hd : d ∣ primorial (z - 1)) :
     (probSieve lo R N z).selbergTerms d = ∏ p ∈ d.primeFactors, 1 / ((p : ℝ) - 1) := by
-  have hsq : Squarefree d := (squarefree_primorial _).squarefree_of_dvd hd
+  have hsq : Squarefree d := (_root_.Erdos385.Brun.squarefree_primorial _).squarefree_of_dvd hd
   rw [BoundingSieve.selbergTerms_apply]
   change nuOne d * ∏ p ∈ d.primeFactors, (1 - nuOne p)⁻¹ = _
   unfold nuOne
@@ -197,7 +197,7 @@ lemma probSieve_selbergTerms {d : ℕ} (hd : d ∣ primorial (z - 1)) :
 lemma probSieve_selbergTerms_div_nu {d : ℕ} (hd : d ∣ primorial (z - 1)) :
     (probSieve lo R N z).selbergTerms d / (probSieve lo R N z).nu d =
       ∏ p ∈ d.primeFactors, (p : ℝ) / ((p : ℝ) - 1) := by
-  have hsq : Squarefree d := (squarefree_primorial _).squarefree_of_dvd hd
+  have hsq : Squarefree d := (_root_.Erdos385.Brun.squarefree_primorial _).squarefree_of_dvd hd
   rw [probSieve_selbergTerms hR N z hd]
   change _ / nuOne d = _
   unfold nuOne

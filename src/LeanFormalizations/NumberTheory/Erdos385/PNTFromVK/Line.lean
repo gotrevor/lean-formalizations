@@ -172,7 +172,7 @@ theorem mainTerm_eq_vertical_line {c : ℝ} (hc : 1 < c) (hc2 : c ≤ 2) {f : �
     rw [hPinv, smul_eq_mul] at h1
     rw [mul_comm, ← h1, mellin]
     rw [setIntegral_eq_of_subset_of_ae_sdiff_eq_zero measurableSet_Ioi.nullMeasurableSet
-      (fun x (hx : (1:ℝ) < x) => show (0:ℝ) < x by linarith)]
+      (fun x (hx : x ∈ Set.Ioi (1:ℝ)) => Set.mem_Ioi.mpr (show (0:ℝ) < x by linarith [Set.mem_Ioi.mp hx]))]
     · refine setIntegral_congr_fun measurableSet_Ioi fun x _ => ?_
       simp only [smul_eq_mul]
       rw [show 1 - (t : ℂ) * I - 1 = -(t * I) by ring, div_eq_inv_mul]

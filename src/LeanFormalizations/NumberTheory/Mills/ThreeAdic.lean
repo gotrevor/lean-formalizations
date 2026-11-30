@@ -86,7 +86,7 @@ theorem dvd_trace_pow_three_of_glCard {n : ℕ} (C : Matrix (Fin n) (Fin n) ℤ)
   obtain ⟨M, hM⟩ : ∃ M, M = N / 3 ^ v := ⟨_, rfl⟩
   have hp3 : Nat.Prime 3 := by norm_num
   have hfac : N.factorization 3 = v := by
-    rw [hv, Nat.factorization_def _ hp3]
+    rw [hv, Nat.factorization_def _ hp3, Nat.padicValNat_def]
   have hsplit : 3 ^ v * M = N := by
     have := Nat.ordProj_mul_ordCompl_eq_self N 3
     rw [hfac] at this
@@ -261,7 +261,9 @@ private lemma padicValNat_pow_sub_one_of_not_dvd {u m : ℕ} (hu : 1 ≤ u) (h1 
     exact hm (by omega)
   have hSne : S ≠ 0 := by
     intro h; rw [h] at hS3; exact hS3 ⟨0, rfl⟩
-  rw [hsub, padicValNat.mul hSne hv.ne', padicValNat.eq_zero_of_not_dvd hS3]
+  rw [hsub]
+  simp only [Nat.padicValNat_def] at *
+  rw [Nat.multiplicity_mul hSne hv.ne', multiplicity_eq_zero_of_not_dvd hS3]
   omega
 
 /-- The cube step of lifting the exponent at `3`. -/
@@ -295,9 +297,11 @@ private lemma padicValNat_cube_le {z : ℕ} (hz : ¬ (3 ∣ z)) :
   have hQle : padicValNat 3 Q ≤ 1 := by
     by_contra hc
     push_neg at hc
-    have : (3:ℕ) ^ 2 ∣ Q := (padicValNat_dvd_iff_le hQne).2 hc
+    have : (3:ℕ) ^ 2 ∣ Q := (multiplicity_dvd_iff_le hQne).2 (by rw [← Nat.padicValNat_def]; omega)
     exact hQ9 (by norm_num at this ⊢; exact this)
-  rw [hid, padicValNat.mul hw hQne]
+  rw [hid]
+  simp only [Nat.padicValNat_def] at *
+  rw [Nat.multiplicity_mul hw hQne]
   omega
 
 /-- Iterating the cube step: `v₃(y^(3^w) − 1) ≤ v₃(y − 1) + w`. -/
@@ -331,17 +335,19 @@ private lemma padicValNat_pow_sub_one_le {t s : ℕ} (ht : ¬ (3 ∣ t)) (ht2 : 
     · simp [hid, h, ha]
     · rw [hid, ha]
       simp only [Nat.add_sub_cancel]
-      rw [padicValNat.mul h.ne' (by omega)]
+      simp only [Nat.padicValNat_def] at *
+      rw [Nat.multiplicity_mul h.ne' (by omega)]
       omega
   -- write `2 * s = 3 ^ w * m` with `3 ∤ m`; note `m` is even, so the base `t ^ m` is `≡ 1 mod 3`
   set w := padicValNat 3 s with hw
   have hspos : s ≠ 0 := by omega
-  have hdvd : 3 ^ w ∣ s := pow_padicValNat_dvd
+  have hdvd : 3 ^ w ∣ s := by simp only [hw, Nat.padicValNat_def]; exact pow_multiplicity_dvd _ _
   obtain ⟨m₀, hm₀⟩ := hdvd
   have hm₀3 : ¬ (3 ∣ m₀) := by
     intro ⟨c, hc⟩
     have : 3 ^ (w + 1) ∣ s := ⟨c, by rw [hm₀, hc]; ring⟩
-    have := (padicValNat_dvd_iff_le hspos).1 this
+    have := (multiplicity_dvd_iff_le hspos).1 this
+    rw [← Nat.padicValNat_def] at this
     omega
   have h2s : 2 * s = 3 ^ w * (2 * m₀) := by rw [hm₀]; ring
   have hm3 : ¬ (3 ∣ 2 * m₀) := by
@@ -389,12 +395,14 @@ private lemma padicValNat_glCard_le {n t e : ℕ} (ht : ¬ (3 ∣ t)) (ht2 : 2 �
     omega
   have hv1 : padicValNat 3 (t - 1) < e := by
     by_contra hc
-    exact h1 ((padicValNat_dvd_iff_le (by omega)).2 (by omega))
+    exact h1 ((multiplicity_dvd_iff_le (by omega)).2 (by rw [← Nat.padicValNat_def]; omega))
   have hv2 : padicValNat 3 (t + 1) < e := by
     by_contra hc
-    exact h2 ((padicValNat_dvd_iff_le (by omega)).2 (by omega))
+    exact h2 ((multiplicity_dvd_iff_le (by omega)).2 (by rw [← Nat.padicValNat_def]; omega))
   have hsqv : padicValNat 3 (t ^ 2 - 1) ≤ 2 * e := by
-    rw [hsq, padicValNat.mul (by omega) (by omega)]
+    rw [hsq]
+    simp only [Nat.padicValNat_def] at *
+    rw [Nat.multiplicity_mul (by omega) (by omega)]
     omega
   -- each factor
   have hfac : ∀ i : Fin n, padicValNat 3 (t ^ n - t ^ (i : ℕ)) ≤ 2 * e + n := by
@@ -410,11 +418,12 @@ private lemma padicValNat_glCard_le {n t e : ℕ} (ht : ¬ (3 ∣ t)) (ht2 : 2 �
       have : t ^ 1 ≤ t ^ c := Nat.pow_le_pow_right (by omega) hc1
       simp only [pow_one] at this
       omega
-    rw [hsplit, padicValNat.mul (by positivity) (by omega),
-      padicValNat.eq_zero_of_not_dvd hti]
+    rw [hsplit, Nat.padicValNat_def, Nat.multiplicity_mul (by positivity) (by omega),
+      multiplicity_eq_zero_of_not_dvd hti, ← Nat.padicValNat_def]
     have hb := padicValNat_pow_sub_one_le ht ht2 hc1
     have hlog : padicValNat 3 c ≤ n := by
-      refine le_trans (padicValNat_le_nat_log c) ?_
+      rw [Nat.padicValNat_def]
+      refine le_trans (multiplicity_le_nat_log c) ?_
       exact le_trans (Nat.log_le_self 3 c) (by omega)
     omega
   -- assemble the product
@@ -423,9 +432,10 @@ private lemma padicValNat_glCard_le {n t e : ℕ} (ht : ¬ (3 ∣ t)) (ht2 : 2 �
     have : t ^ (i : ℕ) < t ^ n := Nat.pow_lt_pow_right (by omega) i.isLt
     omega
   have hprod : padicValNat 3 (glCard n t) = ∑ i : Fin n, padicValNat 3 (t ^ n - t ^ (i : ℕ)) := by
-    rw [glCard, ← Nat.factorization_def _ (by norm_num), Nat.factorization_prod hne,
-      Finset.sum_apply']
-    exact Finset.sum_congr rfl fun i _ => Nat.factorization_def _ (by norm_num)
+    rw [glCard, Nat.padicValNat_def, ← Nat.factorization_def _ (by norm_num),
+      Nat.factorization_prod hne, Finset.sum_apply']
+    exact Finset.sum_congr rfl fun i _ =>
+      (Nat.factorization_def _ (by norm_num)).trans Nat.padicValNat_def.symm
   rw [hprod]
   calc ∑ i : Fin n, padicValNat 3 (t ^ n - t ^ (i : ℕ))
       ≤ ∑ _i : Fin n, (2 * e + n) := Finset.sum_le_sum fun i _ => hfac i

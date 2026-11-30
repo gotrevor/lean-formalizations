@@ -27,11 +27,11 @@ open scoped ENNReal Real
 namespace LeanFormalizations.Kakeya2D
 
 /-- **Numerator integral.** `∫ (∑ₖ 1_{Tₖ}) = ∑ₖ vol(Tₖ)` — integrate the finite sum of indicators
-termwise (`lintegral_finset_sum`, `lintegral_indicator_one`). -/
+termwise (`lintegral_finsetSum`, `lintegral_indicator_one`). -/
 theorem lintegral_sum_indicator (T : ℕ → Set Plane) (hT : ∀ k, MeasurableSet (T k)) (N : ℕ) :
     ∫⁻ x, ∑ k ∈ range N, (T k).indicator (1 : Plane → ℝ≥0∞) x ∂volume
       = ∑ k ∈ range N, volume (T k) := by
-  rw [lintegral_finset_sum _ (fun k _ => measurable_one.indicator (hT k))]
+  rw [lintegral_finsetSum _ (fun k _ => measurable_one.indicator (hT k))]
   exact sum_congr rfl (fun k _ => lintegral_indicator_one (hT k))
 
 /-- **Denominator integral.** `∫ (∑ₖ 1_{Tₖ})² = ∑_{j,k} vol(Tⱼ ∩ Tₖ)` — expand the square as a
@@ -47,10 +47,10 @@ theorem lintegral_sq_sum_indicator (T : ℕ → Set Plane) (hT : ∀ k, Measurab
     refine sum_congr rfl (fun j _ => sum_congr rfl (fun k _ => ?_))
     rw [Set.inter_indicator_one, Pi.mul_apply]
   rw [lintegral_congr hpt,
-    lintegral_finset_sum _ (fun j _ =>
+    lintegral_finsetSum _ (fun j _ =>
       Finset.measurable_sum _ (fun k _ => measurable_one.indicator ((hT j).inter (hT k))))]
   refine sum_congr rfl (fun j _ => ?_)
-  rw [lintegral_finset_sum _ (fun k _ => measurable_one.indicator ((hT j).inter (hT k)))]
+  rw [lintegral_finsetSum _ (fun k _ => measurable_one.indicator ((hT j).inter (hT k)))]
   exact sum_congr rfl (fun k _ => lintegral_indicator_one ((hT j).inter (hT k)))
 
 /-- **Cauchy–Schwarz against the support.** For a measurable `f ≥ 0` supported in a measurable set

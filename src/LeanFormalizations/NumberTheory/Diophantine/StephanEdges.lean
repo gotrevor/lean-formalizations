@@ -56,7 +56,9 @@ private def toPrimes (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime) : Finset Nat.P
 
 private lemma prod_toPrimes {M : Type*} [CommMonoid M] (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime)
     (f : ℕ → M) : ∏ l ∈ toPrimes S hS, f (l : ℕ) = ∏ p ∈ S, f p := by
-  rw [toPrimes, Finset.prod_image, Finset.prod_attach]
+  rw [toPrimes]
+  erw [Finset.prod_image]
+  · exact Finset.prod_attach S (fun p => f p)
   intro a _ b _ hab
   have h2 : (a : ℕ) = (b : ℕ) := by
     have h3 := congrArg (fun x : Nat.Primes => (x : ℕ)) hab
@@ -96,7 +98,7 @@ private lemma prod_padicNorm_nat (d : ℕ) (hd : d ≠ 0) (S : Finset ℕ) (hSp 
   rw [← prod_zpow_of_subset d hd S hsub]
   refine Finset.prod_congr rfl fun p hp => ?_
   haveI : Fact p.Prime := ⟨hSp p hp⟩
-  rw [padicNorm.eq_zpow_of_nonzero (by exact_mod_cast hd : ((d : ℚ) ≠ 0)),
+  rw [padicNorm.eq_zpow_of_ne_zero (by exact_mod_cast hd : ((d : ℚ) ≠ 0)),
     padicValRat.of_nat, Nat.factorization_def d (hSp p hp)]
 
 /-- Divisibility bound on the other factor: if `d ∣ m` and all prime factors of `d` lie in `S`,
@@ -105,7 +107,7 @@ private lemma prod_padicNorm_int_le (m : ℤ) (d : ℕ) (hd : d ≠ 0) (S : Fins
     (hSp : ∀ p ∈ S, p.Prime) (hsub : d.primeFactors ⊆ S) (hdvd : (d : ℤ) ∣ m) :
     ∏ p ∈ S, padicNorm p (m : ℚ) ≤ 1 / d := by
   rw [← prod_zpow_of_subset d hd S hsub]
-  refine Finset.prod_le_prod (fun p _ => padicNorm.nonneg _) (fun p hp => ?_)
+  refine Finset.prod_le_prod₀ (fun p _ => padicNorm.nonneg _) (fun p hp => ?_)
   haveI : Fact p.Prime := ⟨hSp p hp⟩
   refine padicNorm.dvd_iff_norm_le.mp ?_
   exact dvd_trans (Int.natCast_dvd_natCast.mpr (Nat.ordProj_dvd d p)) hdvd
@@ -208,7 +210,7 @@ theorem roth1955_of_stephan (h : Stephan2026Ridout) : Roth1955 := by
   rcases le_or_gt r.den D with hsmall | hbig
   · exact Or.inl ⟨hsmall, hrB⟩
   · refine Or.inr ?_
-    simp only [Set.mem_setOf_eq, Finset.prod_empty, mul_one]
+    simp only [Set.mem_ofPred_eq, Finset.prod_empty, mul_one]
     exact le_trans hlt.le (hD r hbig hrB)
 
 /-- Stephan's Ridout ⇒ Ridout's `S`-unit-denominator corollary.  `S₁ = ∅`, `S₂ = S`; a
@@ -240,7 +242,7 @@ theorem ridoutSUnitDen_of_stephan (h : Stephan2026Ridout) : Ridout1957SUnitDen :
       rw [hp1, ← Rat.cast_prod, prod_padicNorm_nat r.den r.den_nz S hS hSr]
       push_cast
       ring
-    simp only [Set.mem_setOf_eq, Finset.prod_empty, mul_one]
+    simp only [Set.mem_ofPred_eq, Finset.prod_empty, mul_one]
     rw [hsunit]
     refine le_trans (le_of_lt ?_) (hD r hbig hrB)
     have hstep : |α - (r:ℝ)| * (1 / (r.den : ℝ)) < 1 / (r.den : ℝ) ^ (1 + δ) * (1 / (r.den : ℝ)) :=
@@ -297,7 +299,7 @@ theorem mahler_mul_of_stephan (h : Stephan2026Ridout) (q : ℕ) (hq : 0 < q) (α
   have hC0 : (0:ℝ) < C := by linarith
   have hvS : ∀ p ∈ v.primeFactors, p.Prime := fun p hp => Nat.prime_of_mem_primeFactors hp
   have huS : ∀ p ∈ u.primeFactors, p.Prime := fun p hp => Nat.prime_of_mem_primeFactors hp
-  have hfin := h (ξ := (q:ℝ)) (isAlgebraic_nat q)
+  have hfin := h (ξ := (q:ℝ)) (isAlgebraic_natCast q)
     (toPrimes v.primeFactors hvS) (toPrimes u.primeFactors huS) he'0
   -- a positive gap between `q` and the members of that finite set other than `q`
   obtain ⟨m, hm0, hm⟩ : ∃ m : ℝ, 0 < m ∧ ∀ x ∈ hfin.toFinset, x ≠ (q:ℚ) →
@@ -472,7 +474,7 @@ theorem mahler_mul_of_stephan (h : Stephan2026Ridout) (q : ℕ) (hq : 0 < q) (α
     · nlinarith
   have hmem : β ∈ hfin.toFinset := by
     rw [Set.Finite.mem_toFinset]
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [hS₂]
     have hQ1nn : (0:ℝ) ≤ ∏ l ∈ toPrimes v.primeFactors hvS,
         ((padicNorm (l : ℕ) β.num : ℚ) : ℝ) :=

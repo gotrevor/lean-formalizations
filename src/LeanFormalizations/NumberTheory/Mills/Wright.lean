@@ -154,7 +154,7 @@ lemma qseq_prime : ∀ n, (qseq n).Prime := by
   | succ n ih =>
       have h2 : 2 ≤ qseq n := ih.two_le
       show (nextWrightPrime (qseq n)).Prime
-      rw [nextWrightPrime, dif_pos h2]
+      rw [nextWrightPrime, dite_eq_left h2]
       exact (wright_step h2).choose_spec.1
 
 lemma qseq_two_le (n : ℕ) : 2 ≤ qseq n := (qseq_prime n).two_le
@@ -162,13 +162,13 @@ lemma qseq_two_le (n : ℕ) : 2 ≤ qseq n := (qseq_prime n).two_le
 lemma qseq_lower (n : ℕ) : 2 ^ qseq n < qseq (n + 1) := by
   have h2 : 2 ≤ qseq n := qseq_two_le n
   show 2 ^ qseq n < nextWrightPrime (qseq n)
-  rw [nextWrightPrime, dif_pos h2]
+  rw [nextWrightPrime, dite_eq_left h2]
   exact (wright_step h2).choose_spec.2.1
 
 lemma qseq_upper (n : ℕ) : qseq (n + 1) + 1 < 2 ^ (qseq n + 1) := by
   have h2 : 2 ≤ qseq n := qseq_two_le n
   show nextWrightPrime (qseq n) + 1 < 2 ^ (qseq n + 1)
-  rw [nextWrightPrime, dif_pos h2]
+  rw [nextWrightPrime, dite_eq_left h2]
   exact (wright_step h2).choose_spec.2.2
 
 /-! ## The nested intervals -/

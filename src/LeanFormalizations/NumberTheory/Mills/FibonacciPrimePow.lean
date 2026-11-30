@@ -162,7 +162,7 @@ theorem fib_frobenius_inert {c : ℕ} (hc : c.Prime) (h5 : c % 5 = 2 ∨ c % 5 =
     · exfalso
       have hne : (C a * X + C b : (ZMod c)[X]) ≠ 0 := by
         intro h0
-        have h1 := congrArg (fun q => Polynomial.coeff q 1) h0
+        have h1 := congrArg (fun q => q.coeff 1) h0
         simp at h1
         exact ha h1
       have h2 := Polynomial.natDegree_le_of_dvd hdvd hne

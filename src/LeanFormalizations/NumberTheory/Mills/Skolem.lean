@@ -87,12 +87,14 @@ theorem U_eq_sum_of_le (p : ℕ) (c : ℕ → ℤ) {z N : ℕ} (h : z ≤ N) :
 /-- `‖(n : ℚ_[p])‖ = p^(−v_p(n))` for `n ≠ 0`. -/
 theorem norm_natCast_eq {p : ℕ} [Fact p.Prime] {n : ℕ} (hn : n ≠ 0) :
     ‖(n : ℚ_[p])‖ = (p : ℝ) ^ (-(padicValNat p n : ℤ)) := by
-  rw [Padic.norm_eq_zpow_neg_valuation (by exact_mod_cast hn), Padic.valuation_natCast]
+  rw [Padic.norm_eq_zpow_neg_valuation (by exact_mod_cast hn), Padic.valuation_natCast,
+    Nat.padicValNat_def]
 
 /-- `2 v_p(k!) ≤ k − 1` for an odd prime `p` and `k ≥ 1`. -/
 theorem two_mul_padicValNat_factorial_le {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2) {k : ℕ}
     (hk : k ≠ 0) : 2 * padicValNat p k.factorial + 1 ≤ k := by
   have h := sub_one_mul_padicValNat_factorial_lt_of_ne_zero p hk
+  simp only [← Nat.padicValNat_def] at h
   have hp3 : 3 ≤ p := by
     have := hp.out.two_le
     omega
@@ -179,7 +181,8 @@ theorem skolem_det_ne_zero {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2) (α β 
       have h1 := two_mul_padicValNat_factorial_le hp2 hk0
       have h2 := two_mul_padicValNat_factorial_le hp2 hk'0
       have : v = padicValNat p k.factorial + padicValNat p k'.factorial := by
-        rw [hv, hF, padicValNat.mul (by positivity) (by positivity)]
+        rw [hv, hF, Nat.padicValNat_def, Nat.padicValNat_def, Nat.padicValNat_def,
+          Nat.multiplicity_mul (by positivity) (by positivity)]
       omega
     have hFn : ‖((F : ℕ) : ℚ_[p])‖ = (p : ℝ) ^ (-(v : ℤ)) := norm_natCast_eq hF0
     have hGn : ‖((G k k' : ℤ) : ℚ_[p])‖ ≤ (p : ℝ) ^ (v : ℤ) * ‖(X : ℚ_[p])‖ := by
@@ -383,7 +386,7 @@ theorem exists_pow_eq_smul_add_one (A : Matrix (Fin 3) (Fin 3) ℤ) {q : ℕ} (h
     by_cases h : i = j
     · subst h; simp
     · simp [h]
-  simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+  show (A ^ orderOf u) i j = (q : ℤ) * ((A ^ orderOf u - 1) i j / q) + (1 : Matrix (Fin 3) (Fin 3) ℤ) i j
   rw [Int.mul_ediv_cancel' hdvd, Matrix.sub_apply]
   ring
 

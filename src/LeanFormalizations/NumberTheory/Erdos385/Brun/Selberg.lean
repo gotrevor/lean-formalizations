@@ -61,7 +61,7 @@ lemma sum_moebius_between {l m : ℕ} (hm : Squarefree m) (hlm : l ∣ m) :
   rw [hs]
   by_cases hk : k = 1
   · subst hk; simp
-  · rw [if_neg hk, if_neg]; · ring
+  · rw [ite_eq_right hk, ite_eq_right]; · ring
     intro h
     exact hk (Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hl0) (by rw [mul_one]; exact h.symm))
 
@@ -96,7 +96,7 @@ include hL1 in
 lemma selbergW_one : selbergW s L 1 = 1 := by
   have hG := selbergG_pos hLP hL1
   unfold selbergW
-  rw [if_pos hL1, s.nu_mult.map_one, moebius_apply_one]
+  rw [ite_eq_left hL1, s.nu_mult.map_one, moebius_apply_one]
   simp only [isUnit_one, IsUnit.dvd, filter_true_of_mem, implies_true, Int.cast_one, one_mul]
   rw [div_mul_eq_mul_div, one_mul]; exact div_self hG.ne'
 
@@ -117,7 +117,7 @@ lemma sum_filter_moebius_eq {l m : ℕ} (hm : m ∈ L) :
   rw [hfil]
   by_cases hlm : l ∣ m
   · exact sum_moebius_between hmsq hlm
-  · rw [if_neg (fun h : l = m => hlm (h ▸ dvd_rfl))]
+  · rw [ite_eq_right (fun h : l = m => hlm (h ▸ dvd_rfl))]
     refine sum_eq_zero fun d hd => ?_
     simp only [mem_filter, Nat.mem_divisors] at hd
     exact absurd (hd.2.trans hd.1.1) hlm
@@ -134,10 +134,10 @@ lemma inner_selbergW {l : ℕ} :
     unfold selbergW
     by_cases hld : l ∣ d
     · by_cases hdL : d ∈ L
-      · rw [if_pos hld, if_pos hdL, sum_filter, mul_sum, mul_sum]
+      · rw [ite_eq_left hld, ite_eq_left hdL, sum_filter, mul_sum, mul_sum]
         refine sum_congr rfl fun m _ => ?_
         by_cases hdm : d ∣ m
-        · simp only [hld, hdL, hdm, and_self, if_true]
+        · simp only [hld, hdL, hdm, and_self, ite_true]
           field_simp; rfl
         · simp [hdm]
       · simp [hld, hdL]
@@ -194,7 +194,7 @@ theorem abs_selbergW_le {d : ℕ} (hd : d ∈ L) (hL1 : 1 ∈ L) :
     refine mul_le_mul_of_nonneg_left ?_ hgd.le
     have hinj : Set.InjOn (· / d) (L.filter (d ∣ ·) : Set ℕ) := by
       intro a ha b hb hab
-      simp only [coe_filter, Set.mem_setOf_eq] at ha hb
+      simp only [coe_filter, Set.mem_ofPred_eq] at ha hb
       simp only at hab
       rw [← Nat.mul_div_cancel' ha.2, ← Nat.mul_div_cancel' hb.2, hab]
     rw [← sum_image (f := s.selbergTerms) hinj]
@@ -204,7 +204,7 @@ theorem abs_selbergW_le {d : ℕ} (hd : d ∈ L) (hL1 : 1 ∈ L) :
     simp only [mem_filter] at hm
     exact hLcl m hm.1 _ (Nat.div_dvd_of_dvd hm.2)
   unfold selbergW
-  rw [if_pos hd, abs_mul, abs_div, abs_of_nonneg (sum_nonneg fun m hm =>
+  rw [ite_eq_left hd, abs_mul, abs_div, abs_of_nonneg (sum_nonneg fun m hm =>
     selbergTerms_nonneg_of_mem hLP (mem_filter.mp hm).1), abs_of_pos (mul_pos hν hG)]
   have hμ : |(μ d : ℝ)| ≤ 1 := by exact_mod_cast abs_moebius_le_one
   calc |(μ d : ℝ)| / (s.nu d * selbergG s L) * ∑ m ∈ L with d ∣ m, s.selbergTerms m

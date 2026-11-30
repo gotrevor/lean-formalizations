@@ -390,9 +390,9 @@ theorem pinwheel_diagonal_false {p k : ℕ} (hp : p.Prime) (hodd : Odd p) (hk : 
   by_cases hbU : pinH p < hyperbolaY p k a
   · by_cases haL : a ≤ pinH p
     · -- upper-left: slope −1, line `x+y = a+b+h+p`, partner `c=b, bc=a`
-      have hin : pinInnerX p a = a + pinH p + p := by unfold pinInnerX; rw [if_pos haL]
+      have hin : pinInnerX p a = a + pinH p + p := by unfold pinInnerX; rw [ite_eq_left haL]
       unfold pinKeep at hPa hQa
-      simp only [Finset.mem_insert, Finset.mem_singleton, if_pos hbU, hin, pinOuterX] at hPa hQa
+      simp only [Finset.mem_insert, Finset.mem_singleton, ite_eq_left hbU, hin, pinOuterX] at hPa hQa
       rcases hPa with rfl | rfl | rfl <;> rcases hQa with rfl | rfl | rfl <;>
         first
           | exact absurd rfl hx
@@ -426,16 +426,16 @@ theorem pinwheel_diagonal_false {p k : ℕ} (hp : p.Prime) (hodd : Odd p) (hk : 
                 rwa [Nat.mod_eq_of_lt hbcp, Nat.mod_eq_of_lt ha2] at this
               have hcgt : pinH p < c := by rw [hcb']; exact hbU
               have hinC : pinInnerX p c = c + pinH p - p := by
-                unfold pinInnerX; rw [if_neg (by omega : ¬ c ≤ pinH p)]
+                unfold pinInnerX; rw [ite_eq_right (by omega : ¬ c ≤ pinH p)]
               rw [← hcb'] at hline
               unfold pinKeep at hRc
               simp only [Finset.mem_insert, Finset.mem_singleton, hbca', hinC, pinOuterX,
-                if_neg (by omega : ¬ pinH p < a)] at hRc
+                ite_eq_right (by omega : ¬ pinH p < a)] at hRc
               rcases hRc with rfl | rfl | rfl <;> dsimp only at hline ⊢ <;> omega
     · -- upper-right: slope +1, line `y−x = b−a−h+p`, partner `c=p−b, bc=p−a`
-      have hin : pinInnerX p a = a + pinH p - p := by unfold pinInnerX; rw [if_neg haL]
+      have hin : pinInnerX p a = a + pinH p - p := by unfold pinInnerX; rw [ite_eq_right haL]
       unfold pinKeep at hPa hQa
-      simp only [Finset.mem_insert, Finset.mem_singleton, if_pos hbU, hin, pinOuterX] at hPa hQa
+      simp only [Finset.mem_insert, Finset.mem_singleton, ite_eq_left hbU, hin, pinOuterX] at hPa hQa
       rcases hPa with rfl | rfl | rfl <;> rcases hQa with rfl | rfl | rfl <;>
         first
           | exact absurd rfl hx
@@ -475,16 +475,16 @@ theorem pinwheel_diagonal_false {p k : ℕ} (hp : p.Prime) (hodd : Odd p) (hk : 
                 rwa [Nat.mod_eq_of_lt hbcp, Nat.mod_eq_of_lt (by omega)] at this
               have hcle : c ≤ pinH p := by rw [hcb']; omega
               have hinC : pinInnerX p c = c + pinH p + p := by
-                unfold pinInnerX; rw [if_pos hcle]
+                unfold pinInnerX; rw [ite_eq_left hcle]
               unfold pinKeep at hRc
               simp only [Finset.mem_insert, Finset.mem_singleton, hbca', hinC, pinOuterX,
-                if_neg (by omega : ¬ pinH p < p - a)] at hRc
+                ite_eq_right (by omega : ¬ pinH p < p - a)] at hRc
               rcases hRc with rfl | rfl | rfl <;> dsimp only at hline ⊢ <;> omega
   · by_cases haL : a ≤ pinH p
     · -- lower-left: slope +1, line `y−x = b−a−h`, partner `c=p−b, bc=p−a`
-      have hin : pinInnerX p a = a + pinH p + p := by unfold pinInnerX; rw [if_pos haL]
+      have hin : pinInnerX p a = a + pinH p + p := by unfold pinInnerX; rw [ite_eq_left haL]
       unfold pinKeep at hPa hQa
-      simp only [Finset.mem_insert, Finset.mem_singleton, if_neg hbU, hin, pinOuterX] at hPa hQa
+      simp only [Finset.mem_insert, Finset.mem_singleton, ite_eq_right hbU, hin, pinOuterX] at hPa hQa
       rcases hPa with rfl | rfl | rfl <;> rcases hQa with rfl | rfl | rfl <;>
         first
           | exact absurd rfl hx
@@ -521,15 +521,15 @@ theorem pinwheel_diagonal_false {p k : ℕ} (hp : p.Prime) (hodd : Odd p) (hk : 
                 rwa [Nat.mod_eq_of_lt hbcp, Nat.mod_eq_of_lt (by omega)] at this
               have hcgt : pinH p < c := by rw [hcb']; omega
               have hinC : pinInnerX p c = c + pinH p - p := by
-                unfold pinInnerX; rw [if_neg (by omega : ¬ c ≤ pinH p)]
+                unfold pinInnerX; rw [ite_eq_right (by omega : ¬ c ≤ pinH p)]
               unfold pinKeep at hRc
               simp only [Finset.mem_insert, Finset.mem_singleton, hbca', hinC, pinOuterX,
-                if_pos (by omega : pinH p < p - a)] at hRc
+                ite_eq_left (by omega : pinH p < p - a)] at hRc
               rcases hRc with rfl | rfl | rfl <;> dsimp only at hline ⊢ <;> omega
     · -- lower-right: slope −1, line `x+y = a+b+h`, partner `c=b, bc=a`
-      have hin : pinInnerX p a = a + pinH p - p := by unfold pinInnerX; rw [if_neg haL]
+      have hin : pinInnerX p a = a + pinH p - p := by unfold pinInnerX; rw [ite_eq_right haL]
       unfold pinKeep at hPa hQa
-      simp only [Finset.mem_insert, Finset.mem_singleton, if_neg hbU, hin, pinOuterX] at hPa hQa
+      simp only [Finset.mem_insert, Finset.mem_singleton, ite_eq_right hbU, hin, pinOuterX] at hPa hQa
       rcases hPa with rfl | rfl | rfl <;> rcases hQa with rfl | rfl | rfl <;>
         first
           | exact absurd rfl hx
@@ -565,11 +565,11 @@ theorem pinwheel_diagonal_false {p k : ℕ} (hp : p.Prime) (hodd : Odd p) (hk : 
                 rwa [Nat.mod_eq_of_lt hbcp, Nat.mod_eq_of_lt ha2] at this
               have hcle : c ≤ pinH p := by rw [hcb']; omega
               have hinC : pinInnerX p c = c + pinH p + p := by
-                unfold pinInnerX; rw [if_pos hcle]
+                unfold pinInnerX; rw [ite_eq_left hcle]
               rw [← hcb'] at hline
               unfold pinKeep at hRc
               simp only [Finset.mem_insert, Finset.mem_singleton, hbca', hinC, pinOuterX,
-                if_pos (by omega : pinH p < a)] at hRc
+                ite_eq_left (by omega : pinH p < a)] at hRc
               rcases hRc with rfl | rfl | rfl <;> dsimp only at hline ⊢ <;> omega
 
 /-- **Same-class core.** If `P, Q` lie in the *same* residue class `a`, `R` is any other pinwheel

@@ -279,10 +279,10 @@ theorem cmul_mono_left (x : Mo) (D : Cyc) : cmul (mono x) D = rot x D := by
   unfold cmul rot mono
   congr 1; funext k
   rw [Finset.sum_eq_single (⟨e % 13, Nat.mod_lt _ (by norm_num)⟩ : Fin 13)]
-  · rw [cget_cunit, if_pos rfl, fin_aux]
+  · rw [cget_cunit, ite_eq_left rfl, fin_aux]
   · intro b _ hb
     have : (b : ℕ) ≠ e % 13 := fun h => hb (Fin.ext h)
-    rw [cget_cunit, if_neg this, zero_mul]
+    rw [cget_cunit, ite_eq_right this, zero_mul]
   · simp
 
 theorem rot_mono (x y : Mo) : rot x (mono y) = mono (mmul x y) := by
@@ -298,8 +298,8 @@ theorem rot_mono (x y : Mo) : rot x (mono y) = mono (mmul x y) := by
     have key : (((k : ℕ) + 13 - e % 13) % 13 = f % 13) ↔ ((k : ℕ) = (e + f) % 13) := by
       have := k.isLt; omega
     by_cases h : (k : ℕ) = (e + f) % 13
-    · rw [if_pos (key.2 h), if_pos h]
-    · rw [if_neg (fun h' => h (key.1 h')), if_neg h, mul_zero]
+    · rw [ite_eq_left (key.2 h), ite_eq_left h]
+    · rw [ite_eq_right (fun h' => h (key.1 h')), ite_eq_right h, mul_zero]
 
 theorem cmul_mono (x y : Mo) : cmul (mono x) (mono y) = mono (mmul x y) := by
   rw [cmul_mono_left, rot_mono]

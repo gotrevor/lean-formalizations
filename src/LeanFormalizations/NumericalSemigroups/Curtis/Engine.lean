@@ -62,7 +62,7 @@ theorem totalDegree_aeval_le {σ τ : Type*} [Fintype σ] (v : σ → MvPolynomi
   rw [aeval_monomial, MvPolynomial.algebraMap_eq]
   refine (totalDegree_mul _ _).trans ?_
   rw [totalDegree_C, zero_add]
-  refine (totalDegree_finset_prod _ _).trans ?_
+  refine (totalDegree_finsetProd _ _).trans ?_
   have hstep : ∀ n ∈ m.support, (v n ^ m n).totalDegree ≤ m n := fun n _ =>
     (totalDegree_pow _ _).trans
       (by calc m n * (v n).totalDegree ≤ m n * 1 := Nat.mul_le_mul_left _ (hv n)
@@ -156,7 +156,7 @@ theorem finite_specCurve_eq_zero (F : MvPolynomial (Fin 4) ℂ) (hF0 : F ≠ 0) 
     (MvPolynomial.C_injective (Fin 3) ℂ).comp Nat.cast_injective
   apply Set.Finite.subset (hroots.preimage (hCinj.injOn))
   intro p hp
-  simp only [Set.mem_setOf_eq] at hp
+  simp only [Set.mem_ofPred_eq] at hp
   have hr : Polynomial.eval (C (p : ℂ)) Fp = 0 := by rw [← hkey p]; exact hp
   simpa [Set.mem_preimage, Polynomial.IsRoot] using hr
 
@@ -295,7 +295,7 @@ theorem eval_finSuccEquiv_eq_aeval_cons (G : MvPolynomial (Fin 3) ℂ)
   | add f g hf hg => simp [hf, hg]
   | mul_X f i hf =>
       rw [map_mul, map_mul, Polynomial.eval_mul, hf]
-      congr 1
+      refine congrArg (_ * ·) ?_
       refine Fin.cases ?_ ?_ i
       · simp [finSuccEquiv_X_zero]
       · intro j; simp [finSuccEquiv_X_succ, Fin.cons_succ]
@@ -403,9 +403,9 @@ theorem no_polynomial_relation_engine :
   have hgood : {p : ℕ | p.Prime ∧ specCurve F p ≠ 0}.Infinite := by
     have hset : {p : ℕ | p.Prime ∧ specCurve F p ≠ 0}
         = {p : ℕ | p.Prime} \ {p : ℕ | specCurve F p = 0} := by
-      ext p; simp [Set.mem_diff]
+      ext p; simp [Set.mem_sdiff]
     rw [hset]
-    exact Nat.infinite_setOf_prime.diff (finite_specCurve_eq_zero F hF0)
+    exact Nat.infinite_setOfPred_prime.sdiff (finite_specCurve_eq_zero F hF0)
   -- Pick such a good prime `p ≥ 2·D + 3`.
   obtain ⟨p, ⟨hp, hpH⟩, hple⟩ := hgood.exists_gt (2 * D + 2)
   have hp2 : 2 < p := by
@@ -444,9 +444,9 @@ theorem no_finite_polynomial_formula_engine :
     intro i _ hzero
     have hrange : (3 : Fin 4) ∉ Set.range (Fin.castSucc : Fin 3 → Fin 4) := by decide
     have hcoeff :
-        coeff (Finsupp.single 3 1) (rename Fin.castSucc (f i) - X (3 : Fin 4)) = -1 := by
+        (rename Fin.castSucc (f i) - X (3 : Fin 4)).coeff (Finsupp.single 3 1) = -1 := by
       rw [coeff_sub, coeff_X']
-      have h0 : coeff (Finsupp.single 3 1) (rename Fin.castSucc (f i)) = 0 := by
+      have h0 : (rename Fin.castSucc (f i)).coeff (Finsupp.single 3 1) = 0 := by
         apply coeff_rename_eq_zero
         intro u hu
         exact absurd (hu ▸ (Finsupp.mapDomain_notin_range u 3 hrange)) (by simp)

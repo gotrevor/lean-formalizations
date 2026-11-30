@@ -179,7 +179,7 @@ from `exists_continuum_dominant_scale`) it produces, at base angle `α`, exactly
 covered-length numerator the discrete base-angle Córdoba count (`caseA_content`) consumes — at the
 dominant scale's *own* resolution `2⁻ʲ*`, so with no resolution cap and no Case B.
 
-Proof: `lintegral_finset_sum` + the translation `map_add_right_eq_self` (Lebesgue measure is
+Proof: `lintegral_finsetSum` + the translation `map_add_right_eq_self` (Lebesgue measure is
 translation-invariant) + the dyadic tiling of `[0,1)` (`lintegral_biUnion_finset`) give
 `∫_{[0,2⁻ʲ)} (∑_i f(·+i·2⁻ʲ)) = ∫_{[0,1]} f`; then if no offset reached the average the integrand
 would be `< 2ʲ·∫f` everywhere, forcing (via `ae_eq_of_ae_le_of_lintegral_le`) equality a.e. with the
@@ -255,7 +255,7 @@ theorem exists_shift_ge_integral (j : ℕ) {f : ℝ → ℝ≥0∞} (hf : Measur
   -- assemble: ∫_{Ico 0 w} g = I
   have hsum : ∫⁻ α in Set.Ico (0 : ℝ) w, g α = I := by
     simp only [hg]
-    rw [lintegral_finset_sum (Finset.range N) (f := fun i α => f (α + (i : ℝ) * w))
+    rw [lintegral_finsetSum (Finset.range N) (f := fun i α => f (α + (i : ℝ) * w))
       (fun i _ => hf.comp (measurable_id.add_const _))]
     rw [hIco, htile, lintegral_biUnion_finset hdisj (fun i _ => measurableSet_Ico)]
     exact Finset.sum_congr rfl (fun i _ => (htrans i).symm)

@@ -41,7 +41,7 @@ variable {K : Type*} [Field K] [CharZero K]
 /-- A sequence obeying the Dubickas recursion with `b 0 = 0` vanishes identically. -/
 theorem bRec_eq_zero_of_head_eq_zero {b : ℕ → K}
     (hrec : ∀ n : ℕ, 2 * b (n + 1)
-      = (∑ p ∈ Finset.antidiagonal n, b p.1 * b p.2) + (if n % 2 = 0 then b (n / 2) else 0))
+      = (∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, b p.1 * b p.2) + (if n % 2 = 0 then b (n / 2) else 0))
     (hb0 : b 0 = 0) : ∀ n, b n = 0 := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -49,10 +49,10 @@ theorem bRec_eq_zero_of_head_eq_zero {b : ℕ → K}
     match n with
     | 0 => exact hb0
     | (m + 1) =>
-      have hsum : (∑ p ∈ Finset.antidiagonal m, b p.1 * b p.2) = 0 := by
+      have hsum : (∑ p ∈ Finset.HasAntidiagonal.antidiagonal m, b p.1 * b p.2) = 0 := by
         refine Finset.sum_eq_zero fun p hp => ?_
         have hp1 : p.1 ≤ m := by
-          have := Finset.antidiagonal.fst_le hp
+          have := Finset.HasAntidiagonal.antidiagonal.fst_le hp
           exact this
         rw [ih p.1 (by omega), zero_mul]
       have hhalf : (if m % 2 = 0 then b (m / 2) else 0) = 0 := by
@@ -69,7 +69,7 @@ theorem bRec_eq_zero_of_head_eq_zero {b : ℕ → K}
 recursion with head `−C` and *finite support* forces `C = 0` or `C = 1`. -/
 theorem eq_zero_or_one_of_bRec_finite_support {C : K} {b : ℕ → K} (hb0 : b 0 = -C)
     (hrec : ∀ n : ℕ, 2 * b (n + 1)
-      = (∑ p ∈ Finset.antidiagonal n, b p.1 * b p.2) + (if n % 2 = 0 then b (n / 2) else 0))
+      = (∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, b p.1 * b p.2) + (if n % 2 = 0 then b (n / 2) else 0))
     (hfin : ∃ M, ∀ n ≥ M, b n = 0) : C = 0 ∨ C = 1 := by
   classical
   obtain ⟨M, hM⟩ := hfin
@@ -103,16 +103,16 @@ theorem eq_zero_or_one_of_bRec_finite_support {C : K} {b : ℕ → K} (hb0 : b 0
     -- Step 1: `b m = −1`, from the recursion at `n = 2m`.
     have hbm1 : b m = -1 := by
       have h := hrec (2 * m)
-      have hsum : (∑ p ∈ Finset.antidiagonal (2 * m), b p.1 * b p.2) = b m * b m := by
+      have hsum : (∑ p ∈ Finset.HasAntidiagonal.antidiagonal (2 * m), b p.1 * b p.2) = b m * b m := by
         rw [← Finset.sum_subset (s₁ := {(m, m)}) ?_ ?_]
         · simp
         · intro x hx
           simp only [Finset.mem_singleton] at hx
           subst hx
-          simp [Finset.mem_antidiagonal, two_mul]
+          simp [Finset.HasAntidiagonal.mem_antidiagonal, two_mul]
         · intro x hx hxn
           simp only [Finset.mem_singleton] at hxn
-          have hxa : x.1 + x.2 = 2 * m := Finset.mem_antidiagonal.1 hx
+          have hxa : x.1 + x.2 = 2 * m := Finset.HasAntidiagonal.mem_antidiagonal.1 hx
           rcases lt_trichotomy x.1 m with h1 | h1 | h1
           · rw [habove x.2 (by omega), mul_zero]
           · exact absurd (by rw [Prod.ext_iff]; exact ⟨h1, by omega⟩) hxn
@@ -135,16 +135,16 @@ theorem eq_zero_or_one_of_bRec_finite_support {C : K} {b : ℕ → K} (hb0 : b 0
             intro j hj1 hj2
             exact ih (m - j) (by omega) j rfl hj2
           have h := hrec (m + k)
-          have hsum : (∑ p ∈ Finset.antidiagonal (m + k), b p.1 * b p.2)
+          have hsum : (∑ p ∈ Finset.HasAntidiagonal.antidiagonal (m + k), b p.1 * b p.2)
               = b m * b k + b k * b m := by
             rw [← Finset.sum_subset (s₁ := {(m, k), (k, m)}) ?_ ?_]
             · rw [Finset.sum_insert (by simp; omega), Finset.sum_singleton]
             · intro x hx
               simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-              rcases hx with rfl | rfl <;> simp [Finset.mem_antidiagonal] <;> omega
+              rcases hx with rfl | rfl <;> simp [Finset.HasAntidiagonal.mem_antidiagonal] <;> omega
             · intro x hx hxn
               simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hxn
-              have hxa : x.1 + x.2 = m + k := Finset.mem_antidiagonal.1 hx
+              have hxa : x.1 + x.2 = m + k := Finset.HasAntidiagonal.mem_antidiagonal.1 hx
               rcases lt_trichotomy x.1 m with h1 | h1 | h1
               · rcases lt_trichotomy x.2 m with h2 | h2 | h2
                 · -- both `< m`: one of them is `> k` (else the sum is `≤ 2k < m + k`)

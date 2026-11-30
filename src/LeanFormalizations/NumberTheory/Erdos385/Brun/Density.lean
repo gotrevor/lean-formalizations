@@ -85,29 +85,29 @@ lemma rho_mul (h : ℕ) {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) (co : Nat.Copr
   refine card_nbij' (fun a => (a % m, a % n)) (fun x => Nat.chineseRemainder co x.1 x.2)
     ?_ ?_ ?_ ?_
   · intro a ha
-    simp only [mem_range, coe_filter, Set.mem_setOf_eq] at ha
+    simp only [mem_range, coe_filter, Set.mem_ofPred_eq] at ha
     simp only [mem_range, coe_product, coe_filter, Set.mem_prod,
-      Set.mem_setOf_eq]
+      Set.mem_ofPred_eq]
     exact ⟨⟨Nat.mod_lt a (Nat.pos_of_ne_zero hm),
         (dvd_mod_iff h m a).mpr ((dvd_mul_right m n).trans ha.2)⟩,
       Nat.mod_lt a (Nat.pos_of_ne_zero hn),
         (dvd_mod_iff h n a).mpr ((dvd_mul_left n m).trans ha.2)⟩
   · intro x hx
-    simp only [coe_product, coe_filter, mem_range, Set.mem_prod, Set.mem_setOf_eq] at hx
+    simp only [coe_product, coe_filter, mem_range, Set.mem_prod, Set.mem_ofPred_eq] at hx
     obtain ⟨⟨hx1, hdx1⟩, hx2, hdx2⟩ := hx
     set k := Nat.chineseRemainder co x.1 x.2
     have hk1 : k % m = x.1 := by rw [k.prop.1]; exact Nat.mod_eq_of_lt hx1
     have hk2 : k % n = x.2 := by rw [k.prop.2]; exact Nat.mod_eq_of_lt hx2
-    simp only [coe_filter, mem_range, Set.mem_setOf_eq]
+    simp only [coe_filter, mem_range, Set.mem_ofPred_eq]
     refine ⟨Nat.chineseRemainder_lt_mul co _ _ hm hn, co.mul_dvd_of_dvd_of_dvd ?_ ?_⟩
     · rw [← dvd_mod_iff, hk1]; exact hdx1
     · rw [← dvd_mod_iff, hk2]; exact hdx2
   · intro a ha
-    simp only [coe_filter, mem_range, Set.mem_setOf_eq] at ha
+    simp only [coe_filter, mem_range, Set.mem_ofPred_eq] at ha
     have := Nat.chineseRemainder_modEq_unique co (Nat.mod_modEq a m).symm (Nat.mod_modEq a n).symm
     exact (Nat.ModEq.eq_of_lt_of_lt this.symm (Nat.chineseRemainder_lt_mul co _ _ hm hn) ha.1)
   · intro x hx
-    simp only [coe_product, coe_filter, mem_range, Set.mem_prod, Set.mem_setOf_eq] at hx
+    simp only [coe_product, coe_filter, mem_range, Set.mem_prod, Set.mem_ofPred_eq] at hx
     set k := Nat.chineseRemainder co x.1 x.2
     ext
     · show k % m = x.1; rw [k.prop.1]; exact Nat.mod_eq_of_lt hx.1.1
@@ -143,14 +143,14 @@ lemma rho_prime (h : ℕ) {p : ℕ} (hp : p.Prime) : rho h p = if p ∣ h then 1
       exact Nat.dvd_add_left (dvd_mul_right p _)
     rw [h1, h2, dvd_iff_of_lt_two_mul hp.pos (by omega)]
   by_cases hc0 : c = 0
-  · rw [if_pos (hdh.mpr hc0)]
+  · rw [ite_eq_left (hdh.mpr hc0)]
     rw [show (range p).filter (fun a => p ∣ a * (a + h)) = {0} by
       ext a; simp only [mem_filter, mem_range, mem_singleton]
       constructor
       · rintro ⟨ha, hd⟩; have := (key a ha).mp hd; omega
       · rintro rfl; exact ⟨hp.pos, by simp⟩]
     simp
-  · rw [if_neg (fun hd => hc0 (hdh.mp hd))]
+  · rw [ite_eq_right (fun hd => hc0 (hdh.mp hd))]
     rw [show (range p).filter (fun a => p ∣ a * (a + h)) = {0, p - c} by
       ext a; simp only [mem_filter, mem_range, mem_insert, mem_singleton]
       constructor

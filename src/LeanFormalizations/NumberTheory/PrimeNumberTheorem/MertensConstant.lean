@@ -1044,7 +1044,7 @@ open MeasureTheory in
 lemma integrableOn_id_mul_exp_neg_mul {δ : ℝ} (hδ : 0 < δ) :
     IntegrableOn (fun x => x * Real.exp (-(δ * x))) (Set.Ioi (0:ℝ)) := by
   have h := integrableOn_rpow_mul_exp_neg_mul_rpow (s := 1) (p := 1) (b := δ)
-    (by norm_num) le_rfl hδ
+    (by norm_num) one_pos hδ
   refine h.congr_fun (fun x hx => ?_) measurableSet_Ioi
   simp only [Real.rpow_one, neg_mul]
 

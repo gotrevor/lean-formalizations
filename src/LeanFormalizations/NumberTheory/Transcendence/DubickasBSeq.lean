@@ -56,7 +56,7 @@ theorem eSmall_eq_AA_mul (hβ1 : 1 < β) (n j : ℕ) :
 theorem bb_rec_approx (hβ : IsPisot β) {U : ℝ} {J₀ : ℕ}
     (hbase : ∀ j ≥ J₀, ‖eSmall β 1 (2 ^ j)‖ ≤ U * qq β j) {k : ℕ} (hk : 1 ≤ k) :
     ∃ M : ℝ, 0 ≤ M ∧ ∃ J : ℕ, ∀ j ≥ J,
-      ‖2 * bb β k j - ((∑ p ∈ Finset.antidiagonal (k - 1), bb β p.1 j * bb β p.2 j)
+      ‖2 * bb β k j - ((∑ p ∈ Finset.HasAntidiagonal.antidiagonal (k - 1), bb β p.1 j * bb β p.2 j)
         + (if k % 2 = 1 then bb β ((k - 1) / 2) (j + 1) else 0))‖ ≤ M * qq β j ^ 2 := by
   classical
   have hβ1 : 1 < β := hβ.1
@@ -70,7 +70,7 @@ theorem bb_rec_approx (hβ : IsPisot β) {U : ℝ} {J₀ : ℕ}
   have hQ0 : Q ≠ 0 := by
     rw [hQdef]
     exact_mod_cast ne_of_gt (qq_pos hβ1 j)
-  set F : Finset (ℕ × ℕ) := {p ∈ Finset.antidiagonal (2 * k) | p.1 ≠ 0 ∧ p.2 ≠ 0} with hFdef
+  set F : Finset (ℕ × ℕ) := {p ∈ Finset.HasAntidiagonal.antidiagonal (2 * k) | p.1 ≠ 0 ∧ p.2 ≠ 0} with hFdef
   -- rewrite every `eSmall` in terms of `A` and `Q`
   have heA : ∀ n : ℕ, eSmall β n (2 ^ j) = AA β n j * Q ^ pw n := fun n =>
     eSmall_eq_AA_mul hβ1 n j
@@ -79,26 +79,26 @@ theorem bb_rec_approx (hβ : IsPisot β) {U : ℝ} {J₀ : ℕ}
   have heA' : eSmall β k (2 ^ (j + 1)) = AA β k (j + 1) * (Q ^ 2) ^ pw k := by
     rw [eSmall_eq_AA_mul hβ1 k (j + 1), hQsucc]
   -- the odd half of the Graeffe sum, reindexed
-  have hodd : (∑ q ∈ Finset.antidiagonal (k - 1), -(bb β q.1 j * bb β q.2 j * Q ^ 2))
+  have hodd : (∑ q ∈ Finset.HasAntidiagonal.antidiagonal (k - 1), -(bb β q.1 j * bb β q.2 j * Q ^ 2))
       = ∑ p ∈ {p ∈ F | p.1 % 2 = 1},
           (-1 : ℂ) ^ p.1 * eSmall β p.1 (2 ^ j) * eSmall β p.2 (2 ^ j) := by
     refine Finset.sum_nbij' (i := fun q : ℕ × ℕ => (2 * q.1 + 1, 2 * q.2 + 1))
       (j := fun p : ℕ × ℕ => ((p.1 - 1) / 2, (p.2 - 1) / 2)) ?_ ?_ ?_ ?_ ?_
     · intro q hq
-      rw [Finset.mem_antidiagonal] at hq
-      simp only [hFdef, Finset.mem_filter, Finset.mem_antidiagonal]
+      rw [Finset.HasAntidiagonal.mem_antidiagonal] at hq
+      simp only [hFdef, Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal]
       omega
     · intro p hp
-      simp only [hFdef, Finset.mem_filter, Finset.mem_antidiagonal] at hp
-      rw [Finset.mem_antidiagonal]
+      simp only [hFdef, Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal] at hp
+      rw [Finset.HasAntidiagonal.mem_antidiagonal]
       omega
     · intro q _; simp only [Prod.ext_iff]; omega
     · intro p hp
-      simp only [hFdef, Finset.mem_filter, Finset.mem_antidiagonal] at hp
+      simp only [hFdef, Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal] at hp
       simp only [Prod.ext_iff]
       omega
     · intro q hq
-      rw [Finset.mem_antidiagonal] at hq
+      rw [Finset.HasAntidiagonal.mem_antidiagonal] at hq
       dsimp only
       rw [heA, heA, pw_odd, pw_odd, pow_one]
       have h1 : AA β (2 * q.1 + 1) j = -bb β q.1 j := by rw [bb, neg_neg]
@@ -112,7 +112,7 @@ theorem bb_rec_approx (hβ : IsPisot β) {U : ℝ} {J₀ : ℕ}
       (-1 : ℂ) ^ p.1 * eSmall β p.1 (2 ^ j) * eSmall β p.2 (2 ^ j)
         = AA β p.1 j * AA β p.2 j * Q ^ 4 := by
     intro p hp
-    simp only [hFdef, Finset.mem_filter, Finset.mem_antidiagonal] at hp
+    simp only [hFdef, Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal] at hp
     obtain ⟨⟨hsum, h1, h2⟩, hpar⟩ := hp
     have he1 : p.1 % 2 = 0 := by omega
     have he2 : p.2 % 2 = 0 := by omega
@@ -132,15 +132,15 @@ theorem bb_rec_approx (hβ : IsPisot β) {U : ℝ} {J₀ : ℕ}
   -- `bb k j = A_{2k} j`
   rw [← hJ₂ j hj2] at hiso
   -- pull the sums out
-  have hS1 : (∑ q ∈ Finset.antidiagonal (k - 1), -(bb β q.1 j * bb β q.2 j * Q ^ 2))
-      = -((∑ q ∈ Finset.antidiagonal (k - 1), bb β q.1 j * bb β q.2 j) * Q ^ 2) := by
+  have hS1 : (∑ q ∈ Finset.HasAntidiagonal.antidiagonal (k - 1), -(bb β q.1 j * bb β q.2 j * Q ^ 2))
+      = -((∑ q ∈ Finset.HasAntidiagonal.antidiagonal (k - 1), bb β q.1 j * bb β q.2 j) * Q ^ 2) := by
     rw [Finset.sum_mul, ← Finset.sum_neg_distrib]
   have hS2 : (∑ p ∈ {p ∈ F | ¬ p.1 % 2 = 1}, AA β p.1 j * AA β p.2 j * Q ^ 4)
       = (∑ p ∈ {p ∈ F | ¬ p.1 % 2 = 1}, AA β p.1 j * AA β p.2 j) * Q ^ 4 := by
     rw [Finset.sum_mul]
   rw [hS1, hS2] at hiso
   -- divide by `Q²` and identify the error term
-  set S : ℂ := ∑ q ∈ Finset.antidiagonal (k - 1), bb β q.1 j * bb β q.2 j with hSdef
+  set S : ℂ := ∑ q ∈ Finset.HasAntidiagonal.antidiagonal (k - 1), bb β q.1 j * bb β q.2 j with hSdef
   set T : ℂ := ∑ p ∈ {p ∈ F | ¬ p.1 % 2 = 1}, AA β p.1 j * AA β p.2 j with hTdef
   have hmain : 2 * bb β k j - (S + (if k % 2 = 1 then bb β ((k - 1) / 2) (j + 1) else 0))
       = (if k % 2 = 1 then 0 else (-1 : ℂ) ^ k * AA β k (j + 1) * Q ^ 2) - T * Q ^ 2 := by
@@ -177,7 +177,7 @@ theorem bb_rec_approx (hβ : IsPisot β) {U : ℝ} {J₀ : ℕ}
     refine le_trans (norm_sum_le _ _) ?_
     have hb : ∀ p ∈ {p ∈ F | ¬ p.1 % 2 = 1}, ‖AA β p.1 j * AA β p.2 j‖ ≤ C ^ 2 := by
       intro p hp
-      simp only [hFdef, Finset.mem_filter, Finset.mem_antidiagonal] at hp
+      simp only [hFdef, Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal] at hp
       obtain ⟨⟨hsum, h1, h2⟩, _⟩ := hp
       rw [norm_mul, pow_two]
       exact mul_le_mul (hJ₁ p.1 (by omega) (by omega) j hj1)
@@ -190,7 +190,7 @@ theorem bb_rec_approx (hβ : IsPisot β) {U : ℝ} {J₀ : ℕ}
           refine mul_le_mul_of_nonneg_right ?_ (by positivity)
           have h2 : F.card ≤ 2 * k + 1 := by
             rw [hFdef]
-            have h := Finset.card_filter_le (Finset.antidiagonal (2 * k))
+            have h := Finset.card_filter_le (Finset.HasAntidiagonal.antidiagonal (2 * k))
               (fun p : ℕ × ℕ => p.1 ≠ 0 ∧ p.2 ≠ 0)
             rwa [Finset.Nat.card_antidiagonal] at h
           have h1 := Finset.card_filter_le F (fun p : ℕ × ℕ => ¬ p.1 % 2 = 1)

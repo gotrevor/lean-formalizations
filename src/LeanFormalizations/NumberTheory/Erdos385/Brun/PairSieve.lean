@@ -162,7 +162,7 @@ lemma selbergTerms_div_nu_le {d : ℕ} (hd : d ∣ primorial y) :
   have hd' : (d : ℝ) = ∏ p ∈ d.primeFactors, (p : ℝ) := by
     rw [← Nat.cast_prod, Nat.prod_primeFactors_of_squarefree hsq]
   rw [hd']
-  refine prod_le_prod (fun p hp => ?_) (fun p hp => ?_)
+  refine prod_le_prod₀ (fun p hp => ?_) (fun p hp => ?_)
   · have hp' := Nat.prime_of_mem_primeFactors hp
     change 0 ≤ (1 - prodPrimeFactors (nuP h) p)⁻¹
     rw [prodPrimeFactors_apply hp'.ne_zero, hp'.primeFactors, prod_singleton]

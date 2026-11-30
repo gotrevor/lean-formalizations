@@ -43,8 +43,8 @@ theorem comparison_principle (K : ℝ → ℝ≥0∞) (hK : Measurable K)
     with hF
   have hFm : Measurable F := by
     refine Measurable.ite ?_ ?_ measurable_const
-    · exact (measurableSet_lt measurable_const measurable_fst).inter
-        (measurableSet_lt (measurable_fst.sub measurable_const) measurable_snd)
+    · exact (measurableSet_lt (measurable_const (a := (2 : ℝ))) measurable_fst).inter
+        (measurableSet_lt (measurable_fst.sub_const (1 : ℝ)) measurable_snd)
     · exact ((hK.comp measurable_snd).div (ENNReal.measurable_ofReal.comp measurable_snd)).mul
         (ENNReal.measurable_ofReal.comp (measurable_fst.sub measurable_const))
   have h1 : ∫⁻ u in Ioi 2, K u * ENNReal.ofReal (u - 1) ≤ ∫⁻ s, ∫⁻ u, F (s, u) := by

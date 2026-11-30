@@ -113,8 +113,8 @@ lemma sol_eq (σ : ℝ) {s : ℝ} (hs : 2 ≤ s) :
 lemma shift_ii (σ : ℝ) {a b : ℝ} (ha : 2 ≤ a) (hb : 2 ≤ b) :
     IntervalIntegrable (fun t => sol σ (t - 1) / (t - 1)) volume a b := by
   refine ContinuousOn.intervalIntegrable ?_
-  refine ContinuousOn.div ((sol_continuous σ).comp (by fun_prop)).continuousOn
-    (by fun_prop) fun t ht => ?_
+  refine ContinuousOn.div (f := fun t => sol σ (t - 1)) (g := fun t => t - 1)
+    ((sol_continuous σ).comp (by fun_prop)).continuousOn (by fun_prop) fun t ht => ?_
   have : min a b ≤ t := ht.1
   have : 2 ≤ min a b := le_min ha hb
   linarith

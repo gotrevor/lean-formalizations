@@ -36,7 +36,7 @@ lemma ringHom_map_multiset_esymm {R S : Type*} [CommSemiring R] [CommSemiring S]
     f (s.esymm m) = (s.map f).esymm m := by
   unfold Multiset.esymm
   induction' s using Multiset.induction_on with a s ih generalizing m
-  · cases m <;> simp +decide
+  · cases m <;> simp +decide [Multiset.powersetCard_zero_right]
   · rcases m with ( _ | m ) <;> simp_all +decide [ Multiset.powersetCard_cons ]
     simp +decide [ ← ih, Multiset.sum_map_mul_left ]
 
@@ -81,8 +81,8 @@ lemma esymm_theta_mem_range (n : ℕ) (theta : Fin n → ℂ) (G : Polynomial �
     (i : ℕ) :
     ((Finset.univ : Finset (Fin n)).val.map theta).esymm i ∈ Set.range (algebraMap ℚ ℂ) := by
   by_cases hi_le_d : i ≤ G.natDegree
-  · have h_vieta : Multiset.esymm (Multiset.map theta (Finset.univ.val)) i = (-1 : ℂ) ^ i * Polynomial.coeff (G.map (algebraMap ℚ ℂ)) (G.natDegree - i) := by
-      have h_coeff_eq_esymm_roots : Polynomial.coeff (G.map (algebraMap ℚ ℂ)) (G.natDegree - i) = Polynomial.leadingCoeff (G.map (algebraMap ℚ ℂ)) * (-1)^(G.natDegree - (G.natDegree - i)) * Multiset.esymm (G.map (algebraMap ℚ ℂ)).roots (G.natDegree - (G.natDegree - i)) := by
+  · have h_vieta : Multiset.esymm (Multiset.map theta (Finset.univ.val)) i = (-1 : ℂ) ^ i * (G.map (algebraMap ℚ ℂ)).coeff (G.natDegree - i) := by
+      have h_coeff_eq_esymm_roots : (G.map (algebraMap ℚ ℂ)).coeff (G.natDegree - i) = Polynomial.leadingCoeff (G.map (algebraMap ℚ ℂ)) * (-1)^(G.natDegree - (G.natDegree - i)) * Multiset.esymm (G.map (algebraMap ℚ ℂ)).roots (G.natDegree - (G.natDegree - i)) := by
         convert Polynomial.coeff_eq_esymm_roots_of_card _ _ using 1
         all_goals try infer_instance
         · rw [ Polynomial.natDegree_map_of_leadingCoeff_ne_zero ] ; aesop

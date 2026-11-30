@@ -249,7 +249,7 @@ theorem not_shortIntervalPNTUnitWindow : ¬ ShortIntervalPNTUnitWindow := by
     omega
   have e3 : Nat.primeCounting (2 * N + 2) = Nat.primeCounting (2 * N + 1) := by
     simp only [Nat.primeCounting, Nat.primeCounting']
-    rw [Nat.count_succ (p := Nat.Prime) (n := 2 * N + 2), if_neg hnp, add_zero]
+    rw [Nat.count_succ (p := Nat.Prime) (n := 2 * N + 2), ite_eq_right hnp, add_zero]
   rw [e1, e2, e3, sub_self] at h
   have hpos : 0 < Real.log (2 * (2 * N + 1 : ℝ)) := Real.log_pos (by
     have : (0 : ℝ) ≤ N := by positivity
@@ -290,7 +290,7 @@ theorem mellin_eq_intervalIntegral {g : ℝ → ℂ} {a b : ℝ} (ha : 0 < a) (h
     mellin g s = ∫ x in (a / 2)..(b + 1), (x : ℂ) ^ (s - 1) * g x := by
   rw [mellin, intervalIntegral.integral_of_le (by linarith),
     setIntegral_eq_of_subset_of_forall_sdiff_eq_zero (s := Set.Ioc (a / 2) (b + 1)) measurableSet_Ioi
-      (fun x hx => show 0 < x by linarith [hx.1])]
+      (fun x hx => Set.mem_Ioi.mpr (show (0 : ℝ) < x by linarith [hx.1]))]
   · rfl
   · intro x hx
     have : g x = 0 := by
@@ -450,7 +450,7 @@ theorem zetaH_differentiableAt {w : ℂ} (hw : w ≠ 1) (hz : riemannZeta w ≠ 
   have hw1 : w - 1 ≠ 0 := sub_ne_zero.2 hw
   unfold zetaH
   exact (hd.div (differentiableAt_riemannZeta hw) hz).add
-    ((differentiableAt_const _).div (differentiableAt_id.sub_const _) hw1)
+    ((differentiableAt_const (1 : ℂ)).div (differentiableAt_id.sub_const (1 : ℂ)) hw1)
 
 open LeanFormalizations.Literature in
 /-- **VK ⇒ `H` extends holomorphically across `w = 1`.**  The hypothesis at `T = 3` bounds `H` on
@@ -684,8 +684,7 @@ theorem mainTerm_eq_vertical {f : ℝ → ℂ} (hf : ∀ k : ℕ, ContDiff ℝ k
     intro x hx
     rw [mellin_inversion_two hf ha hab hs (div_pos hx hP0), ← mul_assoc, mul_comm _ c, mul_assoc,
       ← integral_const_mul]
-    congr 1
-    refine integral_congr_ae (Eventually.of_forall fun y => ?_)
+    refine congrArg (c * ·) (integral_congr_ae (Eventually.of_forall fun y => ?_))
     have hx0 : (x : ℂ) ≠ 0 := by exact_mod_cast hx.ne'
     simp only [hΦ, hs_def]
     rw [show ((x / P : ℝ) : ℂ) = (x : ℂ) * ((P⁻¹ : ℝ) : ℂ) by push_cast; ring,
@@ -746,7 +745,7 @@ theorem mainTerm_eq_vertical {f : ℝ → ℂ} (hf : ∀ k : ℕ, ContDiff ℝ k
     rw [hPinv, smul_eq_mul] at h1
     rw [mul_comm, ← h1, mellin]
     rw [setIntegral_eq_of_subset_of_ae_sdiff_eq_zero measurableSet_Ioi.nullMeasurableSet
-      (fun x (hx : (1:ℝ) < x) => show (0:ℝ) < x by linarith)]
+      (fun x (hx : x ∈ Set.Ioi (1:ℝ)) => Set.mem_Ioi.mpr (show (0:ℝ) < x by linarith [Set.mem_Ioi.mp hx]))]
     · refine setIntegral_congr_fun measurableSet_Ioi fun x _ => ?_
       simp only [smul_eq_mul]
       rw [show 1 - (t : ℂ) * I - 1 = -(t * I) by ring, div_eq_inv_mul]
@@ -774,8 +773,7 @@ theorem twist_inversion {f : ℝ → ℂ} (hf : ∀ k : ℕ, ContDiff ℝ k f) {
       ∫ y : ℝ, (x : ℂ) ^ (-(2 + y * I + t * I)) * (mellin f (2 + y * I) * (P : ℂ) ^ (2 + y * I)) := by
   rw [mellin_inversion_two hf ha hab hs (div_pos hx hP0), ← mul_assoc,
     mul_comm _ ((1 / (2 * π) : ℝ) : ℂ), mul_assoc, ← integral_const_mul]
-  congr 1
-  refine integral_congr_ae (Eventually.of_forall fun y => ?_)
+  refine congrArg (((1 / (2 * π) : ℝ) : ℂ) * ·) (integral_congr_ae (Eventually.of_forall fun y => ?_))
   have hx0 : (x : ℂ) ≠ 0 := by exact_mod_cast hx.ne'
   beta_reduce
   rw [show ((x / P : ℝ) : ℂ) = (x : ℂ) * ((P⁻¹ : ℝ) : ℂ) by push_cast; ring,
@@ -1353,7 +1351,7 @@ theorem not_smoothPrimeSumVKMRNorm_of_VK (h : SmoothPrimeSumVK) : ¬ SmoothPrime
   have hcont : ContinuousOn (fun x : ℝ => ((x : ℂ) ^ ((1 - I) - 1)) • F x) (Set.Icc (1/2) (3/2)) := by
     intro x hx
     apply ContinuousAt.continuousWithinAt
-    apply ContinuousAt.smul
+    refine ContinuousAt.smul (f := fun x : ℝ => (x : ℂ) ^ ((1 - I) - 1)) (g := fun x => F x) ?_ ?_
     · exact continuousAt_ofReal_cpow_const x _ (Or.inr (by linarith [hx.1]))
     · exact (Complex.continuous_ofReal.comp b.continuous).continuousAt
   have hint : IntegrableOn (fun x : ℝ => ((x : ℂ) ^ ((1 - I) - 1)) • F x) (Set.Ioi 0) := by
@@ -1361,12 +1359,12 @@ theorem not_smoothPrimeSumVKMRNorm_of_VK (h : SmoothPrimeSumVK) : ¬ SmoothPrime
     rw [hsupp x (fun h => hx.2 ⟨h.1.le, h.2.le⟩), smul_zero]
   have key : 0 < (mellin F (1 - I)).re := by
     rw [mellin]; show 0 < @RCLike.re ℂ _ _; rw [← integral_re hint]; show 0 < ∫ x in Set.Ioi (0:ℝ), (((x : ℂ) ^ ((1 - I) - 1)) • F x).re
-    rw [setIntegral_congr_fun measurableSet_Ioi (fun x hx => hre x hx)]
+    rw [setIntegral_congr_fun measurableSet_Ioi (fun x hx => hre x (Set.mem_Ioi.mp hx))]
     have hg0 : ∀ x ∉ Set.Ioo (1/2 : ℝ) (3/2), Real.cos (Real.log x) * b x = 0 := by
       intro x hx
       have := hsupp x hx; simp only [hF, Complex.ofReal_eq_zero] at this; simp [this]
     rw [setIntegral_eq_of_subset_of_forall_sdiff_eq_zero (s := Set.Ioc (1/2 : ℝ) (3/2)) measurableSet_Ioi
-      (fun x hx => show (0:ℝ) < x by linarith [hx.1]) (fun x hx => hg0 x (fun h => hx.2 ⟨h.1, h.2.le⟩)),
+      (fun x hx => Set.mem_Ioi.mpr (show (0:ℝ) < x by linarith [hx.1])) (fun x hx => hg0 x (fun h => hx.2 ⟨h.1, h.2.le⟩)),
       ← intervalIntegral.integral_of_le (by norm_num)]
     refine intervalIntegral.intervalIntegral_pos_of_pos_on ?_ (fun x hx => ?_) (by norm_num)
     · apply ContinuousOn.intervalIntegrable
@@ -1645,7 +1643,7 @@ theorem card_badWindow_le {δ κ : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 4) (hκ 
   set N := ⌊(1 + δ / 2) * Z⌋₊ + 1
   set T := (Finset.range N).filter (· ∈ badWindow δ Z)
   have hBT : badWindow δ Z = ↑T := by
-    ext n; simp only [T, Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq]
+    ext n; simp only [T, Finset.coe_filter, Finset.mem_range, Set.mem_ofPred_eq]
     constructor
     · intro hn; refine ⟨?_, hn⟩
       have := Nat.le_floor hn.2.1; omega
@@ -1736,7 +1734,7 @@ theorem sum_pairs_le_sum_primeFactors (I P : Finset ℕ) (Q : ℕ → Finset ℕ
           Nat.eq_of_mul_eq_mul_left (hP p hp) h
         calc ((Q p).card : ℝ) * w p = ∑ q ∈ Q p, w p := by simp
           _ ≤ ∑ q ∈ Q p, T' (p * q) p := Finset.sum_le_sum fun q hq => by
-              simp only [T', if_pos (hPQ p hp q hq).2.1]; exact (hPQ p hp q hq).2.2
+              simp only [T', ite_eq_left (hPQ p hp q hq).2.1]; exact (hPQ p hp q hq).2.2
           _ = ∑ m ∈ (Q p).image (fun q => p * q), T' m p := (Finset.sum_image (f := fun m => T' m p) hinj).symm
           _ ≤ ∑ m ∈ I, T' m p := Finset.sum_le_sum_of_subset_of_nonneg
               (fun m hm => by
@@ -2017,7 +2015,7 @@ theorem longAverage_lower (hPNT : MediumPNTStatement) {δ : ℝ} (hδ : 0 < δ) 
       refine ⟨Finset.mem_Icc.2 ⟨hq3, hq4⟩, Nat.mem_primeFactors.2 ⟨hpp, dvd_mul_right p q,
         mul_ne_zero hpp.ne_zero hqp.ne_zero⟩, ?_⟩
       simp only [hTdef]
-      rw [Nat.mul_div_cancel_left q hpp.pos, if_pos ⟨hqp, hq1, hq2⟩]
+      rw [Nat.mul_div_cancel_left q hpp.pos, ite_eq_left ⟨hqp, hq1, hq2⟩]
       have : g (p / √Z) = 1 := hg.2.2.2 _ (by rw [le_div_iff₀ hsZ]; linarith)
         (by rw [div_le_iff₀ hsZ]; linarith)
       rw [this, mul_one])
@@ -2147,7 +2145,7 @@ theorem coeffA_facts {δ Z : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 4) (hZ : 1 < Z
     by_cases hm2 : m < 2
     · have : ∀ p, T p = 0 := fun p => by
         simp only [hT]
-        rw [if_neg]
+        rw [ite_eq_right]
         rintro ⟨hq, -⟩
         have : m / p ≤ 1 := (Nat.div_le_self m p).trans (by omega)
         have := hq.two_le; omega
@@ -2232,11 +2230,11 @@ theorem coeffA_mul_log_eq {δ Z : ℝ} (hδ : 0 < δ) (hZ : 1 < Z) {g : ℝ → 
       have hm0 : m ≠ 0 := by
         rintro rfl; rw [Nat.zero_div] at hqp; exact Nat.not_prime_zero hqp
       exact ⟨p, Nat.mem_primeFactors.2 ⟨hpp, hpd, hm0⟩, by
-        rw [if_pos ((mem_setQ hδ).1 hq)]; exact hne, rfl⟩
+        rw [ite_eq_left ((mem_setQ hδ).1 hq)]; exact hne, rfl⟩
     · exact absurd rfl hne
   · intro p hpm hne
     have h := coeffA_term_ne_zero hZ hg hδ hpm hne
-    rw [if_pos ⟨h.1, h.2.1, h.2.2.1⟩, if_pos ⟨Nat.dvd_of_mem_primeFactors hpm,
+    rw [ite_eq_left ⟨h.1, h.2.1, h.2.2.1⟩, ite_eq_left ⟨Nat.dvd_of_mem_primeFactors hpm,
       (mem_setQ hδ).2 ⟨h.1, h.2.1, h.2.2.1⟩⟩]
 
 /-- **W3c (fact 3).**  `A(s) = P(s) Q(s) / log Z`. -/
@@ -2266,7 +2264,7 @@ theorem LSeries_coeffC_eq {δ Z : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 4) (hZ : 
   have hsupp : ∀ p ∈ setP Z, ∀ m ∉ (setQ δ Z).image (fun q => p * q), f p m = 0 := by
     intro p _ m hm
     simp only [hf]
-    rw [if_neg, zero_mul]
+    rw [ite_eq_right, zero_mul]
     rintro ⟨hpd, hq⟩
     exact hm (Finset.mem_image.2 ⟨m / p, hq, Nat.mul_div_cancel' hpd⟩)
   have hsum1 : ∀ p ∈ setP Z, Summable (f p) := fun p hp =>
@@ -2277,7 +2275,7 @@ theorem LSeries_coeffC_eq {δ Z : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 4) (hZ : 
     rw [tsum_eq_sum (hsupp p hp), Finset.sum_image (fun a _ b _ h => Nat.eq_of_mul_eq_mul_left hp0 h)]
     refine Finset.sum_congr rfl fun q hq => ?_
     simp only [hf]
-    rw [if_pos ⟨dvd_mul_right p q, by rw [Nat.mul_div_cancel_left q hp0]; exact hq⟩]
+    rw [ite_eq_left ⟨dvd_mul_right p q, by rw [Nat.mul_div_cancel_left q hp0]; exact hq⟩]
     push_cast
     rw [Complex.natCast_mul_natCast_cpow]; ring
   rw [LSeries, tsum_congr hterm, tsum_div_const, Summable.tsum_finsetSum hsum1,
@@ -2302,7 +2300,7 @@ theorem mellin_one_sub_mul_I_decay {f : ℝ → ℂ} (hf : ContDiff ℝ 1 f) {a 
   have hmel : mellin f s = ∫ x in a..b, f x * (s * (x : ℂ) ^ (s - 1)) / s := by
     rw [mellin, intervalIntegral.integral_of_le hab,
       setIntegral_eq_of_subset_of_forall_sdiff_eq_zero (s := Set.Ioc a b) measurableSet_Ioi
-      (fun x hx => show 0 < x by linarith [hx.1])]
+      (fun x hx => Set.mem_Ioi.mpr (show (0 : ℝ) < x by linarith [hx.1]))]
     · refine setIntegral_congr_fun measurableSet_Ioc fun x _ => ?_
       rw [smul_eq_mul]; field_simp
     · intro x hx
@@ -2636,7 +2634,7 @@ theorem primeQ_meanSquare (hMVT : MontgomeryVaughanMVT) {δ : ℝ} (hδ : 0 < δ
   have hsupp : ∀ n, (n = 0 ∨ N < n) → a n = 0 := by
     intro n hn
     simp only [ha]
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hq
     have := (mem_setQ hδ).1 hq
     rcases hn with rfl | hn
@@ -2651,7 +2649,7 @@ theorem primeQ_meanSquare (hMVT : MontgomeryVaughanMVT) {δ : ℝ} (hδ : 0 < δ
     have hsub : (Finset.range (N + 1)).filter (fun q : ℕ => q.Prime ∧ √Z ≤ (q : ℝ)) = setQ δ Z := rfl
     rw [hsub, ← Finset.sum_filter_add_sum_filter_not (Finset.range (N + 1)) (· ∈ setQ δ Z)]
     rw [Finset.sum_eq_zero (s := (Finset.range (N + 1)).filter (fun n => n ∉ setQ δ Z))
-      (fun n hn => by simp only [ha]; rw [if_neg (Finset.mem_filter.1 hn).2, zero_mul]), add_zero]
+      (fun n hn => by simp only [ha]; rw [ite_eq_right (Finset.mem_filter.1 hn).2, zero_mul]), add_zero]
     have : (Finset.range (N + 1)).filter (· ∈ setQ δ Z) = setQ δ Z := by
       ext n; simp only [Finset.mem_filter]
       constructor
@@ -2659,7 +2657,7 @@ theorem primeQ_meanSquare (hMVT : MontgomeryVaughanMVT) {δ : ℝ} (hδ : 0 < δ
       · intro h; exact ⟨(Finset.mem_filter.1 h).1, h⟩
     rw [this]
     refine Finset.sum_congr rfl fun n hn => ?_
-    simp only [ha]; rw [if_pos hn]
+    simp only [ha]; rw [ite_eq_left hn]
     have hn0 : (n : ℂ) ≠ 0 := by
       have := ((mem_setQ hδ).1 hn).1.pos; exact_mod_cast this.ne'
     rw [show -(1 + (t : ℂ) * I) = -1 + -((t : ℂ) * I) by ring,
@@ -3292,7 +3290,7 @@ theorem almost_all_F385 (h1 : MR16Lemma14) (h2 : MontgomeryVaughanMVT) (h3 : VKZ
     eventually_gt_atTop 1] with Z hb hl hv hε' hZ
   have hset : {n : ℕ | (F n : ℝ) < n + (1 - δ) * √n ∧ Z + paramH δ Z ≤ n ∧
       (n : ℝ) ≤ (1 + δ / 2) * Z} = badWindow δ Z := by
-    ext n; simp only [badWindow, Set.mem_setOf_eq]; tauto
+    ext n; simp only [badWindow, Set.mem_ofPred_eq]; tauto
   rw [hset]
   have hlZ : 0 < Real.log Z := Real.log_pos hZ
   set μ := c₁ * δ / Real.log Z ^ 2 with hμ

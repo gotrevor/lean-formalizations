@@ -199,7 +199,7 @@ lemma siftMin_two (N : ℕ) : siftMin N 2 = N := by
 
 lemma Vw_le_one (w : ℕ) : Vw w ≤ 1 := by
   unfold Vw LeanFormalizations.Mertens.primeProd
-  refine prod_le_one (fun p hp => (LeanFormalizations.Mertens.one_sub_inv_pos_of_prime
+  refine prod_le_one₀ (fun p hp => (LeanFormalizations.Mertens.one_sub_inv_pos_of_prime
     (mem_filter.mp hp).2).le) fun p hp => ?_
   have : (0 : ℝ) ≤ (p : ℝ)⁻¹ := by positivity
   linarith
