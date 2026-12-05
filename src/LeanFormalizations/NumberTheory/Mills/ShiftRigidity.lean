@@ -1244,7 +1244,7 @@ theorem exists_poly_of_mem_cycField {ζ : AlgQ} (hζ : IsPrimitiveRoot ζ 13) {y
     · rw [← h]; exact hmem
     · rw [← neg_neg z, ← h]; exact neg_mem hmem
   have hy' : y ∈ ℚ⟮ζ⟯.toSubalgebra := hle hy
-  rw [IntermediateField.adjoin_simple_toSubalgebra_of_integral hint,
+  rw [IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic hint.isAlgebraic,
     Algebra.adjoin_singleton_eq_range_aeval] at hy'
   obtain ⟨q, hq⟩ := hy'
   exact ⟨q, hq⟩
@@ -1367,7 +1367,7 @@ theorem isZ_of_ev {ζ : AlgQ} (hζ : IsPrimitiveRoot ζ 13) (a : E1Cert.Cyc)
   have hcoef : ∀ i : Fin 12, g i = 0 := by
     intro i
     have := congrArg (fun p : ℚ[X] => p.coeff i) hP0
-    simp only [hP, finset_sum_coeff, coeff_C_mul, coeff_X_pow, coeff_zero] at this
+    simp only [hP, finsetSum_coeff, coeff_C_mul, coeff_X_pow, coeff_zero] at this
     rw [Finset.sum_eq_single i] at this
     · simpa using this
     · intro j _ hj

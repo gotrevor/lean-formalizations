@@ -526,7 +526,7 @@ theorem exists_flip (M : IntermediateField ℚ AlgQ) {x : AlgQ} (hx : x ∉ M) (
   set c : M := ⟨x ^ 2, hx2⟩
   set g : M[X] := X ^ 2 - Polynomial.C c with hg
   have hgm : g.Monic := by rw [hg]; exact Polynomial.monic_X_pow_sub_C _ (by norm_num)
-  have hgd : g.natDegree = 2 := by rw [hg]; exact Polynomial.natDegree_X_pow_sub_C
+  have hgd : g.natDegree = 2 := by rw [hg]; exact Polynomial.natDegree_X_pow_sub_C _
   have hbr : ∀ z : AlgQ, aeval z g = z ^ 2 - x ^ 2 := by
     intro z; rw [hg]; simp [c]
   have hgirr : Irreducible g := by
@@ -1010,8 +1010,8 @@ theorem exists_int_poly {ζ : AlgQ} (hζ : IsPrimitiveRoot ζ 13) {q : ℚ[X]}
     simpa [hval] using hint
   have hcl := IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime hζ'
   obtain ⟨y, hy⟩ := hcl.isIntegral_iff.1 hint'
-  have hy2 : (y : cycField 13) ∈ Algebra.adjoin ℤ ({ζ'} : Set (cycField 13)) := y.2
-  rw [Algebra.adjoin_singleton_eq_range_aeval] at hy2
+  have hy2 : (y : cycField 13) ∈ (aeval ζ' : ℤ[X] →ₐ[ℤ] cycField 13).range := by
+    rw [← Algebra.adjoin_singleton_eq_range_aeval]; exact y.2
   obtain ⟨h, hh⟩ := hy2
   refine ⟨h, ?_⟩
   rw [← hval, ← hy]
@@ -1227,7 +1227,8 @@ theorem half_e1 {f : ℤ[X]} {α : ℝ} (hD : PisotData f α) {s : ℤ} (hs : Od
   set γ := v j / (c * e j ^ m) with hγdef
   have hγ2 : γ ^ 2 = ε * e j := by
     have hX : e j ^ s = (e j ^ m) ^ 2 * e j := by
-      rw [hm, zpow_add₀ (he0 j), zpow_one, show (2 : ℤ) * m = m * 2 by ring, zpow_mul]; norm_cast
+      rw [hm, zpow_add₀ (he0 j), zpow_one, show (2 : ℤ) * m = m * 2 by ring, zpow_mul]
+      rw [zpow_two, pow_two]
     have hne : c * e j ^ m ≠ 0 := mul_ne_zero hc0' (zpow_ne_zero _ (he0 j))
     have h1 : γ * (c * e j ^ m) = v j := div_mul_cancel₀ _ hne
     have h2 := congrArg (· ^ 2) h1

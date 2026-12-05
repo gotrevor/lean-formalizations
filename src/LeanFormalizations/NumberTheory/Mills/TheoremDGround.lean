@@ -114,7 +114,7 @@ lemma padicValNat_glCard_eq_sum {c p d : ℕ} (hc : c.Prime) (hp : p.Prime) (hpc
   have hnz : glCard d p ≠ 0 := by
     rw [glCard]
     exact Finset.prod_ne_zero_iff.2 fun i _ => hne i
-  rw [← Nat.factorization_def _ hc, glCard,
+  rw [Nat.padicValNat_def, ← Nat.factorization_def _ hc, glCard,
     Nat.factorization_prod (fun i _ => hne i)]
   rw [Finset.sum_apply']
   refine Finset.sum_congr rfl fun i _ => ?_

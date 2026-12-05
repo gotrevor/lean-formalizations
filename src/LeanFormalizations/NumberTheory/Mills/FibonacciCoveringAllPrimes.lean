@@ -155,7 +155,7 @@ lemma padicValNat_glCard_two_self {c : ℕ} (hc : c.Prime) :
     have : 0 < (c - 1) * (c + 1) := by positivity
     have : 0 < c * (c - 1) := by positivity
     positivity
-  rw [← Nat.factorization_def _ hc, hcard,
+  rw [Nat.padicValNat_def, ← Nat.factorization_def _ hc, hcard,
     Nat.factorization_mul (by positivity) (by positivity),
     Nat.factorization_mul hne1 hne2, Nat.factorization_mul hnec hne1]
   simp [hf1, hf2, hfc]
@@ -187,7 +187,7 @@ theorem pow_dvd_sub_or_add_of_lt_padicValNat_odd {c p n : ℕ} (hc : c.Prime) (h
       exact hpc ((Nat.prime_dvd_prime_iff_eq hc hp).1 hd).symm
     simp [Nat.factorization_eq_zero_iff, this]
   have hval : padicValNat c (glCard 2 p) = 2 * a + b := by
-    rw [← Nat.factorization_def _ hc, glCard_two_eq hp2,
+    rw [Nat.padicValNat_def, ← Nat.factorization_def _ hc, glCard_two_eq hp2,
       Nat.factorization_mul (by positivity) (by positivity),
       Nat.factorization_mul hne1 hne2, Nat.factorization_mul hnep hne1]
     simp only [Finsupp.add_apply]
@@ -394,7 +394,7 @@ theorem exists_shift_pow_congr {N : ℕ} (A : Matrix (Fin N) (Fin N) ℤ) {c : �
   -- split `T = c^s · e` with `c ∤ e`
   obtain ⟨s, hs⟩ : ∃ s, s = padicValNat c T := ⟨_, rfl⟩
   obtain ⟨e, he⟩ : ∃ e, e = T / c ^ s := ⟨_, rfl⟩
-  have hfac : T.factorization c = s := by rw [hs, Nat.factorization_def _ hc]
+  have hfac : T.factorization c = s := by rw [hs, Nat.factorization_def _ hc, Nat.padicValNat_def]
   have hsplit : c ^ s * e = T := by
     have hx := Nat.ordProj_mul_ordCompl_eq_self T c
     rw [hfac] at hx

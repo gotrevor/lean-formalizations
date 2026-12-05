@@ -302,9 +302,8 @@ theorem phiL_ge_bins {s s' : ℝ} (hs : 2 ≤ s) (hss' : s < s') {k : ℕ} (hk :
   have hcont : ContinuousAt (fun δ : ℝ => ∑ i ∈ range k, binE s h δ i) 0 := by
     unfold binE
     refine tendsto_finsetSum _ fun i _ => ?_
-    have h1 : ContinuousAt (fun δ : ℝ => (1 - δ) / (1 + δ)) 0 :=
-      (continuousAt_const.sub continuousAt_id).div (continuousAt_const.add continuousAt_id)
-        (by norm_num)
+    have h1 : ContinuousAt (fun δ : ℝ => (1 - δ) / (1 + δ)) 0 := by
+      fun_prop (disch := norm_num)
     exact (((continuous_const.sub continuous_id).max continuous_const).continuousAt.mul h1).mul
       continuousAt_const |>.mul (continuousAt_const.sub continuousAt_id)
   have hlim : Tendsto (fun δ : ℝ => ∑ i ∈ range k, binE s h δ i) (𝓝[Set.Ioo 0 1] 0)

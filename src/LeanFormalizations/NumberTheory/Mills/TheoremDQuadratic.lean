@@ -322,7 +322,7 @@ theorem stuck_alternation (a b : ℤ) {α β : ℝ} (hsum : α + β = a) (hprod 
         orderOf D ∣ glCard 2 (⌊α ^ (c ^ n + s)⌋₊) :=
     fun D _ => orderOf_dvd_glCard hPp D
   have hA : (glCard 2 (⌊α ^ (c ^ n + s)⌋₊)).factorization c ≤ n := by
-    rwa [Nat.factorization_def _ hc]
+    rwa [Nat.factorization_def _ hc, ← Nat.padicValNat_def]
   obtain ⟨j, hj1, hjd⟩ :=
     lucasV_stuck_period a b hPp hPb hc (glCard_two_pos hPp) hord hA s
   refine ⟨j, hj1, fun k hk => ?_⟩

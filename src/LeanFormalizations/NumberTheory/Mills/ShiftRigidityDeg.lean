@@ -72,11 +72,12 @@ theorem dvd_sq_sub_one_of_dvd_pow_sub_one {q e i : ℕ} (hq : q.Prime) (hq3 : q 
     rcases this with h' | h' <;> simp [Nat.pow_mod, h']
   have h3sq : 3 ∣ q ^ 2 - 1 := by omega
   have h3x : ¬ 3 ∣ q ^ 2 := fun hd => h3 (Nat.prime_three.dvd_of_dvd_pow hd)
-  have hlte := padicValNat.pow_sub_pow (p := 3) (x := q ^ 2) (y := 1) (by norm_num) hq2'
+  -- v4.36: the LTE and `padicValNat` dvd lemmas are restated through `multiplicity`.
+  have hlte := Nat.multiplicity_pow_sub_pow (p := 3) (x := q ^ 2) (y := 1) (by norm_num) hq2'
     (by simpa using h3sq) h3x (n := i) (by omega)
   rw [one_pow] at hlte
-  have hvi : padicValNat 3 i < i := by
-    have hd : 3 ^ padicValNat 3 i ∣ i := pow_padicValNat_dvd
+  have hvi : multiplicity 3 i < i := by
+    have hd : 3 ^ multiplicity 3 i ∣ i := pow_multiplicity_dvd _ _
     have := Nat.le_of_dvd (by omega) hd
     exact lt_of_lt_of_le (Nat.lt_pow_self (by norm_num)) this
   have hdiv : q ^ i - 1 ∣ (q ^ 2) ^ i - 1 := by
@@ -86,9 +87,9 @@ theorem dvd_sq_sub_one_of_dvd_pow_sub_one {q e i : ℕ} (hq : q.Prime) (hq3 : q 
   have hpos : (q ^ 2) ^ i - 1 ≠ 0 := by
     have : 1 < (q ^ 2) ^ i := one_lt_pow₀ hq2' (by omega)
     omega
-  have he : e ≤ padicValNat 3 ((q ^ 2) ^ i - 1) :=
-    (padicValNat_dvd_iff_le hpos).1 (h.trans hdiv)
-  exact (padicValNat_dvd_iff_le (by omega)).2 (by omega)
+  have he : e ≤ multiplicity 3 ((q ^ 2) ^ i - 1) :=
+    (multiplicity_dvd_iff_le hpos).1 (h.trans hdiv)
+  exact (multiplicity_dvd_iff_le (by omega)).2 (by omega)
 
 theorem coeff_zero_ne_zero_any {f : ℤ[X]} (hmon : f.Monic) (hirr : Irreducible f)
     (hdeg : 2 ≤ f.natDegree) : f.coeff 0 ≠ 0 := by

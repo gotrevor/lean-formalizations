@@ -99,6 +99,7 @@ theorem trace_compound (M : Matrix (Fin n) (Fin n) R) :
         (powersetCard.orderIsoOfFin s).toEquiv = powersetCard.ofFinEmbEquiv.symm s := by
       funext i
       simp [powersetCard.orderIsoOfFin, powersetCard.ofFinEmbEquiv_symm_apply]
+      rfl
     rw [← Matrix.det_submatrix_equiv_self (powersetCard.orderIsoOfFin s).toEquiv
       (M.submatrix (Subtype.val : ↥(s : Finset (Fin n)) → Fin n) Subtype.val),
       Matrix.submatrix_submatrix, he]

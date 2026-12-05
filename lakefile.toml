@@ -3,6 +3,7 @@ version = "0.1.0"
 keywords = ["math", "number-theory", "combinatorics", "formalization"]
 defaultTargets = ["LeanFormalizations"]
 srcDir = "src"
+allowNonModules = true
 
 [[require]]
 name = "mathlib"

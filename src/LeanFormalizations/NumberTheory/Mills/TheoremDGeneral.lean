@@ -361,7 +361,7 @@ theorem eventually_floor_eq_traceSeq (f : ℤ[X]) (hmon : f.Monic)
       intro i hi
       exact tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg _)
         (hsmall i (Finset.ne_of_mem_erase hi))
-    simpa using tendsto_finset_sum (Finset.univ.erase i₀) h
+    simpa using tendsto_finsetSum (Finset.univ.erase i₀) h
   have heven : ∀ᶠ N : ℕ in atTop, (∑ i ∈ Finset.univ.erase i₀, ‖e i‖ ^ N) < 1 :=
     htend.eventually_lt_const one_pos
   filter_upwards [heven] with N hN
@@ -1070,7 +1070,7 @@ theorem stuck_alternation_general (f : ℤ[X]) {α : ℝ} (hα : 1 < α) {c : �
         orderOf D ∣ glCard f.natDegree (⌊α ^ (c ^ n + s)⌋₊) :=
     fun D _ => orderOf_dvd_glCard_d hPp D
   have hA : (glCard f.natDegree (⌊α ^ (c ^ n + s)⌋₊)).factorization c ≤ n := by
-    rwa [Nat.factorization_def _ hc]
+    rwa [Nat.factorization_def _ hc, ← Nat.padicValNat_def]
   have hQpos : 0 < glCard f.natDegree (⌊α ^ (c ^ n + s)⌋₊) := by
     rcases Nat.eq_zero_or_pos f.natDegree with h | h
     · rw [glCard, h]; simp
