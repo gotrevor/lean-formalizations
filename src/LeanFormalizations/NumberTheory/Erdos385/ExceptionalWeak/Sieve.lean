@@ -118,7 +118,7 @@ theorem sieve_count_weak {C : ℝ} (h1 : LSWith C) {X y Q R j : ℕ} (s : ℕ) (
       rw [prod_union (hdisj T hT), ← primorial_eq_prod_ps]
       apply Nat.mul_le_mul_left
       have hc := (mem_powersetCard.1 hT).2
-      calc ∏ p ∈ T, p ≤ ∏ _p ∈ T, R := prod_le_prod' fun p hp =>
+      calc ∏ p ∈ T, p ≤ ∏ _p ∈ T, R := prod_le_prod fun p hp =>
             (hpool p ((mem_powersetCard.1 hT).1 hp)).2.2
         _ = R ^ j := by rw [prod_const, hc]
   set lower : ℝ := (∏ p ∈ ps y, ((p : ℝ) - 1)) * ((A.card : ℝ) / R) ^ j

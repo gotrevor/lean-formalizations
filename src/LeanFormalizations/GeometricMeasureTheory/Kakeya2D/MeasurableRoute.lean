@@ -117,7 +117,7 @@ theorem exists_continuum_dominant_scale {a : ℝ → Plane} (ha : Measurable a)
       = {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1 ∧ a θ + t • dir θ ∈ ⋃ n ∈ (g ⁻¹' {j} : Set ℕ), C n} := by
     intro j θ
     ext t
-    simp only [hT, Set.mem_iUnion, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff,
+    simp only [hT, Set.mem_iUnion, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff,
       exists_prop]
     constructor
     · rintro ⟨n, hn, ht, hmem⟩; exact ⟨ht, n, hn, hmem⟩
@@ -138,7 +138,7 @@ theorem exists_continuum_dominant_scale {a : ℝ → Plane} (ha : Measurable a)
   have hTunion : ∀ θ, (⋃ n, T n θ)
       = {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1 ∧ a θ + t • dir θ ∈ ⋃ n, C n} := by
     intro θ; ext t
-    simp only [hT, Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [hT, Set.mem_iUnion, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨n, ht, hmem⟩; exact ⟨ht, n, hmem⟩
     · rintro ⟨ht, n, hmem⟩; exact ⟨n, ht, hmem⟩
@@ -286,7 +286,7 @@ theorem exists_shift_ge_integral (j : ℕ) {f : ℝ → ℝ≥0∞} (hf : Measur
   have hcell : {α | ¬ (α ∈ Set.Ico (0 : ℝ) w → g α = ((N : ℕ) : ℝ≥0∞) * I)}
       = Set.Ico (0 : ℝ) w := by
     ext α
-    simp only [Set.mem_setOf_eq, Classical.not_imp]
+    simp only [Set.mem_ofPred_eq, Classical.not_imp]
     constructor
     · rintro ⟨h, _⟩; exact h
     · intro hα; exact ⟨hα, (hlt α hα).ne⟩
@@ -406,7 +406,7 @@ theorem volume_coveredFiber_biUnion_subsingleton_zero {a w : Plane} (hw : w ≠ 
   have hsplit : {t : ℝ | t ∈ I ∧ a + t • w ∈ ⋃ n ∈ s, C n}
       = ⋃ n ∈ s, {t : ℝ | t ∈ I ∧ a + t • w ∈ C n} := by
     ext t
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, exists_prop]
     constructor
     · rintro ⟨ht, n, hn, hmem⟩; exact ⟨n, hn, ht, hmem⟩
     · rintro ⟨n, hn, ht, hmem⟩; exact ⟨ht, n, hn, hmem⟩

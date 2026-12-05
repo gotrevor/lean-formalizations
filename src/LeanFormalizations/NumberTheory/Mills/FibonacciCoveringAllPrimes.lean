@@ -679,7 +679,7 @@ theorem fib_prime_pow_covering {c : ℕ} (hc : c.Prime) (hc2 : c ≠ 2) (hc5 : c
     · simp only [dite_eq_right hh]
       exact le_refl 1
   refine ⟨m, ∏ h ∈ S, Jf h, ?_, P, ?_⟩
-  · exact Finset.one_le_prod' (fun h _ => hJpos h)
+  · exact Finset.one_le_prod (fun h _ => hJpos h)
   intro h hh
   have hhS : h ∈ S := hmemS h hh
   obtain ⟨hpr, hpd, hpv⟩ := hPspec h hhS
@@ -883,7 +883,7 @@ theorem covering_of_good {c : ℕ} (hc : c.Prime) (S : Finset ℤ)
     · simp only [dite_eq_left hh]; exact hh.choose_spec.1
     · simp only [dite_eq_right hh]
       exact le_refl 1
-  refine ⟨m, ∏ h ∈ S, Jf h, Finset.one_le_prod' (fun h _ => hJpos h), P, ?_⟩
+  refine ⟨m, ∏ h ∈ S, Jf h, Finset.one_le_prod (fun h _ => hJpos h), P, ?_⟩
   intro h hhS
   obtain ⟨hpr, hpd, hpv⟩ := hPspec h hhS
   refine ⟨hpr, fun k => ?_⟩

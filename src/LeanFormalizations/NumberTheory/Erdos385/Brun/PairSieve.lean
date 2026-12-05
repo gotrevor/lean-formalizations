@@ -68,7 +68,7 @@ lemma gS_eq_nuP {h p : ℕ} (h2 : 2 ∣ h) (hp : p.Prime) :
 lemma squarefree_primorial (y : ℕ) : Squarefree (primorial y) := by
   unfold primorial
   refine Finset.squarefree_prod_of_pairwise_isCoprime (fun p hp q hq hpq => ?_) (fun p hp => ?_)
-  · simp only [coe_filter, mem_range, Set.mem_setOf_eq] at hp hq
+  · simp only [coe_filter, mem_range, Set.mem_ofPred_eq] at hp hq
     exact Nat.coprime_iff_isRelPrime.mp ((Nat.coprime_primes hp.2 hq.2).mpr hpq)
   · exact (mem_filter.mp hp).2.prime.squarefree
 

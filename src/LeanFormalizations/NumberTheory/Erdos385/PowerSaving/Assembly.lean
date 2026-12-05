@@ -66,7 +66,7 @@ theorem almost_all_of_badWindowPowerSaving {δ : ℝ} (hδ : 0 < δ) (hδ' : δ 
     by_cases hZs : Z < √X
     · have : {n : ℕ | n ∈ E' ∧ Z + paramH δ Z ≤ n ∧ (n : ℝ) ≤ (1 + δ / 2) * Z} = ∅ := by
         ext n
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, hE']
+        simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, hE']
         rintro ⟨⟨_, h2⟩, _, h3⟩
         nlinarith
       rw [this, Set.ncard_empty, Nat.cast_zero]; positivity

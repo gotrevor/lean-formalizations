@@ -98,7 +98,7 @@ theorem isKakeya_exists_aeCover {S : Set Plane} (h : IsKakeya S) {F : Set Plane}
   -- so the covered set is all of `[0,1]`
   have hset : {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1 ∧ p + t • dir θ ∈ F} = Set.Icc (0 : ℝ) 1 := by
     ext t
-    simp only [Set.mem_setOf_eq, Set.mem_Icc]
+    simp only [Set.mem_ofPred_eq, Set.mem_Icc]
     exact ⟨fun hh => hh.1, fun ht => ⟨ht, hfull t ⟨ht.1, ht.2⟩⟩⟩
   rw [hset, Real.volume_Icc, sub_zero, ENNReal.ofReal_one]
 
@@ -135,7 +135,7 @@ theorem kakeya_aeMeasurable_selection_of_jvn
   have hsec : ∀ θ ∈ Set.Icc (0 : ℝ) 1, ∃ p : Plane, (θ, p) ∈ G := by
     intro θ _
     obtain ⟨p, hp⟩ := isKakeya_exists_aeCover h hcov θ
-    exact ⟨p, by rw [hGdef, Set.mem_setOf_eq, hp]⟩
+    exact ⟨p, by rw [hGdef, Set.mem_ofPred_eq, hp]⟩
   obtain ⟨a, ha, hsel⟩ := jvn G hG hsec
   exact ⟨a, ha, fun θ hθ => hsel θ hθ⟩
 

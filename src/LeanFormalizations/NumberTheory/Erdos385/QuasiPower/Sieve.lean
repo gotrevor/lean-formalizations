@@ -104,7 +104,7 @@ theorem sieve_count_gen {C : ℝ} (h1 : LSWith C) {X Q R j : ℕ} (E : Finset �
       rw [prod_union (hdisj T hT)]
       apply Nat.mul_le_mul_left
       have hc := (mem_powersetCard.1 hT).2
-      calc ∏ p ∈ T, p ≤ ∏ _p ∈ T, R := prod_le_prod' fun p hp =>
+      calc ∏ p ∈ T, p ≤ ∏ _p ∈ T, R := prod_le_prod fun p hp =>
             (hpool p ((mem_powersetCard.1 hT).1 hp)).2.2
         _ = R ^ j := by rw [prod_const, hc]
   have hEterm : ∏ p ∈ E, ((p : ℝ) - 1) =

@@ -147,7 +147,7 @@ lemma nearSet_subset (S : Finset ℝ) (r : ℝ) :
   obtain ⟨s, hs, h1, h2⟩ := ht
   have hsS : |s| ≤ ∑ s ∈ S, |s| :=
     Finset.single_le_sum (f := fun s ↦ |s|) (fun _ _ ↦ abs_nonneg _) hs
-  simp only [mem_setOf_eq, abs_le]
+  simp only [mem_ofPred_eq, abs_le]
   constructor <;> cases abs_cases s <;> cases abs_cases r <;> linarith
 
 section LSeries
@@ -291,7 +291,7 @@ theorem mr16_masked {a : ℕ → ℂ} {X T₀ h₁ h₂ : ℝ} (hX : 2 ≤ X) (h
   have hESub : E ⊆ {ξ | |2 * Real.pi * ξ| ≤ R} := fun ξ hξ ↦ nearSet_subset S r hξ
   have hELo : ∀ ξ ∈ E, ξ ∉ bandLo T₀ := by
     intro ξ hξ hlo
-    simp only [hEdef, tSet, hEtdef, nearSet, mem_setOf_eq, mem_iUnion, mem_Icc,
+    simp only [hEdef, tSet, hEtdef, nearSet, mem_ofPred_eq, mem_iUnion, mem_Icc,
       exists_prop] at hξ
     obtain ⟨s, hs, h1, h2⟩ := hξ
     have := hS s hs
@@ -322,7 +322,7 @@ theorem mr16_masked {a : ℕ → ℂ} {X T₀ h₁ h₂ : ℝ} (hX : 2 ≤ X) (h
       ((|2 * Real.pi * η| ≤ Y ↔ |2 * Real.pi * ξ| ≤ Y) ∧
       (|2 * Real.pi * η| < Y ↔ |2 * Real.pi * ξ| < Y)) ∧ (η ∈ E ↔ ξ ∈ E) := by
     intro ξ hξ
-    simp only [Z0, mem_union, mem_setOf_eq, not_or] at hξ
+    simp only [Z0, mem_union, mem_ofPred_eq, not_or] at hξ
     exact (hcabs.continuousAt.eventually (eventually_side hξ.1.1)).and
       ((hcabs.continuousAt.eventually (eventually_side hξ.1.2)).and
         (tSet_nearSet_loc S r hξ.2))
@@ -330,12 +330,12 @@ theorem mr16_masked {a : ℕ → ℂ} {X T₀ h₁ h₂ : ℝ} (hX : 2 ≤ X) (h
       ∀ᵐ ξ, ContinuousAt ((bandMid T₀ Y ∩ Eᶜ).indicator G) ξ := fun hG ↦
     ae_continuousAt_indicator hG hZ0 fun ξ hξ ↦ by
       filter_upwards [key ξ hξ] with η hη
-      simp only [bandMid, mem_inter_iff, mem_setOf_eq, mem_compl_iff, hη.2.2]
+      simp only [bandMid, mem_inter_iff, mem_ofPred_eq, mem_compl_iff, hη.2.2]
       simp only [← not_lt (b := T₀), hη.1.2, hη.2.1.1]
   have cAllE : ∀ᵐ ξ, ContinuousAt ((bandAll Y ∪ E).indicator F) ξ :=
     ae_continuousAt_indicator hFc hZ0 fun ξ hξ ↦ by
       filter_upwards [key ξ hξ] with η hη
-      simp only [bandAll, mem_union, mem_setOf_eq, hη.2.1.1, hη.2.2]
+      simp only [bandAll, mem_union, mem_ofPred_eq, hη.2.1.1, hη.2.2]
   -- the decomposition
   set Plo := 𝓕⁻ ((bandLo T₀).indicator F) with hPlo
   set Pmid := 𝓕⁻ ((bandMid T₀ Y ∩ Eᶜ).indicator F) with hPmid

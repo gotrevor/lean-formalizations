@@ -221,7 +221,7 @@ theorem card_badWindow_le {δ κ : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 4) (hκ 
   set N := ⌊(1 + δ / 2) * Z⌋₊ + 1
   set T := (Finset.range N).filter (· ∈ badWindow δ Z)
   have hBT : badWindow δ Z = ↑T := by
-    ext n; simp only [T, Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq]
+    ext n; simp only [T, Finset.coe_filter, Finset.mem_range, Set.mem_ofPred_eq]
     constructor
     · intro hn; refine ⟨?_, hn⟩
       have := Nat.le_floor hn.2.1; omega

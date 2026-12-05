@@ -81,16 +81,16 @@ lemma ae_continuousAt_band {G : ℝ → ℂ} (hG : Continuous G) (T₀ Y : ℝ) 
       ((|2 * Real.pi * η| ≤ Y ↔ |2 * Real.pi * ξ| ≤ Y) ∧
       (|2 * Real.pi * η| < Y ↔ |2 * Real.pi * ξ| < Y)) := by
     intro ξ hξ
-    simp only [E, mem_union, mem_setOf_eq, not_or] at hξ
+    simp only [E, mem_union, mem_ofPred_eq, not_or] at hξ
     exact (hc.continuousAt.eventually (eventually_side hξ.1)).and
       (hc.continuousAt.eventually (eventually_side hξ.2))
   refine ⟨ae_continuousAt_indicator hG hE fun ξ hξ ↦ ?_,
     ae_continuousAt_indicator hG hE fun ξ hξ ↦ ?_,
     ae_continuousAt_indicator hG hE fun ξ hξ ↦ ?_⟩ <;>
   filter_upwards [key ξ hξ] with η hη
-  · simp only [bandLo, mem_setOf_eq, hη.1.2]
-  · simp only [bandAll, mem_setOf_eq, hη.2.1]
-  · simp only [bandMid, mem_setOf_eq]; simp only [← not_lt (b := T₀), hη.1.2, hη.2.1]
+  · simp only [bandLo, mem_ofPred_eq, hη.1.2]
+  · simp only [bandAll, mem_ofPred_eq, hη.2.1]
+  · simp only [bandMid, mem_ofPred_eq]; simp only [← not_lt (b := T₀), hη.1.2, hη.2.1]
 
 lemma measurableSet_bandLo (T₀ : ℝ) : MeasurableSet (bandLo T₀) :=
   measurableSet_lt (by fun_prop) measurable_const

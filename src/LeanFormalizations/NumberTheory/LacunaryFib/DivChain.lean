@@ -248,7 +248,7 @@ theorem divChain_rigidity (hR : Roth1955) (n : ℕ → ℕ) (hpos : ∀ k, 0 < n
   refine (hfin.preimage hrmono.injective.injOn).subset ?_
   rintro J ⟨hJ, hJ4⟩
   simp only [Set.mem_Iio, not_lt] at hJ4
-  simp only [Set.mem_preimage, Set.mem_setOf_eq]
+  simp only [Set.mem_preimage, Set.mem_ofPred_eq]
   have hx := hsplit J
   set m := n J with hm
   have hm4 : 4 ≤ m := (hJ4.trans (hid J))
@@ -330,7 +330,7 @@ theorem restrictedRigidity_holds (hR : Roth1955) : RestrictedRigidity := by
   apply hKc
   refine (Set.finite_lt_nat (e J)).subset fun m hm => ?_
   by_contra hlt
-  simp only [Set.mem_setOf_eq, not_lt] at hlt
+  simp only [Set.mem_ofPred_eq, not_lt] at hlt
   apply hm
   have := hmem (J + (m - e J))
   rwa [hlin, Nat.add_sub_cancel' hlt] at this

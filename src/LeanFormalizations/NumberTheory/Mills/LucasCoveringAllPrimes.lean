@@ -72,7 +72,7 @@ theorem covering_of_good_seq {c : ℕ} (t : ℕ → ℤ) (S : Finset ℤ)
     · simp only [dite_eq_left hh]; exact hh.choose_spec.1
     · simp only [dite_eq_right hh]
       exact le_refl 1
-  refine ⟨m, ∏ h ∈ S, Jf h, Finset.one_le_prod' (fun h _ => hJpos h), P, ?_⟩
+  refine ⟨m, ∏ h ∈ S, Jf h, Finset.one_le_prod (fun h _ => hJpos h), P, ?_⟩
   intro h hhS
   obtain ⟨hpr, hpd, hpv⟩ := hPspec h hhS
   refine ⟨hpr, fun k => ?_⟩

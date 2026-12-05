@@ -447,7 +447,7 @@ theorem fib_two_pow_covering (H : ℕ) :
       exact le_refl 1
   -- `L` is any common multiple of the periods; the product is the cheapest one
   refine ⟨m, ∏ h ∈ S, J h, ?_, P, ?_⟩
-  · exact Finset.one_le_prod' (fun h _ => hJpos h)
+  · exact Finset.one_le_prod (fun h _ => hJpos h)
   intro h hh
   have hhS : h ∈ S := hmemS h hh
   obtain ⟨hpr, hpd, hpv⟩ := hPspec h hhS

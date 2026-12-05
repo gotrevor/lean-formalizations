@@ -79,7 +79,7 @@ theorem div_totient_le (h : ℕ) (hh : 1 ≤ h) :
   refine (prod_div_sub_one_le_card_add_one _ hP).trans ?_
   have hcard : 2 ^ h.primeFactors.card ≤ h := by
     calc 2 ^ h.primeFactors.card = ∏ _p ∈ h.primeFactors, 2 := by simp
-      _ ≤ ∏ p ∈ h.primeFactors, p := prod_le_prod' hP
+      _ ≤ ∏ p ∈ h.primeFactors, p := prod_le_prod hP
       _ ≤ h := Nat.le_of_dvd (by omega) (Nat.prod_primeFactors_dvd h)
   have : (h.primeFactors.card : ℝ) ≤ Real.logb 2 h := by
     rw [Real.le_logb_iff_rpow_le (by norm_num) (by exact_mod_cast hh)]

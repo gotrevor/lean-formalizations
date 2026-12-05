@@ -45,7 +45,7 @@ theorem shifted_set_eq :
       rw [Nat.cast_sub (by omega)]; push_cast; ring]
     exact Int.toNat_natCast _
   ext A
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   exact and_congr_right fun _ => forall₂_congr fun k hk => by rw [hC k hk]
 
 /-! ## The Ingham input, checked against the family -/

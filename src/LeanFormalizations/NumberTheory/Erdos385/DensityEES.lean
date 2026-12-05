@@ -76,7 +76,7 @@ private theorem density_core (h : RichertZetaGrowth) :
   set B : ℕ → Set ℕ := fun k => {n | (F n : ℝ) < n + (1 - δ k) * Real.sqrt n} with hB
   have hBmono : ∀ {k K : ℕ}, k ≤ K → B k ⊆ B K := by
     intro k K hkK n hn
-    simp only [hB, Set.mem_setOf_eq] at hn ⊢
+    simp only [hB, Set.mem_ofPred_eq] at hn ⊢
     have : δ K ≤ δ k := by
       simp only [hδ]
       apply one_div_le_one_div_of_le (by positivity)
@@ -132,7 +132,7 @@ private theorem density_core (h : RichertZetaGrowth) :
           div_le_div_of_nonneg_right hc' hXnn
       _ ≤ _ := hlt.le
   · intro n hn
-    simp only [Set.mem_setOf_eq, hB, not_lt] at hn
+    simp only [Set.mem_ofPred_eq, hB, not_lt] at hn
     exact hn
 
 /-- **Erdős–Eggleton–Selfridge off a density-zero set** (`erdos_385.variants.lb` with `∀ n`

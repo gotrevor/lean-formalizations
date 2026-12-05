@@ -223,7 +223,7 @@ theorem class_count {C : ℝ} (h1 : LSWith C) (hC : 0 ≤ C) {X y Y Q R : ℕ} (
       apply Nat.mul_le_mul_left
       calc ∏ p ∈ img, p ≤ ∏ x ∈ B.attach, f x.1 x.2 := by
             rw [himg, prod_image himg_inj]
-        _ ≤ ∏ _x ∈ B.attach, Y := prod_le_prod' fun x _ =>
+        _ ≤ ∏ _x ∈ B.attach, Y := prod_le_prod fun x _ =>
             (hfy x.1 x.2).2.trans (hA1 x.1 (hBA x.2)).2
         _ = Y ^ B.card := by rw [prod_const, card_attach]
         _ ≤ Y ^ A.card := by

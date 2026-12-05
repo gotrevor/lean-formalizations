@@ -1348,10 +1348,10 @@ theorem isZ_of_ev {ζ : AlgQ} (hζ : IsPrimitiveRoot ζ 13) (a : E1Cert.Cyc)
   have hev : aeval ζ P = E1Cert.ev ζ a := by
     have h12 : ζ ^ 12 = -∑ i : Fin 12, ζ ^ (i : ℕ) := by
       rw [Fin.sum_univ_castSucc] at hsum
-      simp only [Fin.coe_castSucc, Fin.val_last] at hsum
+      simp only [Fin.val_castSucc, Fin.val_last] at hsum
       linear_combination hsum
     rw [E1Cert.ev, Fin.sum_univ_castSucc]
-    simp only [Fin.coe_castSucc, Fin.val_last, hP, map_sum, map_mul, aeval_C, map_pow, aeval_X]
+    simp only [Fin.val_castSucc, Fin.val_last, hP, map_sum, map_mul, aeval_C, map_pow, aeval_X]
     rw [h12, mul_neg, Finset.mul_sum, ← sub_eq_add_neg, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     simp only [hg, eq_ratCast, Rat.cast_sub, Rat.cast_intCast]

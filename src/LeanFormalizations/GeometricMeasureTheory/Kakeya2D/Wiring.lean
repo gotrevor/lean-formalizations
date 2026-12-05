@@ -97,7 +97,7 @@ theorem content_bound_step {d : ℝ} (hd0 : 0 < d)
   -- The fiber partitions into genuine ⊔ zero.
   have hsplit : (g ⁻¹' {j} : Set ℕ) = s0 ∪ Z := by
     ext n
-    simp only [hs0def, hZdef, Set.mem_union, Set.mem_setOf_eq, Set.mem_preimage,
+    simp only [hs0def, hZdef, Set.mem_union, Set.mem_ofPred_eq, Set.mem_preimage,
       Set.mem_singleton_iff]
     constructor
     · intro hgn
