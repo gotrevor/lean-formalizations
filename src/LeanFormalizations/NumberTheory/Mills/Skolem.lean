@@ -361,7 +361,7 @@ def evalL (B : Matrix (Fin 3) (Fin 3) ℤ) (v : Fin 3 → ℤ) : Matrix (Fin 3) 
 theorem exists_pow_eq_smul_add_one (A : Matrix (Fin 3) (Fin 3) ℤ) {q : ℕ} (hq : 0 < q)
     (hdet : IsCoprime A.det (q : ℤ)) :
     ∃ P ≥ 1, ∃ D : Matrix (Fin 3) (Fin 3) ℤ, A ^ P = (q : ℤ) • D + 1 := by
-  haveI : NeZero q := ⟨hq.ne'⟩
+  have : NeZero q := ⟨hq.ne'⟩
   set f := Int.castRingHom (ZMod q) with hf
   have hunit_det : IsUnit (f.mapMatrix A).det := by
     rw [← RingHom.map_det]
@@ -436,7 +436,7 @@ theorem eventually_ne_zero_of_recurrence {w : ℕ → ℤ} {a0 a1 a2 : ℤ}
     (hnd : ∀ P ≥ 1, ∀ m, ∃ z, w (m + P * z) ≠ 0) :
     ∀ᶠ n in Filter.atTop, w n ≠ 0 := by
   obtain ⟨p, hpge, hpp⟩ := Nat.exists_infinite_primes (a0.natAbs + 3)
-  haveI : Fact p.Prime := ⟨hpp⟩
+  have : Fact p.Prime := ⟨hpp⟩
   have hp2 : p ≠ 2 := by omega
   have hpa : ¬ (p : ℤ) ∣ a0 := by
     intro h

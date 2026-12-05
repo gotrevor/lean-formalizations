@@ -57,8 +57,8 @@ theorem bRec_eq_zero_of_head_eq_zero {b : ℕ → K}
         rw [ih p.1 (by omega), zero_mul]
       have hhalf : (if m % 2 = 0 then b (m / 2) else 0) = 0 := by
         by_cases h : m % 2 = 0
-        · rw [if_pos h, ih (m / 2) (by omega)]
-        · rw [if_neg h]
+        · rw [ite_eq_left h, ih (m / 2) (by omega)]
+        · rw [ite_eq_right h]
       have := hrec m
       rw [hsum, hhalf, add_zero] at this
       rcases mul_eq_zero.1 this with h' | h'
@@ -117,7 +117,7 @@ theorem eq_zero_or_one_of_bRec_finite_support {C : K} {b : ℕ → K} (hb0 : b 0
           · rw [habove x.2 (by omega), mul_zero]
           · exact absurd (by rw [Prod.ext_iff]; exact ⟨h1, by omega⟩) hxn
           · rw [habove x.1 h1, zero_mul]
-      rw [hsum, habove (2 * m + 1) (by omega), if_pos (by omega),
+      rw [hsum, habove (2 * m + 1) (by omega), ite_eq_left (by omega),
         show 2 * m / 2 = m by omega] at h
       have : b m * (b m + 1) = 0 := by ring_nf; ring_nf at h; linear_combination -h
       rcases mul_eq_zero.1 this with h' | h'
@@ -157,8 +157,8 @@ theorem eq_zero_or_one_of_bRec_finite_support {C : K} {b : ℕ → K} (hb0 : b 0
               · rw [habove x.1 h1, zero_mul]
           have hhalf : (if (m + k) % 2 = 0 then b ((m + k) / 2) else 0) = 0 := by
             by_cases hpar : (m + k) % 2 = 0
-            · rw [if_pos hpar, hmid ((m + k) / 2) (by omega) (by omega)]
-            · rw [if_neg hpar]
+            · rw [ite_eq_left hpar, hmid ((m + k) / 2) (by omega) (by omega)]
+            · rw [ite_eq_right hpar]
           rw [hsum, hhalf, add_zero, habove (m + k + 1) (by omega)] at h
           have : b m * b k = 0 := by linear_combination -h / 2
           rcases mul_eq_zero.1 this with h' | h'

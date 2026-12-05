@@ -54,7 +54,7 @@ theorem dvd_trace_pow_three_of_glCard {n : ℕ} (C : Matrix (Fin n) (Fin n) ℤ)
     (hp : p.Prime) (hdiv : (p : ℤ) ∣ (C ^ (3 ^ m)).trace) (hdet : ¬ (p : ℤ) ∣ C.det)
     (h3 : padicValNat 3 (glCard n p) ≤ m) :
     ∃ j, 1 ≤ j ∧ (p : ℤ) ∣ (C ^ (3 ^ (m + j))).trace := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   -- reduce mod `p`
   set f : ℤ →+* ZMod p := Int.castRingHom (ZMod p) with hf
   set D : Matrix (Fin n) (Fin n) (ZMod p) := f.mapMatrix C with hD
@@ -384,7 +384,7 @@ end ThreeAdicValuation
 private lemma padicValNat_glCard_le {n t e : ℕ} (ht : ¬ (3 ∣ t)) (ht2 : 2 ≤ t)
     (h1 : ¬ (3 ^ e ∣ (t - 1))) (h2 : ¬ (3 ^ e ∣ (t + 1))) :
     padicValNat 3 (glCard n t) ≤ n * (2 * e + n) := by
-  haveI := fact_three
+  have := fact_three
   -- the 3-part of `t ^ 2 − 1`
   have ht1 : 1 ≤ t - 1 := by omega
   have hsq : t ^ 2 - 1 = (t - 1) * (t + 1) := by
@@ -449,7 +449,7 @@ theorem threeAdic_pm_one (hG : GaussCongruenceTrace) {n : ℕ}
     (hmono : ∀ k ≥ k₀, (C ^ (3 ^ k)).trace < (C ^ (3 ^ (k + 1))).trace) :
     ∀ e : ℕ, ∃ K, ∀ k ≥ K,
       (C ^ (3 ^ k)).trace ≡ 1 [ZMOD 3 ^ e] ∨ (C ^ (3 ^ k)).trace ≡ -1 [ZMOD 3 ^ e] := by
-  haveI := fact_three
+  have := fact_three
   intro e
   set t : ℕ → ℤ := fun k => (C ^ (3 ^ k)).trace with ht
   -- the residue of `t k` modulo `3 ^ e` is eventually constant (Gauss congruence)

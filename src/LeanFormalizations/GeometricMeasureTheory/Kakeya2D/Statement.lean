@@ -81,7 +81,7 @@ theorem not_isKakeya_xAxis :
     ha (right_mem_affineSegment ℝ a (a + v))
   simp only [Set.mem_setOf_eq] at h0 h1
   -- but `(a + e₁) 1 = a 1 + 1 = 0 + 1 = 1 ≠ 0`
-  rw [PiLp.add_apply, hv, PiLp.single_apply, if_pos rfl, h0, zero_add] at h1
+  rw [PiLp.add_apply, hv, PiLp.single_apply, ite_eq_left rfl, h0, zero_add] at h1
   exact one_ne_zero h1
 
 end LeanFormalizations.Kakeya2D

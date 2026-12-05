@@ -221,7 +221,7 @@ theorem exists_int_combination {s n : ℕ} (hs : 3 ≤ s) (hodd : Odd s) (hn : E
   obtain ⟨h, rfl⟩ := hodd
   have hh : (2 * h + 1 - 1) / 2 = h := by omega
   refine ⟨fun j => if j = 0 then zC else zA (2 * j - 1), ?_⟩
-  simp only [if_true, hh]
+  simp only [ite_true, hh]
   rw [hEq2, mul_add, mul_sum]
   have hcast : (((Nat.lcmUpto n : ℚ) ^ (2 * h + 1) * C0 : ℚ) : ℝ) = (zC : ℝ) := by rw [hzC, Rat.cast_intCast]
   push_cast at hcast

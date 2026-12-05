@@ -135,7 +135,7 @@ theorem sieve_count_weak {C : ℝ} (h1 : LSWith C) {X y Q R j : ℕ} (s : ℕ) (
       refine prod_congr rfl fun p hp => ?_
       have hp' := (mem_filter.1 hp).2
       simp only [hΩ]
-      rw [if_pos hp, card_erase_of_mem (by simp [Nat.mod_lt _ hp'.pos]), card_range]
+      rw [ite_eq_left hp, card_erase_of_mem (by simp [Nat.mod_lt _ hp'.pos]), card_range]
       have : (1 : ℕ) ≤ p := hp'.one_lt.le
       push_cast [this]
       ring_nf
@@ -147,7 +147,7 @@ theorem sieve_count_weak {C : ℝ} (h1 : LSWith C) {X y Q R j : ℕ} (s : ℕ) (
       have hqps : q ∉ ps y := by
         intro h; have := mem_range.1 (mem_filter.1 h).1; omega
       have hqpool : q ∈ pool := (mem_powersetCard.1 hT).1 hq
-      simp only [hΩ, if_neg hqps, if_pos hqpool]
+      simp only [hΩ, ite_eq_right hqps, ite_eq_left hqpool]
       have hKq : (A.card : ℝ) < q := by exact_mod_cast (show A.card < q by omega)
       have hR : (q : ℝ) ≤ R := by exact_mod_cast hqR
       have hK0 : (0 : ℝ) ≤ A.card := by positivity

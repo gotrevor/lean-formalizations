@@ -64,8 +64,8 @@ theorem three_not_isSquare_five : ¬ IsSquare ((3 : ℕ) : ZMod 5) := by decide
 /-- `5` is not a square mod an inert prime. -/
 theorem five_not_isSquare {c : ℕ} (hc : c.Prime) (hc2 : c ≠ 2) (h5 : c % 5 = 2 ∨ c % 5 = 3) :
     ¬ IsSquare ((5 : ℕ) : ZMod c) := by
-  haveI : Fact c.Prime := ⟨hc⟩
-  haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  have : Fact c.Prime := ⟨hc⟩
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   have hcast : ((c : ℕ) : ZMod 5) = ((c % 5 : ℕ) : ZMod 5) := (ZMod.natCast_mod c 5).symm
   have hns : ¬ IsSquare ((c : ℕ) : ZMod 5) := by
     rw [hcast]
@@ -79,7 +79,7 @@ theorem five_not_isSquare {c : ℕ} (hc : c.Prime) (hc2 : c ≠ 2) (h5 : c % 5 =
 /-- `X^2 - X - 1` has no root mod an inert prime. -/
 theorem no_root_inert {c : ℕ} (hc : c.Prime) (hc2 : c ≠ 2) (h5 : c % 5 = 2 ∨ c % 5 = 3)
     (y : ZMod c) : y ^ 2 - y - 1 ≠ 0 := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   intro hy
   refine five_not_isSquare hc hc2 h5 ⟨2 * y - 1, ?_⟩
   have h4 : ((5 : ℕ) : ZMod c) = 5 := by norm_cast
@@ -124,7 +124,7 @@ theorem fib_frobenius_inert {c : ℕ} (hc : c.Prime) (h5 : c % 5 = 2 ∨ c % 5 =
     (c : ℤ) ∣ Nat.fib (c + 1) ∧ (c : ℤ) ∣ (Nat.fib c : ℤ) + 1 := by
   rcases eq_or_ne c 2 with rfl | hc2
   · refine ⟨?_, ?_⟩ <;> decide
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   have hnr := no_root_inert hc hc2 h5
   set f : (ZMod c)[X] := X ^ 2 - X - 1 with hf
   have hdeg : f.natDegree = 2 := by rw [hf]; compute_degree!
@@ -135,12 +135,12 @@ theorem fib_frobenius_inert {c : ℕ} (hc : c.Prime) (h5 : c % 5 = 2 ∨ c % 5 =
     have : f.eval y = 0 := hy
     rw [hf] at this
     simpa using this
-  haveI : Fact (Irreducible f) := ⟨hirr⟩
+  have : Fact (Irreducible f) := ⟨hirr⟩
   have hfne : f ≠ 0 := hirr.ne_zero
   set K := AdjoinRoot f with hK
-  letI pb : PowerBasis (ZMod c) K := AdjoinRoot.powerBasis hfne
-  haveI : Module.Finite (ZMod c) K := Module.Finite.of_basis pb.basis
-  letI : Fintype K := Module.fintypeOfFintype pb.basis
+  let pb : PowerBasis (ZMod c) K := AdjoinRoot.powerBasis hfne
+  have : Module.Finite (ZMod c) K := Module.Finite.of_basis pb.basis
+  let : Fintype K := Module.fintypeOfFintype pb.basis
   set x : K := AdjoinRoot.root f with hxdef
   have hx2 : x ^ 2 = x + 1 := by
     have h0 : (AdjoinRoot.mk f) (X ^ 2 - X - 1 : (ZMod c)[X]) = 0 := by
@@ -173,8 +173,8 @@ theorem fib_frobenius_inert {c : ℕ} (hc : c.Prime) (h5 : c % 5 = 2 ∨ c % 5 =
     have := hli 1 (-a) (by rw [map_one, one_mul, map_neg, ha]; ring)
     exact one_ne_zero this.1
   -- Frobenius sends `x` to the other root
-  haveI : CharP K c := charP_of_injective_algebraMap (algebraMap (ZMod c) K).injective c
-  haveI : ExpChar K c := ExpChar.prime hc
+  have : CharP K c := charP_of_injective_algebraMap (algebraMap (ZMod c) K).injective c
+  have : ExpChar K c := ExpChar.prime hc
   have hy : (x ^ c) ^ 2 - (x ^ c) - 1 = 0 := by
     have h1 : (x ^ 2 - x - 1 : K) = 0 := by linear_combination hx2
     have h2 : ((x ^ 2 - x - 1 : K)) ^ c = 0 := by rw [h1, zero_pow hc.pos.ne']

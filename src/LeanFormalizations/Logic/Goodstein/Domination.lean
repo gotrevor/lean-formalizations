@@ -875,7 +875,7 @@ theorem norm_toONote_lt (b : ℕ) (hb : 2 ≤ b) : ∀ n, norm (toONote b n) < b
       have hc_lt : n / b ^ Nat.log b n < b := by
         rw [Nat.div_lt_iff_lt_mul hbe_pos, ← pow_succ']
         exact Nat.lt_pow_succ_log_self hb1 n
-      rw [toONote, dif_neg hn, norm_oadd]
+      rw [toONote, dite_eq_right hn, norm_oadd]
       have hcoeff : ((n / b ^ Nat.log b n).toPNat' : ℕ) = n / b ^ Nat.log b n :=
         PNat.toPNat'_coe hc_pos
       rw [hcoeff]

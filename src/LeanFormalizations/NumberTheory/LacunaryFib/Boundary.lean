@@ -142,7 +142,7 @@ def RestrictedRigidity : Prop :=
 theorem restrictedRigidity_of_ratioTwoRigidity (h : RatioTwoRigidity) : RestrictedRigidity := by
   intro K hK hKc
   classical
-  haveI : Infinite K := hK.to_subtype
+  have : Infinite K := hK.to_subtype
   let ι := Nat.Subtype.orderIsoOfNat K
   let e : ℕ → ℕ := fun j => (ι j : ℕ)
   have hmono : StrictMono e := fun a b h => by

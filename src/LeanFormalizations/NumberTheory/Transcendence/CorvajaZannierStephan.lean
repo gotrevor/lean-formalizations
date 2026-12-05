@@ -69,7 +69,7 @@ theorem isIntegral_of_aroots_trace (hL : Stephan2026CZLemma4) {α : ℝ}
     have := halg.algebraMap (A := ℂ)
     simpa [ha] using this
   have hintC : IsIntegral ℚ a := halgC.isIntegral
-  haveI : FiniteDimensional ℚ ℚ⟮a⟯ := adjoin.finiteDimensional hintC
+  have : FiniteDimensional ℚ ℚ⟮a⟯ := adjoin.finiteDimensional hintC
   have key := hL halgC hS (q := fun _ ↦ q) (fun n _ ↦ hq) ?_ ?_
   · rw [ha] at key
     exact (isIntegral_algebraMap_iff (R := ℤ)).mp key
@@ -87,7 +87,7 @@ theorem isIntegral_of_aroots_trace (hL : Stephan2026CZLemma4) {α : ℝ}
     have htr2 := _root_.trace_eq_sum_roots (K := ℚ) (L := ℚ⟮a⟯) (F := ℂ) hsplits
     rw [hmp] at htr2
     set e : ℕ := finrank ℚ⟮g ^ n⟯ ℚ⟮a⟯ with he
-    haveI : FiniteDimensional ℚ⟮g ^ n⟯ ℚ⟮a⟯ := FiniteDimensional.right ℚ _ _
+    have : FiniteDimensional ℚ⟮g ^ n⟯ ℚ⟮a⟯ := FiniteDimensional.right ℚ _ _
     have he0 : 0 < e := finrank_pos
     have hgoalne : (e : ℤ) * t ≠ 0 := mul_ne_zero (by exact_mod_cast he0.ne') ht0
     refine ⟨(e : ℤ) * t, hgoalne, ?_⟩

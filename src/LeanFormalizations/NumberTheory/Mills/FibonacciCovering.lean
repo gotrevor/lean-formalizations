@@ -178,7 +178,7 @@ lemma PmOne.of_prime_factors (e : ℕ) :
 
 /-- `2` is always a "good" prime: `|GL₂(𝔽₂)| = 6` has 2-part `2`. -/
 lemma padicValNat_glCard_two_two : padicValNat 2 (glCard 2 2) = 1 := by
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have h : glCard 2 2 = 2 * 3 := by decide
   rw [h, Nat.padicValNat_def, Nat.multiplicity_mul (by norm_num) (by norm_num),
     Nat.multiplicity_self (by norm_num), multiplicity_eq_zero_of_not_dvd (by norm_num)]
@@ -277,7 +277,7 @@ lemma exists_entry_pow_congr_mul {n : ℕ} (C : Matrix (Fin n) (Fin n) ℤ) {p m
     (hv : padicValNat c (glCard n p) ≤ m) :
     ∃ j, 1 ≤ j ∧ ∀ k : ℕ, ∀ a b : Fin n,
       (p : ℤ) ∣ ((C ^ (c ^ (m + k * j))) a b - (C ^ (c ^ m)) a b) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   set f : ℤ →+* ZMod p := Int.castRingHom (ZMod p) with hf
   set D : Matrix (Fin n) (Fin n) (ZMod p) := f.mapMatrix C with hD
   have hent : ∀ (N : ℕ) (a b : Fin n), (((C ^ N) a b : ℤ) : ZMod p) = (D ^ N) a b := by
@@ -426,7 +426,7 @@ theorem fib_two_pow_covering (H : ℕ) :
     intro h hh
     have hex : ∃ q, Q h q := hm0 h hh
     rw [hP]
-    simp only [dif_pos hex]
+    simp only [dite_eq_left hex]
     exact hex.choose_spec
   set R : ℤ → ℕ → Prop := fun h j => 1 ≤ j ∧
     ∀ k : ℕ, (P h : ℤ) ∣ (Nat.fib (2 ^ (m + k * j)) : ℤ) + h with hR
@@ -436,14 +436,14 @@ theorem fib_two_pow_covering (H : ℕ) :
     obtain ⟨hpr, hpd, hpv⟩ := hPspec h hh
     have hex : ∃ j, R h j := dvd_fib_two_pow_add_of_good hpr hpv hpd
     rw [hJ]
-    simp only [dif_pos hex]
+    simp only [dite_eq_left hex]
     exact hex.choose_spec
   have hJpos : ∀ h : ℤ, 1 ≤ J h := by
     intro h
     rw [hJ]
     by_cases hh : ∃ j, R h j
-    · simp only [dif_pos hh]; exact hh.choose_spec.1
-    · simp only [dif_neg hh]
+    · simp only [dite_eq_left hh]; exact hh.choose_spec.1
+    · simp only [dite_eq_right hh]
       exact le_refl 1
   -- `L` is any common multiple of the periods; the product is the cheapest one
   refine ⟨m, ∏ h ∈ S, J h, ?_, P, ?_⟩

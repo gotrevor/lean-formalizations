@@ -260,7 +260,7 @@ conjugates — uniformly in `N`.  (`α^N ∈ ℚ⟮α⟯`, and `minpoly.natDegre
 `ℚ`-rank of the ambient field, which is `deg α`.) -/
 theorem card_otherConj_pow_le {α : ℝ} (halg : IsIntegral ℚ α) (N : ℕ) :
     (otherConj (α ^ N)).card + 1 ≤ (minpoly ℚ α).natDegree := by
-  haveI : FiniteDimensional ℚ ℚ⟮α⟯ := IntermediateField.adjoin.finiteDimensional halg
+  have : FiniteDimensional ℚ ℚ⟮α⟯ := IntermediateField.adjoin.finiteDimensional halg
   set g : ℚ⟮α⟯ := IntermediateField.AdjoinSimple.gen ℚ α with hg
   have hinj : Function.Injective (algebraMap ℚ⟮α⟯ ℝ) := (algebraMap ℚ⟮α⟯ ℝ).injective
   have hgmap : algebraMap ℚ⟮α⟯ ℝ g = α := IntermediateField.AdjoinSimple.algebraMap_gen ℚ α
@@ -330,7 +330,7 @@ noncomputable def tracePowSum (α : ℝ) (N : ℕ) : ℂ := (((minpoly ℚ α).a
 stopping at `ℚ`: no integral closure step, so no integrality hypothesis.) -/
 theorem tracePowSum_rat {α : ℝ} (halg : IsIntegral ℚ α) (N : ℕ) :
     ∃ u : ℚ, tracePowSum α N = (u : ℂ) := by
-  haveI : FiniteDimensional ℚ ℚ⟮α⟯ := IntermediateField.adjoin.finiteDimensional halg
+  have : FiniteDimensional ℚ ℚ⟮α⟯ := IntermediateField.adjoin.finiteDimensional halg
   set g : ℚ⟮α⟯ := IntermediateField.AdjoinSimple.gen ℚ α with hg
   have hinj : Function.Injective (algebraMap ℚ⟮α⟯ ℝ) := (algebraMap ℚ⟮α⟯ ℝ).injective
   have hgmap : algebraMap ℚ⟮α⟯ ℝ g = α := IntermediateField.AdjoinSimple.algebraMap_gen ℚ α

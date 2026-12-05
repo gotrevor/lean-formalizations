@@ -452,7 +452,7 @@ lemma dvd_pow_sub_pow_step {p m : ℕ} {a b : ℤ} (h : (p : ℤ) ^ (m + 1) ∣ 
   exact mul_dvd_mul h1 h
 
 lemma dvd_pow_sub_self {p : ℕ} (hp : p.Prime) (a : ℤ) : (p : ℤ) ∣ a ^ p - a := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
   push_cast
   rw [ZMod.pow_card]
@@ -540,8 +540,8 @@ lemma key (p : ℕ) (hp : p.Prime) :
     exact h i i
   | succ k ih =>
     intro m A B h
-    haveI hz1 : NeZero (p ^ k) := ⟨pow_ne_zero _ hp.pos.ne'⟩
-    haveI hz2 : NeZero (p ^ k * p) := ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.pos.ne') hp.pos.ne'⟩
+    have hz1 : NeZero (p ^ k) := ⟨pow_ne_zero _ hp.pos.ne'⟩
+    have hz2 : NeZero (p ^ k * p) := ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.pos.ne') hp.pos.ne'⟩
     rw [show p ^ (k + 1) = p ^ k * p from pow_succ p k, trace_pow_eq_sum_cw' A (p ^ k * p), trace_pow_eq_sum_cw' B (p ^ k * p),
       ← Finset.sum_sub_distrib,
       sum_split p k (fun w => cw A (p ^ k * p) w - cw B (p ^ k * p) w)]
@@ -571,8 +571,8 @@ end Necklace
 /-- **The Gauss congruence for traces holds** (discharging the Literature hypothesis). -/
 theorem gaussCongruenceTrace_holds : GaussCongruenceTrace := by
   intro n C p k hp
-  haveI hz1 : NeZero (p ^ k) := ⟨pow_ne_zero _ hp.pos.ne'⟩
-  haveI hz2 : NeZero (p ^ k * p) := ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.pos.ne') hp.pos.ne'⟩
+  have hz1 : NeZero (p ^ k) := ⟨pow_ne_zero _ hp.pos.ne'⟩
+  have hz2 : NeZero (p ^ k * p) := ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.pos.ne') hp.pos.ne'⟩
   set C' := C.map (fun a : ℤ => a ^ p) with hC'
   have h1 : (p : ℤ) ^ (k + 1) ∣ (C ^ (p ^ (k + 1))).trace - (C' ^ (p ^ k)).trace := by
     rw [show p ^ (k + 1) = p ^ k * p from pow_succ p k, trace_pow_eq_sum_cw' C (p ^ k * p),

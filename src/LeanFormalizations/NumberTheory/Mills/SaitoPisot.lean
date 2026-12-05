@@ -156,7 +156,7 @@ puts the trace in `ℤ`. -/
 theorem rootPowSum_mem_int {β : ℝ} (hint : IsIntegral ℤ β) (n : ℕ) :
     ∃ t : ℤ, ((((minpoly ℚ β).aroots ℂ).map (· ^ n)).sum) = (t : ℂ) := by
   have halg : IsIntegral ℚ β := hint.tower_top
-  haveI : FiniteDimensional ℚ ℚ⟮β⟯ := IntermediateField.adjoin.finiteDimensional halg
+  have : FiniteDimensional ℚ ℚ⟮β⟯ := IntermediateField.adjoin.finiteDimensional halg
   set g : ℚ⟮β⟯ := IntermediateField.AdjoinSimple.gen ℚ β with hg
   have hinj : Function.Injective (algebraMap ℚ⟮β⟯ ℝ) := (algebraMap ℚ⟮β⟯ ℝ).injective
   have hgmap : algebraMap ℚ⟮β⟯ ℝ g = β := IntermediateField.AdjoinSimple.algebraMap_gen ℚ β

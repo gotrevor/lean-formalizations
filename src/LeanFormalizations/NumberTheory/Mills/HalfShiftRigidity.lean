@@ -159,7 +159,7 @@ theorem window_half {f : ℤ[X]} {α : ℝ} (hD : PisotData f α) {s : ℤ} (hs 
   have hval : n < padicValNat 3 (ThreeAdic.glCard f.natDegree p) := by
     by_contra hcon
     push_neg at hcon
-    haveI : Fact p.Prime := ⟨hpp⟩
+    have : Fact p.Prime := ⟨hpp⟩
     obtain ⟨j, hj1, hj⟩ := ShiftedWindow.exists_period_orderOf_dvd f.natDegree Nat.prime_three hcon
     obtain ⟨N2, hN2⟩ := eventually_atTop.1 (hgrow.eventually_ge_atTop ((p : ℤ) + 1))
     set K := max N0 N2 + 1 with hK
@@ -522,7 +522,7 @@ theorem exists_half_spectral {f : ℤ[X]} {α : ℝ} (hD : PisotData f α) {s : 
 /-- A square root outside `M` of an element of `M` is flipped by some automorphism over `M`. -/
 theorem exists_flip (M : IntermediateField ℚ AlgQ) {x : AlgQ} (hx : x ∉ M) (hx2 : x ^ 2 ∈ M) :
     ∃ σ : AlgQ ≃ₐ[M] AlgQ, σ x = -x := by
-  haveI : Normal M AlgQ := Normal.tower_top_of_normal ℚ M AlgQ
+  have : Normal M AlgQ := Normal.tower_top_of_normal ℚ M AlgQ
   set c : M := ⟨x ^ 2, hx2⟩
   set g : M[X] := X ^ 2 - Polynomial.C c with hg
   have hgm : g.Monic := by rw [hg]; exact Polynomial.monic_X_pow_sub_C _ (by norm_num)
@@ -915,9 +915,9 @@ theorem pow26_of_pow52 {a : AlgQ} (ha : a ∈ cycField 26) (h : a ^ 52 = 1) : a 
       have : z = -(z * b) * b := by linear_combination z * hb2
       show z ∈ cycField 26
       rw [this]; exact mul_mem (neg_mem hm) hbK
-  haveI := cycField_isCyclotomic 26
-  haveI := cycField_isCyclotomic 52
-  haveI : FiniteDimensional ℚ (cycField 26) := IsCyclotomicExtension.finiteDimensional {26} ℚ _
+  have := cycField_isCyclotomic 26
+  have := cycField_isCyclotomic 52
+  have : FiniteDimensional ℚ (cycField 26) := IsCyclotomicExtension.finiteDimensional {26} ℚ _
   have h26 : Module.finrank ℚ (cycField 26) = Nat.totient 26 :=
     IsCyclotomicExtension.finrank (cycField 26) (cyclotomic.irreducible_rat (by norm_num))
   have h52 : Module.finrank ℚ (cycField 52) = Nat.totient 52 :=
@@ -939,7 +939,7 @@ theorem exists_root_cycField_26 {f : ℤ[X]} (hmon : f.Monic) (hirr : Irreducibl
   set K := cycField 26 with hK
   obtain ⟨i, hi⟩ := IsAlgClosed.exists_pow_nat_eq (-1 : AlgQ) two_pos
   have hiint : IsIntegral K i := ⟨X ^ 2 + 1, by monicity!, by simp [hi]⟩
-  haveI : FiniteDimensional K K⟮i⟯ := IntermediateField.adjoin.finiteDimensional hiint
+  have : FiniteDimensional K K⟮i⟯ := IntermediateField.adjoin.finiteDimensional hiint
   have hiK : i ∈ K⟮i⟯ := IntermediateField.mem_adjoin_simple_self K i
   have hKK : ∀ z ∈ K, z ∈ K⟮i⟯ := fun z hz =>
     IntermediateField.algebraMap_mem K⟮i⟯ (⟨z, hz⟩ : K)
@@ -994,8 +994,8 @@ theorem exists_root_cycField_26 {f : ℤ[X]} (hmon : f.Monic) (hirr : Irreducibl
 /-- An algebraic integer in `ℚ[ζ₁₃]` is an integer polynomial in `ζ` (`ℤ[ζ]` is integrally closed). -/
 theorem exists_int_poly {ζ : AlgQ} (hζ : IsPrimitiveRoot ζ 13) {q : ℚ[X]}
     (hint : IsIntegral ℤ (aeval ζ q)) : ∃ h : ℤ[X], aeval ζ h = aeval ζ q := by
-  haveI : Fact (Nat.Prime 13) := ⟨by norm_num⟩
-  haveI := cycField_isCyclotomic 13
+  have : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+  have := cycField_isCyclotomic 13
   have hζmem : ζ ∈ cycField 13 :=
     IntermediateField.subset_adjoin ℚ _ (show ζ ^ 13 = 1 from hζ.pow_eq_one)
   set ζ' : cycField 13 := ⟨ζ, hζmem⟩ with hζ'def
@@ -1025,7 +1025,7 @@ theorem exists_int_poly {ζ : AlgQ} (hζ : IsPrimitiveRoot ζ 13) {q : ℚ[X]}
 /-- Reading an integer polynomial identity at `ζ₁₃` modulo `1 − ζ`. -/
 theorem thirteen_dvd_of_aeval {ζ : AlgQ} (hζ : IsPrimitiveRoot ζ 13) {P : ℤ[X]} {n : ℤ}
     (h : aeval ζ P = (n : AlgQ)) : (13 : ℤ) ∣ P.eval 1 - n := by
-  haveI : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 13) := ⟨by norm_num⟩
   have h0 : aeval ζ (P - Polynomial.C n) = 0 := by simp [h]
   have hint : IsIntegral ℤ ζ := hζ.isIntegral (by norm_num)
   have hdvd : cyclotomic 13 ℤ ∣ P - Polynomial.C n := by

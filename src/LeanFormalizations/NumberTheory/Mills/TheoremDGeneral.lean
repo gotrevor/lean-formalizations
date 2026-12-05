@@ -102,7 +102,7 @@ theorem sum_pow_mul_compM {R : Type*} [CommRing R] (f : ℤ[X]) (hmon : f.Monic)
     have h2 : (∑ i : Fin f.natDegree,
           if (j : ℕ) + 1 = f.natDegree then ((f.coeff i : ℤ) : R) * z ^ (i : ℕ) else 0)
         = - z ^ ((j : ℕ) + 1) := by
-      simp only [if_pos hj]
+      simp only [ite_eq_left hj]
       have hle : (f.map (Int.castRingHom R)).natDegree < f.natDegree + 1 :=
         lt_of_le_of_lt Polynomial.natDegree_map_le (by omega)
       have hev := Polynomial.eval_eq_sum_range' hle z
@@ -514,14 +514,14 @@ theorem compM_det_ne_zero {K : Type*} [Field K] (f : ℤ[X]) (hd : 1 ≤ f.natDe
       have hz : ¬ ((0 : ℕ) = (j : ℕ) + 1) := by omega
       by_cases hj : j = last
       · subst hj
-        simp only [compM, Matrix.of_apply, if_neg hz, if_pos ((hjlast last).2 rfl), if_pos rfl]
+        simp only [compM, Matrix.of_apply, ite_eq_right hz, ite_eq_left ((hjlast last).2 rfl), ite_eq_left rfl]
         push_cast
         ring
       · have hne : ¬ ((j : ℕ) + 1 = f.natDegree) := fun h => hj ((hjlast j).1 h)
         simp [compM, hz, hne, hj]
     rw [Finset.sum_congr rfl (fun j _ => hrw j), Finset.sum_neg_distrib,
       Finset.sum_ite_eq' Finset.univ last (fun j => ((f.coeff 0 : ℤ) : K) * u j)] at h
-    simp only [if_pos (Finset.mem_univ last)] at h
+    simp only [ite_eq_left (Finset.mem_univ last)] at h
     have : ((f.coeff 0 : ℤ) : K) * u last = 0 := by linear_combination -h
     exact (mul_eq_zero.1 this).resolve_left h0
   -- the remaining rows
@@ -544,7 +544,7 @@ theorem compM_det_ne_zero {K : Type*} [Field K] (f : ℤ[X]) (hd : 1 ≤ f.natDe
       · simpa using h
       · intro k _ hk
         simp only [Fin.val_mk, add_left_inj]
-        exact if_neg (fun (hh : (j:ℕ) = (k:ℕ)) => hk (Fin.ext hh.symm))
+        exact ite_eq_right (fun (hh : (j:ℕ) = (k:ℕ)) => hk (Fin.ext hh.symm))
   exact hu0 (funext hall)
 
 /-! ### Step 2b: the Teichmüller congruence for `GL_d` -/
@@ -560,7 +560,7 @@ theorem compM_pow_congr_one (f : ℤ[X]) (hd : 1 ≤ f.natDegree) {c : ℕ} (hc 
     (hc0 : ¬ (c : ℤ) ∣ f.coeff 0) (n : ℕ) :
     ∀ i j, (c : ℤ) ^ (n + 1) ∣
       ((compM ℤ f ^ glCard f.natDegree c) ^ (c ^ n) - 1) i j := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   have hbase : ∀ i j, (c : ℤ) ∣ (compM ℤ f ^ glCard f.natDegree c - 1) i j := by
     set φ : ℤ →+* ZMod c := Int.castRingHom (ZMod c) with hφ
     have hD : φ.mapMatrix (compM ℤ f) = compM (ZMod c) f := by
@@ -618,12 +618,12 @@ theorem compM_pow_mulVec_e0 {R : Type*} [CommRing R] (f : ℤ[X]) (hd : 1 ≤ f.
       funext i
       rw [mulVec_single_one]
       have hne : ¬ ((m : ℕ) + 1 = f.natDegree) := by omega
-      simp only [compM, Matrix.of_apply, Fin.val_mk, if_neg hne, sub_zero]
+      simp only [compM, Matrix.of_apply, Fin.val_mk, ite_eq_right hne, sub_zero]
       by_cases h : (i : ℕ) = m + 1
       · have hi : i = (⟨m + 1, hm⟩ : Fin f.natDegree) := Fin.ext h
         subst hi
         simp
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         have hne2 : i ≠ (⟨m + 1, hm⟩ : Fin f.natDegree) := fun hh => h (by rw [hh])
         simp [Pi.single_apply, hne2]
 
@@ -635,7 +635,7 @@ theorem compM_mulVec_last {R : Type*} [CommRing R] (f : ℤ[X]) (hd : 1 ≤ f.na
   rw [mulVec_single_one]
   have hlast : (f.natDegree - 1) + 1 = f.natDegree := by omega
   have hne : ¬ ((i : ℕ) = f.natDegree - 1 + 1) := by have := i.2; omega
-  simp only [compM, Matrix.of_apply, Fin.val_mk, if_neg hne, if_pos hlast, zero_sub]
+  simp only [compM, Matrix.of_apply, Fin.val_mk, ite_eq_right hne, ite_eq_left hlast, zero_sub]
 
 
 /-- Two matrices commuting with `C` and agreeing on `e₀` are equal: `e₀` is a cyclic vector. -/
@@ -986,7 +986,7 @@ theorem exists_floor_gt {α : ℝ} (hα : 1 < α) {c : ℕ} (hc : 2 ≤ c) (s : 
 
 theorem orderOf_dvd_glCard_d {d p : ℕ} (hp : p.Prime) (D : GL (Fin d) (ZMod p)) :
     orderOf D ∣ glCard d p := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hcard : Nat.card (GL (Fin d) (ZMod p)) = glCard d p := by
     rw [Matrix.card_GL_field]; simp [glCard, ZMod.card]
   rw [← hcard]

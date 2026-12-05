@@ -140,7 +140,7 @@ theorem sieve_count (h1 : ArithLargeSieve) {X y Q R j : ℕ} (s : ℕ) (A pool :
       have hqps : q ∉ ps y := by
         intro h; have := mem_range.1 (mem_filter.1 h).1; omega
       have hqpool : q ∈ pool := (mem_powersetCard.1 hT).1 hq
-      simp only [hΩ, if_neg hqps, if_pos hqpool]
+      simp only [hΩ, ite_eq_right hqps, ite_eq_left hqpool]
       have hKq : (A.card : ℝ) < q := by exact_mod_cast (show A.card < q by omega)
       have hR : (q : ℝ) ≤ R := by exact_mod_cast hqR
       have hK0 : (0 : ℝ) ≤ A.card := by positivity

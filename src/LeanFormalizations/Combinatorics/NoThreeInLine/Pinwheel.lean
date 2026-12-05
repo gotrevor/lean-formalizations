@@ -160,7 +160,7 @@ theorem pinwheel_card {p k : ℕ} (hp : Odd p) (_hp1 : 0 < p) :
 /-- **The pinwheel lies in the `2p × 2p` grid.** -/
 theorem pinwheel_grid {p k : ℕ} (hp : Odd p) (hp1 : 0 < p) :
     IsGridSet (2 * p) (pinwheel p k) := by
-  haveI : NeZero p := ⟨hp1.ne'⟩
+  have : NeZero p := ⟨hp1.ne'⟩
   intro x hx
   unfold pinwheel at hx
   rw [Finset.mem_biUnion] at hx
@@ -238,7 +238,7 @@ theorem pinwheel_collinear_same_xres {p k : ℕ} (hp : p.Prime) (hodd : Odd p) (
     (hP : P ∈ pinwheel p k) (hQ : Q ∈ pinwheel p k) (hR : R ∈ pinwheel p k)
     (hcol : Collinear ℝ ({toReal P, toReal Q, toReal R} : Set (ℝ × ℝ))) :
     (P.1 : ZMod p) = Q.1 ∨ (P.1 : ZMod p) = R.1 ∨ (Q.1 : ZMod p) = R.1 := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   obtain ⟨a, ha1, ha2, hPa⟩ := mem_pinwheel hP
   obtain ⟨b, hb1, hb2, hQb⟩ := mem_pinwheel hQ
   obtain ⟨c, hc1, hc2, hRc⟩ := mem_pinwheel hR
@@ -293,7 +293,7 @@ theorem pinKeep_not_collinear {p k a : ℕ} (hp : Odd p) (_ha : a < p) {P Q R : 
 theorem pinwheel_eq_snd_same_xres {p k : ℕ} (hp : p.Prime) (hodd : Odd p) (hk : (k : ZMod p) ≠ 0)
     {P Q : ℕ × ℕ} (hP : P ∈ pinwheel p k) (hQ : Q ∈ pinwheel p k) (hsnd : P.2 = Q.2) :
     (P.1 : ZMod p) = (Q.1 : ZMod p) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   obtain ⟨a, ha1, ha2, hPa⟩ := mem_pinwheel hP
   obtain ⟨b, hb1, hb2, hQb⟩ := mem_pinwheel hQ
   have hy : (hyperbolaY p k a : ZMod p) = (hyperbolaY p k b : ZMod p) := by
@@ -366,7 +366,7 @@ theorem pinwheel_diagonal_false {p k : ℕ} (hp : p.Prime) (hodd : Odd p) (hk : 
     (hPa : P ∈ pinKeep p k a) (hQa : Q ∈ pinKeep p k a) (hRc : R ∈ pinKeep p k c)
     (hx : ¬ P.1 = Q.1) (hy : ¬ P.2 = Q.2)
     (hcol : Collinear ℝ ({toReal P, toReal Q, toReal R} : Set (ℝ × ℝ))) : False := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have h2 := two_mul_pinH_add_one hodd
   have hp0 : 0 < p := by omega
   have hbp : hyperbolaY p k a < p := ZMod.val_lt _
@@ -581,7 +581,7 @@ theorem pinwheel_same_class_aux {p k : ℕ} (hp : p.Prime) (hodd : Odd p) (hk : 
     (hPa : P ∈ pinKeep p k a) (hQa : Q ∈ pinKeep p k a) (hR : R ∈ pinwheel p k)
     (hPQ : P ≠ Q) (hPR : P ≠ R) (hQR : Q ≠ R)
     (hcol : Collinear ℝ ({toReal P, toReal Q, toReal R} : Set (ℝ × ℝ))) : False := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   obtain ⟨c, hc1, hc2, hRc⟩ := mem_pinwheel hR
   by_cases hRa : R ∈ pinKeep p k a
   · exact pinKeep_not_collinear hodd ha2 hPa hQa hRa hPQ hPR hQR hcol
@@ -615,7 +615,7 @@ triple is a right triangle (`pinKeep_not_collinear`), and the cross-class slope-
 defeated by the σ-reflection + drop rule (`pinwheel_diagonal_false`). -/
 theorem pinwheel_noThree {p k : ℕ} (hp : p.Prime) (hodd : Odd p) (hk : (k : ZMod p) ≠ 0) :
     NoThreeCollinear (pinwheel p k) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   intro P hP Q hQ R hR hcol
   by_contra hcon
   rw [not_or, not_or] at hcon
@@ -644,7 +644,7 @@ theorem pinwheel_noThree {p k : ℕ} (hp : p.Prime) (hodd : Odd p) (hk : (k : ZM
 carries `3(p−1)` points with no three collinear. -/
 theorem hjsw_pinwheel_exists {p : ℕ} (hp : p.Prime) (hodd : Odd p) :
     ∃ s : Finset (ℕ × ℕ), IsGridSet (2 * p) s ∧ NoThreeCollinear s ∧ s.card = 3 * (p - 1) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hk : ((1 : ℕ) : ZMod p) ≠ 0 := by rw [Nat.cast_one]; exact one_ne_zero
   exact ⟨pinwheel p 1, pinwheel_grid hodd hp.pos, pinwheel_noThree hp hodd hk,
     pinwheel_card hodd hp.pos⟩

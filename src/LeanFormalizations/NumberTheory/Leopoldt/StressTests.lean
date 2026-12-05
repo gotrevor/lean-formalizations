@@ -40,7 +40,7 @@ def LeopoldtNoIndep (K : Type*) [Field K] [NumberField K] (p : ℕ) [Fact p.Prim
 /-- In unit rank `0` every unit is torsion: Dirichlet's decomposition has an empty product. -/
 theorem isOfFinOrder_of_rank_zero {K : Type*} [Field K] [NumberField K]
     (h : Units.rank K = 0) (x : (𝓞 K)ˣ) : IsOfFinOrder x := by
-  haveI : IsEmpty (Fin (Units.rank K)) := by rw [h]; infer_instance
+  have : IsEmpty (Fin (Units.rank K)) := by rw [h]; infer_instance
   obtain ⟨⟨ζ, e⟩, hx, -⟩ := NumberField.Units.exist_unique_eq_mul_prod K x
   simp only [Finset.univ_eq_empty, Finset.prod_empty, mul_one] at hx
   subst hx

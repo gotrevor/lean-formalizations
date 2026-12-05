@@ -45,7 +45,7 @@ lemma norm_LSeries_line_le (hX : 1 ≤ X) (ha1 : ∀ m, ‖a m‖ ≤ 1)
       if X ≤ (m : ℝ) then 1 / X else 0 := by
     intro m _
     by_cases hm : X ≤ (m : ℝ)
-    · rw [if_pos hm, norm_mul]
+    · rw [ite_eq_left hm, norm_mul]
       have hm0 : (0 : ℝ) < m := lt_of_lt_of_le hX0 hm
       rw [norm_natCast_cpow_of_pos (by exact_mod_cast hm0)]
       simp only [neg_re, add_re, one_re, mul_re, ofReal_re, I_re, mul_zero, ofReal_im, I_im,
@@ -54,7 +54,7 @@ lemma norm_LSeries_line_le (hX : 1 ≤ X) (ha1 : ∀ m, ‖a m‖ ≤ 1)
             gcongr
             exact ha1 m
         _ = 1 / X := by ring
-    · rw [if_neg hm, hsupp m (Or.inl (not_le.mp hm)), zero_mul, norm_zero]
+    · rw [ite_eq_right hm, hsupp m (Or.inl (not_le.mp hm)), zero_mul, norm_zero]
   refine (norm_sum_le _ _).trans ((Finset.sum_le_sum hterm).trans ?_)
   rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
   have hcard : ((Finset.range (N + 1)).filter (fun m : ℕ ↦ X ≤ (m : ℝ))).card ≤

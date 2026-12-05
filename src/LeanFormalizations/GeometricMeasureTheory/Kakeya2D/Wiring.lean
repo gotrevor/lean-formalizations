@@ -148,7 +148,7 @@ theorem content_bound_step {d : ℝ} (hd0 : 0 < d)
     have hpos : 0 < (Metric.ediam (U n)).toReal := hn.2
     have hdi : dyadicIdx (Metric.ediam (U n)).toReal = j := by
       have : g n = j := hn.1
-      simp only [hgdef] at this; rw [if_pos hpos] at this; exact this
+      simp only [hgdef] at this; rw [ite_eq_left hpos] at this; exact this
     have hle1 : (Metric.ediam (U n)).toReal ≤ 1 := by
       have := ENNReal.toReal_mono (by norm_num : (1 : ℝ≥0∞) ≠ ⊤) (hUdiam n); simpa using this
     have hwindow := dyadicIdx_window hpos hle1
@@ -173,7 +173,7 @@ theorem content_bound_step {d : ℝ} (hd0 : 0 < d)
     rw [← hbiUeq]; exact hscov i
   · -- infinite genuine sub-fiber ⟹ `∑' ediam^d = ⊤`
     have hinf : s0.Infinite := hfin
-    haveI : Infinite ↥s0 := Set.infinite_coe_iff.mpr hinf
+    have : Infinite ↥s0 := Set.infinite_coe_iff.mpr hinf
     have hεpos : 0 < ENNReal.ofReal ((1 / 2 : ℝ) ^ (j + 1)) ^ d :=
       ENNReal.rpow_pos (ENNReal.ofReal_pos.mpr (by positivity)) ENNReal.ofReal_ne_top
     have h3 : ∑' _n : ↥s0, ENNReal.ofReal ((1 / 2 : ℝ) ^ (j + 1)) ^ d = ⊤ :=

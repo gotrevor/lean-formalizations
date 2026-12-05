@@ -193,7 +193,7 @@ theorem window_of_eventually_prime (C : Matrix (Fin 3) (Fin 3) ℤ) (hdet : C.de
   have hval : n < padicValNat 3 (glCard 3 p) := by
     by_contra hcon
     push_neg at hcon
-    haveI : Fact p.Prime := ⟨hpp⟩
+    have : Fact p.Prime := ⟨hpp⟩
     obtain ⟨j, hj1, hj⟩ := exists_period_orderOf_dvd 3 Nat.prime_three hcon
     obtain ⟨N2, hN2⟩ := eventually_atTop.1 (hgrow.eventually_ge_atTop ((p : ℤ) + 1))
     obtain ⟨K, hKdef⟩ : ∃ K : ℕ, K = max N0 N2 := ⟨_, rfl⟩

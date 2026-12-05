@@ -138,8 +138,8 @@ every unit.  Take `N = card Rˣ`: if `p ∣ N`, Cauchy gives a unit `u` of order
 theorem exists_exponent_of_finite_domain (R : Type*) [CommRing R] [IsDomain R] [Fintype R]
     (p : ℕ) [hp : Fact p.Prime] (hchar : (p : R) = 0) :
     ∃ N : ℕ, 0 < N ∧ ¬ (p ∣ N) ∧ ∀ x : R, IsUnit x → x ^ N = 1 := by
-  haveI : CharP R p := (CharP.charP_iff_prime_eq_zero hp.out).mpr hchar
-  haveI : Fintype Rˣ := Fintype.ofFinite _
+  have : CharP R p := (CharP.charP_iff_prime_eq_zero hp.out).mpr hchar
+  have : Fintype Rˣ := Fintype.ofFinite _
   refine ⟨Fintype.card Rˣ, Fintype.card_pos, ?_, ?_⟩
   · intro hdvd
     obtain ⟨u, hu⟩ := exists_prime_orderOf_dvd_card (G := Rˣ) p hdvd
@@ -162,9 +162,9 @@ theorem exists_exponent_of_finite_domain (R : Type*) [CommRing R] [IsDomain R] [
 /-- There is an exponent `N` prime to `p` (and `≥ 1`) making any unit of `𝓞 K` principal at `v`. -/
 theorem exists_principal_exponent (hv : ((p : ℕ) : 𝓞 K) ∈ v.asIdeal) (ε : (𝓞 K)ˣ) :
     ∃ N : ℕ, 0 < N ∧ ¬ (p ∣ N) ∧ W (((ε : 𝓞 K) : K) ^ N - 1) < 1 := by
-  haveI : (v.asIdeal).IsPrime := v.isPrime
-  haveI : Finite (𝓞 K ⧸ v.asIdeal) := Ring.HasFiniteQuotients.finiteQuotient v.ne_bot
-  haveI : Fintype (𝓞 K ⧸ v.asIdeal) := Fintype.ofFinite _
+  have : (v.asIdeal).IsPrime := v.isPrime
+  have : Finite (𝓞 K ⧸ v.asIdeal) := Ring.HasFiniteQuotients.finiteQuotient v.ne_bot
+  have : Fintype (𝓞 K ⧸ v.asIdeal) := Fintype.ofFinite _
   have hchar : ((p : ℕ) : 𝓞 K ⧸ v.asIdeal) = 0 := by
     have h : ((p : ℕ) : 𝓞 K ⧸ v.asIdeal) = Ideal.Quotient.mk v.asIdeal ((p : ℕ) : 𝓞 K) :=
       (map_natCast (Ideal.Quotient.mk v.asIdeal) p).symm

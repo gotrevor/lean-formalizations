@@ -129,7 +129,7 @@ lemma glCard_two_eq {p : ℕ} (hp : 2 ≤ p) :
 `padicValNat_glCard_two_two` is the case `c = 2`.) -/
 lemma padicValNat_glCard_two_self {c : ℕ} (hc : c.Prime) :
     padicValNat c (glCard 2 c) = 1 := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   have hc2 := hc.two_le
   have hne1 : c - 1 ≠ 0 := by omega
   have hne2 : c + 1 ≠ 0 := by omega
@@ -169,7 +169,7 @@ single term. -/
 theorem pow_dvd_sub_or_add_of_lt_padicValNat_odd {c p n : ℕ} (hc : c.Prime) (hc2 : c ≠ 2)
     (hp : p.Prime) (hpc : p ≠ c) (hn : n < padicValNat c (glCard 2 p)) :
     (c : ℤ) ^ (n / 2) ∣ (p : ℤ) - 1 ∨ (c : ℤ) ^ (n / 2) ∣ (p : ℤ) + 1 := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   have hc3 : 3 ≤ c := by
     have := hc.two_le
     rcases Nat.lt_or_ge c 3 with h | h
@@ -351,7 +351,7 @@ theorem exists_shift_pow_congr {N : ℕ} (A : Matrix (Fin N) (Fin N) ℤ) {c : �
     (hdet : ¬ (c : ℤ) ∣ A.det) :
     ∃ d s : ℕ, 1 ≤ d ∧ s ≤ padicValNat c (glCard N c) ∧ ∀ n : ℕ, s ≤ n → ∀ i j : Fin N,
       (c : ℤ) ^ (n - s + 1) ∣ (A ^ c ^ (n + d)) i j - (A ^ c ^ n) i j := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   set f : ℤ →+* ZMod c := Int.castRingHom (ZMod c) with hf
   set D : Matrix (Fin N) (Fin N) (ZMod c) := f.mapMatrix A with hD
   have hent : ∀ (M : ℕ) (i j : Fin N), (((A ^ M) i j : ℤ) : ZMod c) = (D ^ M) i j := by
@@ -659,7 +659,7 @@ theorem fib_prime_pow_covering {c : ℕ} (hc : c.Prime) (hc2 : c ≠ 2) (hc5 : c
     intro h hh
     have hex : ∃ q, Q h q := hm0 h hh
     rw [hP]
-    simp only [dif_pos hex]
+    simp only [dite_eq_left hex]
     exact hex.choose_spec
   set R : ℤ → ℕ → Prop := fun h j => 1 ≤ j ∧
     ∀ k : ℕ, (P h : ℤ) ∣ (Nat.fib (c ^ (m + k * j)) : ℤ) + h with hR
@@ -669,14 +669,14 @@ theorem fib_prime_pow_covering {c : ℕ} (hc : c.Prime) (hc2 : c ≠ 2) (hc5 : c
     obtain ⟨hpr, hpd, hpv⟩ := hPspec h hh
     have hex : ∃ j, R h j := dvd_fib_prime_pow_add_of_good hc hpr hpv hpd
     rw [hJf]
-    simp only [dif_pos hex]
+    simp only [dite_eq_left hex]
     exact hex.choose_spec
   have hJpos : ∀ h : ℤ, 1 ≤ Jf h := by
     intro h
     rw [hJf]
     by_cases hh : ∃ j, R h j
-    · simp only [dif_pos hh]; exact hh.choose_spec.1
-    · simp only [dif_neg hh]
+    · simp only [dite_eq_left hh]; exact hh.choose_spec.1
+    · simp only [dite_eq_right hh]
       exact le_refl 1
   refine ⟨m, ∏ h ∈ S, Jf h, ?_, P, ?_⟩
   · exact Finset.one_le_prod' (fun h _ => hJpos h)
@@ -864,7 +864,7 @@ theorem covering_of_good {c : ℕ} (hc : c.Prime) (S : Finset ℤ)
     intro h hh
     have hex : ∃ q, Q h q := hm0 h hh
     rw [hP]
-    simp only [dif_pos hex]
+    simp only [dite_eq_left hex]
     exact hex.choose_spec
   set R : ℤ → ℕ → Prop := fun h j => 1 ≤ j ∧
     ∀ k : ℕ, (P h : ℤ) ∣ (Nat.fib (c ^ (m + k * j)) : ℤ) + h with hR
@@ -874,14 +874,14 @@ theorem covering_of_good {c : ℕ} (hc : c.Prime) (S : Finset ℤ)
     obtain ⟨hpr, hpd, hpv⟩ := hPspec h hh
     have hex : ∃ j, R h j := dvd_fib_prime_pow_add_of_good hc hpr hpv hpd
     rw [hJf]
-    simp only [dif_pos hex]
+    simp only [dite_eq_left hex]
     exact hex.choose_spec
   have hJpos : ∀ h : ℤ, 1 ≤ Jf h := by
     intro h
     rw [hJf]
     by_cases hh : ∃ j, R h j
-    · simp only [dif_pos hh]; exact hh.choose_spec.1
-    · simp only [dif_neg hh]
+    · simp only [dite_eq_left hh]; exact hh.choose_spec.1
+    · simp only [dite_eq_right hh]
       exact le_refl 1
   refine ⟨m, ∏ h ∈ S, Jf h, Finset.one_le_prod' (fun h _ => hJpos h), P, ?_⟩
   intro h hhS

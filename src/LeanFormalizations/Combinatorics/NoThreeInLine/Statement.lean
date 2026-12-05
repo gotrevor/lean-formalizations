@@ -84,13 +84,13 @@ the grid by several translated arcs, not the single arc; see `PLAN.md`. -/
 `p − 1` points with no three collinear — the arc `(x, x⁻¹ mod p)`, `x ∈ [1,p)`. -/
 theorem hjsw_arc_exists {p : ℕ} (hp : p.Prime) :
     ∃ s : Finset (ℕ × ℕ), IsGridSet p s ∧ NoThreeCollinear s ∧ s.card = p - 1 := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hk : ((1 : ℕ) : ZMod p) ≠ 0 := by rw [Nat.cast_one]; exact one_ne_zero
   exact ⟨hyperbola p 1, hyperbola_grid hp.pos, hyperbola_noThreeCollinear hp hk, hyperbola_card p 1⟩
 
 /-- The single hyperbola arc gives `maxNoThreeInLine p ≥ p − 1`. -/
 theorem pred_le_maxNoThreeInLine {p : ℕ} (hp : p.Prime) : p - 1 ≤ maxNoThreeInLine p := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hk : ((1 : ℕ) : ZMod p) ≠ 0 := by rw [Nat.cast_one]; exact one_ne_zero
   exact le_csSup (bddAbove_grid p)
     ⟨hyperbola p 1, (hyperbola_card p 1).symm, hyperbola_grid hp.pos,
@@ -100,7 +100,7 @@ theorem pred_le_maxNoThreeInLine {p : ℕ} (hp : p.Prime) : p - 1 ≤ maxNoThree
 `2(p−1)` points with no three collinear. -/
 theorem hjsw_doubled_arc_exists {p : ℕ} (hp : p.Prime) :
     ∃ s : Finset (ℕ × ℕ), IsGridSet (2 * p) s ∧ NoThreeCollinear s ∧ s.card = 2 * (p - 1) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hk : ((1 : ℕ) : ZMod p) ≠ 0 := by rw [Nat.cast_one]; exact one_ne_zero
   exact ⟨hyperbolaWide p 1, hyperbolaWide_grid hp.pos,
     hyperbolaWide_noThreeCollinear hp hk, hyperbolaWide_card⟩
@@ -108,7 +108,7 @@ theorem hjsw_doubled_arc_exists {p : ℕ} (hp : p.Prime) :
 /-- The doubled hyperbola arc gives `maxNoThreeInLine (2p) ≥ 2(p−1)`. -/
 theorem two_mul_pred_le_maxNoThreeInLine {p : ℕ} (hp : p.Prime) :
     2 * (p - 1) ≤ maxNoThreeInLine (2 * p) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hk : ((1 : ℕ) : ZMod p) ≠ 0 := by rw [Nat.cast_one]; exact one_ne_zero
   exact le_csSup (bddAbove_grid (2 * p))
     ⟨hyperbolaWide p 1, hyperbolaWide_card.symm, hyperbolaWide_grid hp.pos,

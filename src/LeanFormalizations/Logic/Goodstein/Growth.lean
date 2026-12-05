@@ -171,8 +171,8 @@ with the same `repr` (the bump invariance `toOrdinal_bump` at the ordinal level)
 equal by `repr_inj`. This is the notation-level companion of `Engine.toOrdinal_bump`. -/
 theorem toONote_bump (b : ℕ) (hb : 2 ≤ b) (n : ℕ) :
     toONote (b + 1) (bump b n) = toONote b n := by
-  haveI := toONote_NF (b + 1) (by omega) (bump b n)
-  haveI := toONote_NF b hb n
+  have := toONote_NF (b + 1) (by omega) (bump b n)
+  have := toONote_NF b hb n
   rw [← repr_inj, repr_toONote (b + 1) (by omega), repr_toONote b hb, toOrdinal_bump b hb]
 
 /-- **Constructor form of `toONote`.** When `1 ≤ c < b` and `s < b^e`, the base-`b` notation
@@ -589,8 +589,8 @@ theorem canon_repr (b : ℕ) (hb : 2 ≤ b) :
 /-- A `Canon` NF notation round-trips through `evalNat`: `toONote (b+1) (evalNat b E) = E`. -/
 theorem canon_round_trip (b : ℕ) (hb : 2 ≤ b) (E : ONote) (hcanon : Canon b E) (hNF : E.NF) :
     toONote (b + 1) (evalNat b E) = E := by
-  haveI : (toONote (b + 1) (evalNat b E)).NF := toONote_NF (b + 1) (by omega) (evalNat b E)
-  haveI : E.NF := hNF
+  have : (toONote (b + 1) (evalNat b E)).NF := toONote_NF (b + 1) (by omega) (evalNat b E)
+  have : E.NF := hNF
   rw [← repr_inj, repr_toONote (b + 1) (by omega), canon_repr b hb E hcanon hNF]
 
 /-- `Good b o`: `o` is `Canon` except for at most one coefficient `= b+1`, parked at the active

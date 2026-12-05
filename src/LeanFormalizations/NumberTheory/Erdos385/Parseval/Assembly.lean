@@ -132,10 +132,10 @@ lemma bandAll_indicator (G : ℝ → ℂ) {T₀ Y : ℝ} (hTY : T₀ ≤ Y) :
   funext ξ
   simp only [Pi.add_apply, indicator, bandAll, bandLo, bandMid, mem_setOf_eq]
   by_cases h1 : |2 * Real.pi * ξ| < T₀
-  · rw [if_pos (h1.le.trans hTY), if_pos h1, if_neg (fun h ↦ not_le.2 h1 h.1), add_zero]
+  · rw [ite_eq_left (h1.le.trans hTY), ite_eq_left h1, ite_eq_right (fun h ↦ not_le.2 h1 h.1), add_zero]
   · by_cases h2 : |2 * Real.pi * ξ| ≤ Y
-    · rw [if_pos h2, if_neg h1, if_pos ⟨not_lt.1 h1, h2⟩, zero_add]
-    · rw [if_neg h2, if_neg h1, if_neg (fun h ↦ h2 h.2), add_zero]
+    · rw [ite_eq_left h2, ite_eq_right h1, ite_eq_left ⟨not_lt.1 h1, h2⟩, zero_add]
+    · rw [ite_eq_right h2, ite_eq_right h1, ite_eq_right (fun h ↦ h2 h.2), add_zero]
 
 section LSeries
 

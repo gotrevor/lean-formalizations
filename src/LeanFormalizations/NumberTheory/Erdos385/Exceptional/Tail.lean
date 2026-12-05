@@ -148,7 +148,7 @@ theorem tail_bound (h2 : LinearSieveIntervalLower) (h3 : McDiarmidFinite) {ε : 
           simp only [ps, mem_filter, mem_range, mem_Iic] at hp ⊢; exact ⟨by omega, hp.2⟩
         by_cases hpL : p ∈ L
         · have := haL p hpL
-          simp only [r, dif_pos hpL, u, resVec] at this
+          simp only [r, dite_eq_left hpL, u, resVec] at this
           rw [Nat.mod_mod] at this
           exact fun h => this h.symm
         · have := haH ⟨p, mem_sdiff.2 ⟨hpps, hpL⟩⟩

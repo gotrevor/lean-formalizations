@@ -74,7 +74,7 @@ theorem dvd_sub_one_of_coprime_exp {c : ℕ} (hc : c.Prime) {z : ℤ} {m e : ℕ
 /-- `c ∣ z^(c^a) − 1 → c ∣ z − 1` (iterated Frobenius). -/
 theorem dvd_sub_one_of_dvd_pow_pow {c : ℕ} (hc : c.Prime) {z : ℤ} {a : ℕ}
     (h : (c : ℤ) ∣ z ^ (c ^ a) - 1) : (c : ℤ) ∣ z - 1 := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   have hz : ((z : ZMod c)) ^ (c ^ a) = 1 := by
     have := (ZMod.intCast_zmod_eq_zero_iff_dvd (z ^ (c ^ a) - 1) c).2 h
     push_cast at this
@@ -207,7 +207,7 @@ theorem two_pow_descend {z : ℤ} (hz : Odd z) {e a : ℕ}
 theorem sq_congr_one_of_mu {c d i : ℕ} (hc : c.Prime) (hc2 : c ≠ 2)
     (hmu : ∀ k, 3 ≤ k → k ≤ d → ¬ k ∣ c - 1) (hi1 : 1 ≤ i) (hid : i ≤ d) {z : ℤ}
     (hz : ¬ (c : ℤ) ∣ z) (h : (c : ℤ) ∣ z ^ i - 1) : (c : ℤ) ∣ z ^ 2 - 1 := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   set w : ZMod c := (z : ZMod c) with hw
   have hwne : w ≠ 0 := by
     rw [hw]
@@ -249,7 +249,7 @@ theorem exists_sign_dvd_sub_odd {c d i e : ℕ} (hc : c.Prime) (hc2 : c ≠ 2)
     (hmu : ∀ k, 3 ≤ k → k ≤ d → ¬ k ∣ c - 1) (hi1 : 1 ≤ i) (hid : i ≤ d) (he : 1 ≤ e)
     {z : ℤ} (hz : ¬ (c : ℤ) ∣ z) (hdvd : (c : ℤ) ^ e ∣ z ^ i - 1) (hci : ¬ c ∣ i) :
     ∃ σ : ℤ, (σ = 1 ∨ σ = -1) ∧ (c : ℤ) ^ e ∣ z - σ := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   have hcp : Prime (c : ℤ) := Nat.prime_iff_prime_int.1 hc
   have h1 : (c : ℤ) ∣ z ^ i - 1 := dvd_trans (dvd_pow_self _ (by omega)) hdvd
   have hz2 : (c : ℤ) ∣ z ^ 2 - 1 := sq_congr_one_of_mu hc hc2 hmu hi1 hid hz h1
@@ -373,7 +373,7 @@ theorem exists_sign_dvd_sub {c p d i e : ℕ} (hc : c.Prime) (hp : p.Prime) (hpc
 theorem not_dvd_det_of_irreducible {d : ℕ} (A : Matrix (Fin d) (Fin d) ℤ) {c : ℕ} (hc : c.Prime)
     (hirr : Irreducible (A.charpoly.map (Int.castRingHom (ZMod c)))) (hd : 2 ≤ d) :
     ¬ (c : ℤ) ∣ A.det := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   intro hdvd
   have hdet := Matrix.det_eq_sign_charpoly_coeff A
   rw [Fintype.card_fin] at hdet
@@ -424,7 +424,7 @@ theorem entry_prime_pow_add_not_prime_gen {d : ℕ} (A : Matrix (Fin d) (Fin d) 
     (hgrow : Tendsto (fun n => |(A ^ (c ^ n)) i j|) atTop atTop) (h : ℤ)
     (hdh : Odd d ∨ h ≠ 0) :
     ∃ᶠ n in atTop, ¬ Prime ((A ^ (c ^ n)) i j + h) := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   obtain ⟨r, hrd, hr⟩ := hnz
   have hd2 : 2 ≤ d := by
     have h1 := i.isLt
@@ -784,7 +784,7 @@ theorem trib_prime_pow_add_not_prime {c : ℕ} (hc : c.Prime)
 /-- **`T(3^n) + h` is composite for infinitely many `n`, for every `h`.** -/
 theorem trib_three_pow_add_not_prime (h : ℤ) :
     ∃ᶠ n in atTop, ¬ Prime (trib (3 ^ n) + h) := by
-  haveI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   refine trib_prime_pow_add_not_prime Nat.prime_three
     (tribMat_charpolyBar_irreducible (by decide +revert)) ?_ ?_ h
   · intro k h1 h2
@@ -794,7 +794,7 @@ theorem trib_three_pow_add_not_prime (h : ℤ) :
 /-- **`T(5^n) + h` is composite for infinitely many `n`, for every `h`.** -/
 theorem trib_five_pow_add_not_prime (h : ℤ) :
     ∃ᶠ n in atTop, ¬ Prime (trib (5 ^ n) + h) := by
-  haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   refine trib_prime_pow_add_not_prime (by norm_num)
     (tribMat_charpolyBar_irreducible (by decide +revert)) ?_ ?_ h
   · intro k h1 h2

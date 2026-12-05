@@ -280,7 +280,7 @@ theorem dvd_traceSeq_of_map_eq_X_pow (f : ℤ[X]) (hmon : f.Monic) (hd : 1 ≤ f
     {c : ℕ} (hc : c.Prime) (hX : f.map (Int.castRingHom (ZMod c)) = X ^ f.natDegree)
     {N : ℕ} (hN : f.natDegree ≤ N) : (c : ℤ) ∣ traceSeq f N := by
   classical
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   have hnil : compM (ZMod c) f ^ f.natDegree = 0 := by
     have h := aeval_compM_self (K := ZMod c) f hmon hd
     rw [hX, map_pow, Polynomial.aeval_X] at h

@@ -63,7 +63,7 @@ theorem shiftTraceRigidityDeg_three : ShiftTraceRigidityDeg 3 := fun f α hD hde
 /-- **Window arithmetic, any degree.**  `3^e ∣ q^i − 1` gives `3^(e−i) ∣ q² − 1` (LTE). -/
 theorem dvd_sq_sub_one_of_dvd_pow_sub_one {q e i : ℕ} (hq : q.Prime) (hq3 : q ≠ 3) (hi : 1 ≤ i)
     (h : 3 ^ e ∣ q ^ i - 1) : 3 ^ (e - i) ∣ q ^ 2 - 1 := by
-  haveI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   have hq2 := hq.two_le
   have h3 : ¬ 3 ∣ q := fun hd => hq3 ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hq).1 hd).symm
   have hq2' : 1 < q ^ 2 := by nlinarith
@@ -163,7 +163,7 @@ theorem window_shift_any {f : ℤ[X]} {α : ℝ} (hD : PisotDataAny f α) (hdeg 
   have hval : n < padicValNat 3 (ThreeAdic.glCard f.natDegree p) := by
     by_contra hcon
     push Not at hcon
-    haveI : Fact p.Prime := ⟨hpp⟩
+    have : Fact p.Prime := ⟨hpp⟩
     obtain ⟨j, hj1, hj⟩ := ShiftedWindow.exists_period_orderOf_dvd f.natDegree Nat.prime_three hcon
     obtain ⟨N2, hN2⟩ := eventually_atTop.1 (hgrow.eventually_ge_atTop ((p : ℤ) + 1))
     set K := max N0 N2 + 1 with hK

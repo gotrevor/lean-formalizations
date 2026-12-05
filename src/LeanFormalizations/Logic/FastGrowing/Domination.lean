@@ -411,7 +411,7 @@ theorem tower_succ (i : ℕ) : tower (i + 1) = oadd (tower i) 1 0 := by
 /-- Every tower level is a normal-form notation. -/
 theorem tower_NF : ∀ i, (tower i).NF
   | 0 => by rw [tower_zero]; exact NF.zero
-  | i + 1 => by rw [tower_succ]; haveI := tower_NF i; exact NF.oadd_zero _ _
+  | i + 1 => by rw [tower_succ]; have := tower_NF i; exact NF.oadd_zero _ _
 
 /-- The tower is **strictly increasing**: `tower i < tower (i+1) = ω^{tower i}`. The
 strictness is exactly `repr_lt_opow_repr` at `tower i`. -/

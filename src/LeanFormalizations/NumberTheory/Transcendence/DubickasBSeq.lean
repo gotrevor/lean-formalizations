@@ -152,7 +152,7 @@ theorem bb_rec_approx (hβ : IsPisot β) {U : ℝ} {J₀ : ℕ}
       have hbt : AA β k (j + 1) = -bb β ((k - 1) / 2) (j + 1) := by
         rw [bb, neg_neg, ht]; congr 1; omega
       rw [hpwk, hsig, hbt] at hiso
-      rw [if_pos hkpar, if_pos hkpar]
+      rw [ite_eq_left hkpar, ite_eq_left hkpar]
       have hQ2 : Q ^ 2 ≠ 0 := pow_ne_zero 2 hQ0
       refine mul_right_cancel₀ hQ2 ?_
       rw [hQdef] at hiso ⊢
@@ -161,7 +161,7 @@ theorem bb_rec_approx (hβ : IsPisot β) {U : ℝ} {J₀ : ℕ}
     · -- `k` even: `pw k = 2`
       have hpwk : pw k = 2 := pw_even (by omega)
       rw [hpwk] at hiso
-      rw [if_neg hkpar, if_neg hkpar]
+      rw [ite_eq_right hkpar, ite_eq_right hkpar]
       have hQ2 : Q ^ 2 ≠ 0 := pow_ne_zero 2 hQ0
       refine mul_right_cancel₀ hQ2 ?_
       rw [hQdef] at hiso ⊢
@@ -198,8 +198,8 @@ theorem bb_rec_approx (hβ : IsPisot β) {U : ℝ} {J₀ : ℕ}
   have hAb : ‖(if k % 2 = 1 then (0 : ℂ) else (-1 : ℂ) ^ k * AA β k (j + 1) * Q ^ 2)‖
       ≤ C * qq β j ^ 2 := by
     by_cases hkpar : k % 2 = 1
-    · rw [if_pos hkpar, norm_zero]; positivity
-    · rw [if_neg hkpar, norm_mul, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul, hQ2n]
+    · rw [ite_eq_left hkpar, norm_zero]; positivity
+    · rw [ite_eq_right hkpar, norm_mul, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul, hQ2n]
       exact mul_le_mul_of_nonneg_right (hJ₁ k (by omega) (by omega) (j + 1) (by omega))
         (by positivity)
   calc ‖(if k % 2 = 1 then (0 : ℂ) else (-1 : ℂ) ^ k * AA β k (j + 1) * Q ^ 2) - T * Q ^ 2‖

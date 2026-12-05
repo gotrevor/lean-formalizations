@@ -61,7 +61,7 @@ theorem dvd_trace_sub_of_orderOf_dvd {d : ℕ} (C : Matrix (Fin d) (Fin d) ℤ) 
     (hord : ∀ D : GL (Fin d) (ZMod p), (D : Matrix (Fin d) (Fin d) (ZMod p)) =
       (Int.castRingHom (ZMod p)).mapMatrix C → orderOf D ∣ a - b) :
     (p : ℤ) ∣ (C ^ a).trace - (C ^ b).trace := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   set f : ℤ →+* ZMod p := Int.castRingHom (ZMod p) with hf
   set D : Matrix (Fin d) (Fin d) (ZMod p) := f.mapMatrix C with hD
   have htr : ∀ N : ℕ, ((C ^ N).trace : ZMod p) = (D ^ N).trace := by

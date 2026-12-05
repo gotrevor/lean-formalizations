@@ -20,10 +20,10 @@ open MeasureTheory ProbabilityTheory
 theorem hoeffding_finite {β : Type*} [Fintype β] [Nonempty β] (g : β → ℝ) (c l : ℝ)
     (hmean : ∑ x, g x = 0) (hosc : ∀ x y, |g x - g y| ≤ c) :
     ∑ x, Real.exp (l * g x) ≤ Fintype.card β * Real.exp (l ^ 2 * c ^ 2 / 8) := by
-  letI : MeasurableSpace β := ⊤
-  haveI : MeasurableSingletonClass β := ⟨fun _ => trivial⟩
+  let : MeasurableSpace β := ⊤
+  have : MeasurableSingletonClass β := ⟨fun _ => trivial⟩
   set μ : Measure β := Measure.uniformOfFinset (Finset.univ : Finset β)
-  haveI : IsProbabilityMeasure μ := ⟨by
+  have : IsProbabilityMeasure μ := ⟨by
     simp [μ, Measure.uniformOfFinset_apply, Finset.card_univ, ENNReal.div_self]⟩
   have hN : (0 : ℝ) < Fintype.card β := by exact_mod_cast Fintype.card_pos
   have hint (F : β → ℝ) : ∫ x, F x ∂μ = (∑ x, F x) / Fintype.card β := by

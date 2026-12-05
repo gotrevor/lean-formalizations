@@ -116,8 +116,8 @@ theorem exists_dual_infinite_of_stephan (hSub : Stephan2026Subspace)
   have hq : W.mkQ y ≠ 0 := by
     rw [Ne, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
     exact hy
-  haveI : Module.Free K ((ι → K) ⧸ W) := Module.Free.of_divisionRing K _
-  haveI : Module.Projective K ((ι → K) ⧸ W) := Module.Projective.of_free
+  have : Module.Free K ((ι → K) ⧸ W) := Module.Free.of_divisionRing K _
+  have : Module.Projective K ((ι → K) ⧸ W) := Module.Projective.of_free
   obtain ⟨f, hf⟩ := Module.Projective.exists_dual_ne_zero K hq
   refine ⟨f ∘ₗ W.mkQ, ?_, hWinf.mono ?_⟩
   · intro hzero
@@ -301,7 +301,7 @@ theorem linearIndependent_czFormFamily {ι : Type*} [Fintype ι] [DecidableEq ι
     rw [Finset.sum_congr rfl (g := fun i ↦ if i = i₀ then g i * lam i₀ else 0)
       (fun i _ ↦ by by_cases hi : i = i₀ <;> simp [hi])] at h
     rw [Finset.sum_ite_eq' Finset.univ i₀ (fun i ↦ g i * lam i₀)] at h
-    simp only [Finset.mem_univ, if_pos] at h
+    simp only [Finset.mem_univ, ite_eq_left] at h
     exact (mul_eq_zero.mp h).resolve_right h0
   intro i
   by_cases hi : i = i₀
@@ -315,7 +315,7 @@ theorem linearIndependent_czFormFamily {ι : Type*} [Fintype ι] [DecidableEq ι
         · by_cases hk2 : k = i <;> simp [hk, hk2, hi])] at h
     rw [Finset.sum_add_distrib, Finset.sum_ite_eq' Finset.univ i₀ (fun _ ↦ g i₀ * lam i),
       Finset.sum_ite_eq' Finset.univ i g] at h
-    simp only [Finset.mem_univ, if_pos, hi0, zero_mul, zero_add] at h
+    simp only [Finset.mem_univ, ite_eq_left, hi0, zero_mul, zero_add] at h
     exact h
 
 /-- A finite place and an infinite place are never the same absolute value. -/
@@ -353,15 +353,15 @@ theorem prod_czL {ι : Type*} [Fintype ι] [DecidableEq ι] {w : AbsoluteValue K
     ∏ i, v (czL w i₀ lam v i x) = czC w i₀ lam x v * ∏ i, v (x i) := by
   by_cases hv : v = w
   · subst hv
-    simp only [czL, czC, czFormFamily, eq_self_iff_true, if_true]
+    simp only [czL, czC, czFormFamily, eq_self_iff_true, ite_true]
     rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i₀),
       ← Finset.mul_prod_erase Finset.univ (fun i ↦ v (x i)) (Finset.mem_univ i₀)]
     have hrest : ∀ i ∈ Finset.univ.erase i₀,
         v ((if i = i₀ then czForm lam else LinearMap.proj i) x) = v (x i) := by
       intro i hi
-      rw [if_neg (Finset.mem_erase.mp hi).1]
+      rw [ite_eq_right (Finset.mem_erase.mp hi).1]
       rfl
-    rw [Finset.prod_congr rfl hrest, if_pos rfl, czForm_apply]
+    rw [Finset.prod_congr rfl hrest, ite_eq_left rfl, czForm_apply]
     rw [div_mul_eq_mul_div, mul_comm (v (x i₀)), ← mul_assoc, mul_div_assoc,
       div_self (v.pos hx0).ne', mul_one]
   · simp [czL, czC, hv]
@@ -399,10 +399,10 @@ theorem czLemma1_arch (hSub : Stephan2026Subspace) {K : Type} [Field K] [NumberF
     have hH1 : (1 : ℝ) ≤ H := Height.one_le_mulHeight x
     have hHpos : (0 : ℝ) < H := lt_of_lt_of_le zero_lt_one hH1
     have hc0 : 0 ≤ czC w.1 i₀ lam x w.1 := by
-      simp only [czC, if_true]
+      simp only [czC, ite_true]
       exact div_nonneg (w.1.nonneg _) (w.1.nonneg _)
     have hcle : czC w.1 i₀ lam x w.1 ≤ H ^ (-ε) := by
-      simp only [czC, if_true]
+      simp only [czC, ite_true]
       rw [div_le_iff₀ (w.1.pos (hx0 x hx i₀))]
       exact (hineq x hx).trans_eq (mul_comm _ _)
     have hrle : H ^ (-ε) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hH1 (by linarith)
@@ -477,7 +477,7 @@ theorem czLemma1_fin (hSub : Stephan2026Subspace) {K : Type} [Field K] [NumberFi
     have hH1 : (1 : ℝ) ≤ H := Height.one_le_mulHeight x
     have hHpos : (0 : ℝ) < H := lt_of_lt_of_le zero_lt_one hH1
     have hcle : czC w.1 i₀ lam x w.1 ≤ H ^ (-ε) := by
-      simp only [czC, if_true]
+      simp only [czC, ite_true]
       rw [div_le_iff₀ (w.1.pos (hx0 x hx i₀))]
       exact (hineq x hx).trans_eq (mul_comm _ _)
     rw [div_le_iff₀ (pow_pos hHpos _)]
@@ -615,16 +615,16 @@ theorem mulHeight_le_prod_S_of_sIntegral {ι : Type*} [Fintype ι] [Nonempty ι]
     intro v hv
     simp only [Function.mem_mulSupport, hg] at hv
     by_contra h
-    exact hv (if_neg (by simpa using h))
+    exact hv (ite_eq_right (by simpa using h))
   have hgprod : (∏ᶠ v : FinitePlace K, g v) = ∏ v ∈ Sfin, f v := by
     rw [finprod_eq_prod_of_mulSupport_subset g hgsupp]
-    exact Finset.prod_congr rfl fun v hv ↦ if_pos hv
+    exact Finset.prod_congr rfl fun v hv ↦ ite_eq_left hv
   rw [← hgprod]
   refine finprod_le_finprod₀ (hasFiniteMulSupport_iSup hx) (fun v ↦ hnn v.1)
     (Set.Finite.subset Sfin.finite_toSet hgsupp) fun v ↦ ?_
   by_cases hv : v ∈ Sfin
-  · exact le_of_eq (if_pos hv).symm
-  · simp only [hg, if_neg hv]
+  · exact le_of_eq (ite_eq_left hv).symm
+  · simp only [hg, ite_eq_right hv]
     exact hint v hv
 
 open Literature in
@@ -808,7 +808,7 @@ theorem linearIndependent_czSubFamily {ι : Type*} [Fintype ι] [DecidableEq ι]
       = (if j = none then (if k = none then (1 : K) else if k = some i then -c else 0)
          else if j = k then 1 else 0) := by
     rintro (_ | j') k
-    · simp only [czSubFamily, czSubForm_apply, if_pos rfl, Pi.single_apply]
+    · simp only [czSubFamily, czSubForm_apply, ite_eq_left rfl, Pi.single_apply]
       rcases k with _ | k'
       · simp
       · by_cases hk : k' = i
@@ -829,7 +829,7 @@ theorem linearIndependent_czSubFamily {ι : Type*} [Fintype ι] [DecidableEq ι]
     rw [Finset.sum_congr rfl (g := fun j ↦ if j = none then g none else 0)
       (fun j _ ↦ by rcases j with _ | j' <;> simp [hF])] at h
     rwa [Finset.sum_ite_eq' Finset.univ (none : Option ι) (fun _ ↦ g none),
-      if_pos (Finset.mem_univ _)] at h
+      ite_eq_left (Finset.mem_univ _)] at h
   intro j
   rcases j with _ | j'
   · exact hnone
@@ -841,7 +841,7 @@ theorem linearIndependent_czSubFamily {ι : Type*} [Fintype ι] [DecidableEq ι]
         · by_cases hj : j'' = j' <;> simp [hF, hj]
           )] at h
     rwa [Finset.sum_ite_eq' Finset.univ (some j') (fun _ ↦ g (some j')),
-      if_pos (Finset.mem_univ _)] at h
+      ite_eq_left (Finset.mem_univ _)] at h
 
 /-!
 ## Step 12 — the Lemma-3 Subspace application, packaged
@@ -888,7 +888,7 @@ theorem czLemma3_subspace (hSub : Stephan2026Subspace) {K : Type} [Field K] [Num
     have hex : ∃ w : InfinitePlace K, w.1 = v.1 := ⟨v, rfl⟩
     have hch : hex.choose = v := Subtype.ext hex.choose_spec
     funext j
-    simp only [hL, dif_pos hex, hch]
+    simp only [hL, dite_eq_left hex, hch]
   have hLfin : ∀ v : FinitePlace K, L v.1 = fun j ↦ (LinearMap.proj j :
       Module.Dual K (Option ι → K)) := by
     intro v
@@ -896,7 +896,7 @@ theorem czLemma3_subspace (hSub : Stephan2026Subspace) {K : Type} [Field K] [Num
       rintro ⟨w, hw⟩
       exact finitePlace_val_ne_infinitePlace_val v w hw.symm
     funext j
-    simp only [hL, dif_neg hex]
+    simp only [hL, dite_eq_right hex]
   have hLi : ∀ v ∈ (Finset.univ : Finset (InfinitePlace K)), LinearIndependent K (L v.1) := by
     intro v _
     rw [hLinf v]
@@ -1068,8 +1068,8 @@ degree: `k' < k → finrank ℚ k' < finrank ℚ k`.
 theorem finrank_lt_of_lt {K : Type*} [Field K] [NumberField K]
     {k k' : IntermediateField ℚ K} (h : k' < k) :
     Module.finrank ℚ k' < Module.finrank ℚ k := by
-  haveI : FiniteDimensional ℚ K := NumberField.to_finiteDimensional
-  haveI : FiniteDimensional ℚ k := IntermediateField.finiteDimensional_left k
+  have : FiniteDimensional ℚ K := NumberField.to_finiteDimensional
+  have : FiniteDimensional ℚ k := IntermediateField.finiteDimensional_left k
   have hlt : Module.finrank ℚ k'.toSubalgebra.toSubmodule < Module.finrank ℚ k.toSubalgebra.toSubmodule :=
     Submodule.finrank_lt_finrank_of_lt
       (show k'.toSubalgebra.toSubmodule < k.toSubalgebra.toSubmodule from h)

@@ -304,7 +304,7 @@ infinitely often.  Then apply `divChain_rigidity`. -/
 theorem restrictedRigidity_holds (hR : Roth1955) : RestrictedRigidity := by
   intro K hK hKc
   classical
-  haveI : Infinite K := hK.to_subtype
+  have : Infinite K := hK.to_subtype
   let ι := Nat.Subtype.orderIsoOfNat K
   let e : ℕ → ℕ := fun j => (ι j : ℕ)
   have hmono : StrictMono e := fun a b h => by

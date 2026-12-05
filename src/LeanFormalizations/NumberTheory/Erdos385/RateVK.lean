@@ -78,8 +78,8 @@ theorem almost_all_F385_rate_VK (h3 : VKZeroFreeLogDeriv) (h5 : DLVPStatement) {
   have hm0 : 0 < m := lt_min hε (by norm_num)
   have hm6 : m ≤ 1 / 6 := min_le_right _ _
   set a := 1 / 3 - m / 2 with ha
-  haveI : Fact (0 < a) := ⟨by rw [ha]; linarith⟩
-  haveI : Fact (a < 1 / 3) := ⟨by rw [ha]; linarith⟩
+  have : Fact (0 < a) := ⟨by rw [ha]; linarith⟩
+  have : Fact (a < 1 / 3) := ⟨by rw [ha]; linarith⟩
   obtain ⟨c, hc, C, hC⟩ := Gen.almost_all_F385_rate (a := a) _root_.Erdos385.mr16Lemma14_holds
     _root_.Erdos385.montgomeryVaughanMVT_holds h3
     (pntExp_of_DLVP h5 (by rw [ha]; linarith) (by rw [ha]; linarith)) hδ hδ'

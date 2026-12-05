@@ -57,7 +57,7 @@ theorem hyperbola_card (p k : ℕ) : (hyperbola p k).card = p - 1 := by
 
 /-- The hyperbola arc lies in the `p × p` grid. -/
 theorem hyperbola_grid {p k : ℕ} (hp : 0 < p) : IsGridSet p (hyperbola p k) := by
-  haveI : NeZero p := ⟨hp.ne'⟩
+  have : NeZero p := ⟨hp.ne'⟩
   intro x hx
   simp only [hyperbola, Finset.mem_image, Finset.mem_Ico] at hx
   obtain ⟨i, ⟨_, hi⟩, rfl⟩ := hx
@@ -77,8 +77,8 @@ using the defining relation `x·y = k` on each point (`hyperbola_xy_eq`), giving
 `−k·(a−b)(a−c)(b−c) ≡ 0`; the field `ZMod p` and `k ≢ 0` then force two coordinates to agree. -/
 theorem hyperbola_noThreeCollinear {p k : ℕ} (hp : p.Prime) (hk : (k : ZMod p) ≠ 0) :
     NoThreeCollinear (hyperbola p k) := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  have : Fact p.Prime := ⟨hp⟩
+  have : NeZero p := ⟨hp.pos.ne'⟩
   intro P hP Q hQ R hR hcol
   simp only [hyperbola, Finset.mem_image, Finset.mem_Ico] at hP hQ hR
   obtain ⟨a, ⟨ha1, ha2⟩, rfl⟩ := hP
@@ -191,7 +191,7 @@ theorem hyperbolaWide_card {p k : ℕ} : (hyperbolaWide p k).card = 2 * (p - 1) 
 
 /-- The doubled arc lies in the `2p × 2p` grid. -/
 theorem hyperbolaWide_grid {p k : ℕ} (hp : 0 < p) : IsGridSet (2 * p) (hyperbolaWide p k) := by
-  haveI : NeZero p := ⟨hp.ne'⟩
+  have : NeZero p := ⟨hp.ne'⟩
   intro x hx
   simp only [hyperbolaWide, Finset.mem_image, Finset.mem_union, Finset.mem_Ico] at hx
   obtain ⟨i, hi, rfl⟩ := hx
@@ -216,8 +216,8 @@ collapse (`y_eq_of_collinear_pair`) then forces the third to the same residue, a
 `residue_pigeonhole` rules that out for three distinct abscissae. -/
 theorem hyperbolaWide_noThreeCollinear {p k : ℕ} (hp : p.Prime) (hk : (k : ZMod p) ≠ 0) :
     NoThreeCollinear (hyperbolaWide p k) := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  have : Fact p.Prime := ⟨hp⟩
+  have : NeZero p := ⟨hp.pos.ne'⟩
   have hp0 := hp.pos
   intro P hP Q hQ R hR hcol
   simp only [hyperbolaWide, Finset.mem_image, Finset.mem_union, Finset.mem_Ico] at hP hQ hR

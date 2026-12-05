@@ -97,7 +97,7 @@ private lemma prod_padicNorm_nat (d : ℕ) (hd : d ≠ 0) (S : Finset ℕ) (hSp 
     (hsub : d.primeFactors ⊆ S) : ∏ p ∈ S, padicNorm p (d : ℚ) = 1 / d := by
   rw [← prod_zpow_of_subset d hd S hsub]
   refine Finset.prod_congr rfl fun p hp => ?_
-  haveI : Fact p.Prime := ⟨hSp p hp⟩
+  have : Fact p.Prime := ⟨hSp p hp⟩
   rw [padicNorm.eq_zpow_of_ne_zero (by exact_mod_cast hd : ((d : ℚ) ≠ 0)),
     padicValRat.of_nat, Nat.factorization_def d (hSp p hp)]
 
@@ -108,7 +108,7 @@ private lemma prod_padicNorm_int_le (m : ℤ) (d : ℕ) (hd : d ≠ 0) (S : Fins
     ∏ p ∈ S, padicNorm p (m : ℚ) ≤ 1 / d := by
   rw [← prod_zpow_of_subset d hd S hsub]
   refine Finset.prod_le_prod₀ (fun p _ => padicNorm.nonneg _) (fun p hp => ?_)
-  haveI : Fact p.Prime := ⟨hSp p hp⟩
+  have : Fact p.Prime := ⟨hSp p hp⟩
   refine padicNorm.dvd_iff_norm_le.mp ?_
   exact dvd_trans (Int.natCast_dvd_natCast.mpr (Nat.ordProj_dvd d p)) hdvd
 

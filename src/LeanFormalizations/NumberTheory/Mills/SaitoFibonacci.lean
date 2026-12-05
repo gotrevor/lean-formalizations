@@ -161,7 +161,7 @@ lemma exists_entry_pow_congr {n : ℕ} (C : Matrix (Fin n) (Fin n) ℤ) {p m c :
     (hv : padicValNat c (glCard n p) ≤ m) :
     ∃ j, 1 ≤ j ∧ ∀ a b : Fin n,
       (p : ℤ) ∣ ((C ^ (c ^ (m + j))) a b - (C ^ (c ^ m)) a b) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   set f : ℤ →+* ZMod p := Int.castRingHom (ZMod p) with hf
   set D : Matrix (Fin n) (Fin n) (ZMod p) := f.mapMatrix C with hD
   have hent : ∀ (N : ℕ) (a b : Fin n), (((C ^ N) a b : ℤ) : ZMod p) = (D ^ N) a b := by

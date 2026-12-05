@@ -93,7 +93,7 @@ theorem tetraMat_charpoly :
 /-- Mod `2` the Tetranacci charpoly is `Φ₅ = X⁴ + X³ + X² + X + 1`. -/
 theorem tetraMat_charpolyBar_two :
     tetraMat.charpoly.map (Int.castRingHom (ZMod 2)) = Polynomial.cyclotomic 5 (ZMod 2) := by
-  haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   rw [tetraMat_charpoly, Polynomial.cyclotomic_prime]
   simp [Finset.sum_range_succ, Polynomial.map_sub, Polynomial.map_pow]
   rw [CharTwo.sub_eq_add, CharTwo.sub_eq_add, CharTwo.sub_eq_add, CharTwo.sub_eq_add]
@@ -102,7 +102,7 @@ theorem tetraMat_charpolyBar_two :
 /-- `ord₅ 2 = 4`, so `Φ₅` is irreducible over `𝔽₂`. -/
 theorem tetraMat_charpolyBar_two_irreducible :
     Irreducible (tetraMat.charpoly.map (Int.castRingHom (ZMod 2))) := by
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   rw [tetraMat_charpolyBar_two]
   refine ZMod.irreducible_of_dvd_cyclotomic_of_natDegree (p := 2) (n := 5)
     (by decide) dvd_rfl ?_

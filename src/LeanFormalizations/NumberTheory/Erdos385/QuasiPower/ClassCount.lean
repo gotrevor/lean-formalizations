@@ -109,12 +109,12 @@ theorem class_count {C : ℝ} (h1 : LSWith C) (hC : 0 ≤ C) {X y Y Q R : ℕ} (
           · have h1 : u n a p ≤ ∑ p ∈ Pa a, u n a p :=
               single_le_sum (f := fun p => u n a p) (fun p _ => by
                 simp only [hu]; split_ifs <;> norm_num) hp
-            have h2 : u n a p = 1 := by simp only [hu]; rw [if_pos hpm]
+            have h2 : u n a p = 1 := by simp only [hu]; rw [ite_eq_left hpm]
             have h3 : 0 ≤ v n a := by simp only [hv]; split_ifs <;> norm_num
             linarith
           · have h2 : v n a = 1 := by
               simp only [hv]
-              rw [if_pos]
+              rw [ite_eq_left]
               intro q hq
               obtain ⟨hqp, hYq, hqR⟩ := hpool q hq
               exact mod_ne_of_prime_sub hpr hqp (by omega) (by omega)
@@ -146,9 +146,9 @@ theorem class_count {C : ℝ} (h1 : LSWith C) (hC : 0 ≤ C) {X y Y Q R : ℕ} (
       rw [prod_boole, prod_boole]
       by_cases h1 : ∀ x ∈ B.attach, n % f x.1 x.2 = x.1 % f x.1 x.2
       · by_cases h2 : ∀ a ∈ A \ B, ∀ q ∈ pool, n % q ≠ a
-        · rw [if_pos h1, if_pos h2, if_pos ⟨h1, h2⟩, mul_one]
-        · rw [if_neg h2, mul_zero, if_neg]; exact fun h => h2 h.2
-      · rw [if_neg h1, zero_mul, if_neg]; exact fun h => h1 h.1
+        · rw [ite_eq_left h1, ite_eq_left h2, ite_eq_left ⟨h1, h2⟩, mul_one]
+        · rw [ite_eq_right h2, mul_zero, ite_eq_right]; exact fun h => h2 h.2
+      · rw [ite_eq_right h1, zero_mul, ite_eq_right]; exact fun h => h1 h.1
     rw [hsumT]
     have hRHS0 : 0 ≤ Kc / W0 * ((∏ x ∈ B.attach, 1 / ((f x.1 x.2 : ℝ) - 1)) * ∏ _a ∈ A \ B, ρ) := by
       refine mul_nonneg (div_nonneg hKc0 hW0pos.le) (mul_nonneg (prod_nonneg fun x _ => ?_)
@@ -195,7 +195,7 @@ theorem class_count {C : ℝ} (h1 : LSWith C) (hC : 0 ≤ C) {X y Y Q R : ℕ} (
       intro x hx
       have hnot : f x.1 x.2 ∉ ps y := fun h => disjoint_left.1 hdisjE h (mem_image_of_mem _ hx)
       have hex : ∃ x' ∈ B.attach, f x'.1 x'.2 = f x.1 x.2 := ⟨x, hx, rfl⟩
-      simp only [hc, if_neg hnot, dif_pos hex]
+      simp only [hc, ite_eq_right hnot, dite_eq_left hex]
       have := (Classical.choose_spec hex).2
       exact hinj _ _ _ _ this
     have hEprime : ∀ p ∈ E, p.Prime := by
@@ -249,7 +249,7 @@ theorem class_count {C : ℝ} (h1 : LSWith C) (hC : 0 ≤ C) {X y Y Q R : ℕ} (
       rcases mem_union.1 hp with h | h
       · have hpp := mem_filter.1 h
         have hpy : p ≤ y := by have := mem_range.1 hpp.1; omega
-        simp only [hc, if_pos h]
+        simp only [hc, ite_eq_left h]
         exact hmodp n hns p hpp.2 hpy
       · obtain ⟨x, hx, rfl⟩ := mem_image.1 h
         rw [hc_img x hx]
