@@ -182,7 +182,7 @@ theorem content_bound_step {d : ℝ} (hd0 : 0 < d)
         ≤ ∑' n : ↥s0, Metric.ediam (U ↑n) ^ d :=
       ENNReal.tsum_le_tsum (fun n => ENNReal.rpow_le_rpow (hwin ↑n n.2).1 hd0.le)
     have h1 : ∑' n : ↥s0, Metric.ediam (U ↑n) ^ d ≤ ∑' n, Metric.ediam (U n) ^ d :=
-      ENNReal.tsum_comp_le_tsum_of_injective Subtype.val_injective _
+      ENNReal.tsum_comp_le_tsum_of_injective Subtype.val_injective (fun n => Metric.ediam (U n) ^ d)
     have htop : ∑' n, Metric.ediam (U n) ^ d = ⊤ := top_le_iff.mp (h3 ▸ (h2.trans h1))
     rw [htop]; exact le_top
 

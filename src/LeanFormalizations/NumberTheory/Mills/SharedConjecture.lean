@@ -122,7 +122,7 @@ theorem exists_trace_pow_congr {n : ℕ} (C : Matrix (Fin n) (Fin n) ℤ) {p m c
   obtain ⟨v, hvdef⟩ : ∃ v, v = padicValNat c N := ⟨_, rfl⟩
   have hvm : v ≤ m := by rw [hvdef, hN]; exact hv
   obtain ⟨M, hM⟩ : ∃ M, M = N / c ^ v := ⟨_, rfl⟩
-  have hfac : N.factorization c = v := by rw [hvdef, Nat.factorization_def _ hc]
+  have hfac : N.factorization c = v := by rw [hvdef, Nat.factorization_def _ hc, Nat.padicValNat_def]
   have hsplit : c ^ v * M = N := by
     have := Nat.ordProj_mul_ordCompl_eq_self N c
     rw [hfac] at this

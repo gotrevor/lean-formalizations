@@ -620,7 +620,7 @@ theorem mulHeight_le_prod_S_of_sIntegral {ι : Type*} [Fintype ι] [Nonempty ι]
     rw [finprod_eq_prod_of_mulSupport_subset g hgsupp]
     exact Finset.prod_congr rfl fun v hv ↦ if_pos hv
   rw [← hgprod]
-  refine finprod_le_finprod (hasFiniteMulSupport_iSup hx) (fun v ↦ hnn v.1)
+  refine finprod_le_finprod₀ (hasFiniteMulSupport_iSup hx) (fun v ↦ hnn v.1)
     (Set.Finite.subset Sfin.finite_toSet hgsupp) fun v ↦ ?_
   by_cases hv : v ∈ Sfin
   · exact le_of_eq (if_pos hv).symm
@@ -1070,8 +1070,12 @@ theorem finrank_lt_of_lt {K : Type*} [Field K] [NumberField K]
     Module.finrank ℚ k' < Module.finrank ℚ k := by
   haveI : FiniteDimensional ℚ K := NumberField.to_finiteDimensional
   haveI : FiniteDimensional ℚ k := IntermediateField.finiteDimensional_left k
-  exact Submodule.finrank_lt_finrank_of_lt
-    (show k'.toSubalgebra.toSubmodule < k.toSubalgebra.toSubmodule from h)
+  have hlt : Module.finrank ℚ k'.toSubalgebra.toSubmodule < Module.finrank ℚ k.toSubalgebra.toSubmodule :=
+    Submodule.finrank_lt_finrank_of_lt
+      (show k'.toSubalgebra.toSubmodule < k.toSubalgebra.toSubmodule from h)
+  rwa [Subalgebra.finrank_toSubmodule, Subalgebra.finrank_toSubmodule,
+    IntermediateField.finrank_eq_finrank_subalgebra,
+    IntermediateField.finrank_eq_finrank_subalgebra] at hlt
 
 /-- **No infinite strictly decreasing chain of subfields.**  Any `ℕ`-indexed chain of
 intermediate fields that strictly decreases at every step is impossible. -/

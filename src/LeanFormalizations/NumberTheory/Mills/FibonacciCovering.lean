@@ -180,8 +180,8 @@ lemma PmOne.of_prime_factors (e : ℕ) :
 lemma padicValNat_glCard_two_two : padicValNat 2 (glCard 2 2) = 1 := by
   haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have h : glCard 2 2 = 2 * 3 := by decide
-  rw [h, padicValNat.mul (by norm_num) (by norm_num), padicValNat.self (by norm_num),
-    padicValNat.eq_zero_of_not_dvd (by norm_num)]
+  rw [h, Nat.padicValNat_def, Nat.multiplicity_mul (by norm_num) (by norm_num),
+    Nat.multiplicity_self (by norm_num), multiplicity_eq_zero_of_not_dvd (by norm_num)]
 
 /-- A value near `F(2^n)` has a prime factor whose `GL₂` order has a small `2`-part. -/
 theorem exists_good_prime_factor (h : ℤ) :
@@ -300,7 +300,7 @@ lemma exists_entry_pow_congr_mul {n : ℕ} (C : Matrix (Fin n) (Fin n) ℤ) {p m
   obtain ⟨v, hvdef⟩ : ∃ v, v = padicValNat c N := ⟨_, rfl⟩
   have hvm : v ≤ m := by rw [hvdef, hN]; exact hv
   obtain ⟨M, hM⟩ : ∃ M, M = N / c ^ v := ⟨_, rfl⟩
-  have hfac : N.factorization c = v := by rw [hvdef, Nat.factorization_def _ hc]
+  have hfac : N.factorization c = v := by rw [hvdef, Nat.factorization_def _ hc, Nat.padicValNat_def]
   have hsplit : c ^ v * M = N := by
     have hmul := Nat.ordProj_mul_ordCompl_eq_self N c
     rw [hfac] at hmul

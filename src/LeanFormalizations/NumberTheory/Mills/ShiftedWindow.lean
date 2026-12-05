@@ -126,7 +126,7 @@ lemma exists_period_orderOf_dvd (d : ℕ) {p c m : ℕ} [Fact p.Prime] (hc : c.P
   obtain ⟨v, hvdef⟩ : ∃ v, v = padicValNat c N := ⟨_, rfl⟩
   have hvm : v ≤ m := by rw [hvdef, hN]; exact hv
   obtain ⟨M, hM⟩ : ∃ M, M = N / c ^ v := ⟨_, rfl⟩
-  have hfac : N.factorization c = v := by rw [hvdef, Nat.factorization_def _ hc]
+  have hfac : N.factorization c = v := by rw [hvdef, Nat.factorization_def _ hc, Nat.padicValNat_def]
   have hsplit : c ^ v * M = N := by
     have hmul := Nat.ordProj_mul_ordCompl_eq_self N c
     rw [hfac] at hmul

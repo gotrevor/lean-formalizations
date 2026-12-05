@@ -101,7 +101,7 @@ theorem hardy_finite : ∀ j n, hardy (oadd 0 ⟨j + 1, Nat.succ_pos j⟩ 0) n =
     intro n
     have hfs : fundamentalSequence (oadd 0 ⟨j + 2, Nat.succ_pos _⟩ 0)
         = Sum.inl (some (oadd 0 ⟨j + 1, Nat.succ_pos j⟩ 0)) := by
-      rw [fundamentalSequence_oadd_zero_zero]; rfl
+      erw [fundamentalSequence_oadd_zero_zero]; rfl
     simp only [hardy_succ _ hfs]
     rw [ih (n + 1)]; omega
 

@@ -109,7 +109,7 @@ theorem mainTerm_eq_vertical_line {c : ℝ} (hc : 1 < c) (hc2 : c ≤ 2) {f : �
     intro x hx
     rw [mellin_inversion_line hc hc2 hf ha hab hs (div_pos hx hP0), ← mul_assoc, mul_comm _ κ, mul_assoc,
       ← integral_const_mul]
-    congr 1
+    refine congrArg (HMul.hMul _) ?_
     refine integral_congr_ae (Eventually.of_forall fun y => ?_)
     have hx0 : (x : ℂ) ≠ 0 := by exact_mod_cast hx.ne'
     simp only [hΦ, hs_def]
@@ -200,7 +200,7 @@ theorem twist_inversion_line {c : ℝ} (hc : 1 < c) (hc2 : c ≤ 2) {f : ℝ →
       ∫ y : ℝ, (x : ℂ) ^ (-(c + y * I + t * I)) * (mellin f (c + y * I) * (P : ℂ) ^ (c + y * I)) := by
   rw [mellin_inversion_line hc hc2 hf ha hab hs (div_pos hx hP0), ← mul_assoc,
     mul_comm _ ((1 / (2 * π) : ℝ) : ℂ), mul_assoc, ← integral_const_mul]
-  congr 1
+  refine congrArg (HMul.hMul _) ?_
   refine integral_congr_ae (Eventually.of_forall fun y => ?_)
   have hx0 : (x : ℂ) ≠ 0 := by exact_mod_cast hx.ne'
   beta_reduce

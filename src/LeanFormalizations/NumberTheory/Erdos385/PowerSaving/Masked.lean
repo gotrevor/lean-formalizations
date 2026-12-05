@@ -215,7 +215,8 @@ theorem integral_tail_le_masked (hX : 0 < X)
         gcongr
         exact lintegral_tail_le_of_integrableOn hfi hf0 hY hBf
       _ = _ := (ENNReal.ofReal_mul (by positivity)).symm
-  rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ fun _ ↦ by positivity)
+  rw [integral_eq_lintegral_of_nonneg_ae (f := fun ξ => ‖LSeries a (sArg ξ) / sArg ξ‖ ^ 2)
+    (ae_of_all _ fun _ ↦ by positivity)
     ((continuous_LSeries_div_sArg hX hsupp).norm.pow 2).aestronglyMeasurable]
   exact ENNReal.toReal_le_of_le_ofReal (by positivity) hL
 
@@ -353,12 +354,12 @@ theorem mr16_masked {a : ℕ → ℂ} {X T₀ h₁ h₂ : ℝ} (hX : 2 ≤ X) (h
     simp only [Pi.add_apply]
     by_cases hξE : ξ ∈ E
     · rw [indicator_of_mem (show ξ ∈ bandAll Y ∪ E from Or.inr hξE), indicator_of_notMem (hELo ξ hξE),
-        indicator_of_notMem (fun h ↦ h.2 hξE), indicator_of_mem hξE]
+        indicator_of_notMem (show ξ ∉ bandMid T₀ Y ∩ Eᶜ from fun h ↦ h.2 hξE), indicator_of_mem hξE]
       simp
     · by_cases h1 : ξ ∈ bandLo T₀
       · have h1' : |2 * Real.pi * ξ| < T₀ := h1
         rw [indicator_of_mem (show ξ ∈ bandAll Y ∪ E from Or.inl (show |2 * Real.pi * ξ| ≤ Y from h1'.le.trans hTY)),
-          indicator_of_mem h1, indicator_of_notMem (fun h ↦ not_le.2 h1' h.1.1),
+          indicator_of_mem h1, indicator_of_notMem (show ξ ∉ bandMid T₀ Y ∩ Eᶜ from fun h ↦ not_le.2 h1' h.1.1),
           indicator_of_notMem hξE]
         simp
       · have h1' : ¬ |2 * Real.pi * ξ| < T₀ := h1
@@ -367,7 +368,7 @@ theorem mr16_masked {a : ℕ → ℂ} {X T₀ h₁ h₂ : ℝ} (hX : 2 ≤ X) (h
             indicator_of_mem (show ξ ∈ bandMid T₀ Y ∩ Eᶜ from ⟨⟨not_lt.1 h1', h2⟩, hξE⟩), indicator_of_notMem hξE]
           simp
         · rw [indicator_of_notMem (show ξ ∉ bandAll Y ∪ E by rintro (h | h); exacts [h2 h, hξE h]),
-            indicator_of_notMem h1, indicator_of_notMem (fun h ↦ h2 h.1.2),
+            indicator_of_notMem h1, indicator_of_notMem (show ξ ∉ bandMid T₀ Y ∩ Eᶜ from fun h ↦ h2 h.1.2),
             indicator_of_notMem hξE]
           simp
   have hPall : Plo + Pmid + PE = 𝓕⁻ ((bandAll Y ∪ E).indicator F) := by
@@ -491,7 +492,7 @@ theorem mr16_masked {a : ℕ → ℂ} {X T₀ h₁ h₂ : ℝ} (hX : 2 ≤ X) (h
       _ = ENNReal.ofReal 3 * (∫⁻ x, ENNReal.ofReal (‖winDif Plo h₁ h₂ x‖ ^ 2) ∂μ +
           ∫⁻ x, ENNReal.ofReal (‖winDif Pmid h₁ h₂ x‖ ^ 2) ∂μ +
           ∫⁻ x, ENNReal.ofReal (‖winDif Phh h₁ h₂ x‖ ^ 2) ∂μ) := by
-        rw [lintegral_const_mul _ (((hmeas _ hPloc.measurable).add
+        erw [lintegral_const_mul _ (((hmeas _ hPloc.measurable).add
           (hmeas _ hPmidc.measurable)).add (hmeas _ hPhhm)),
           lintegral_add_left ((hmeas _ hPloc.measurable).add (hmeas _ hPmidc.measurable)),
           lintegral_add_left (hmeas _ hPloc.measurable)]

@@ -354,7 +354,7 @@ theorem exists_continuum_caseA_numerator {a : ℝ → Plane} (ha : Measurable a)
             ∈ ⋃ n ∈ (g ⁻¹' {j} : Set ℕ), C n} := by
     calc ((2 ^ j : ℕ) : ℝ≥0∞) * scaleWeight j
         ≤ ((2 ^ j : ℕ) : ℝ≥0∞) * ∫⁻ θ in Set.Icc (0 : ℝ) 1, volume {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1
-            ∧ a θ + t • dir θ ∈ ⋃ n ∈ (g ⁻¹' {j} : Set ℕ), C n} := mul_le_mul_left' hj _
+            ∧ a θ + t • dir θ ∈ ⋃ n ∈ (g ⁻¹' {j} : Set ℕ), C n} := mul_le_mul_right hj _
       _ ≤ ∑ i ∈ Finset.range (2 ^ j), volume {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1
             ∧ a (α + (i : ℝ) * (1 / 2 : ℝ) ^ j) + t • dir (α + (i : ℝ) * (1 / 2 : ℝ) ^ j)
               ∈ ⋃ n ∈ (g ⁻¹' {j} : Set ℕ), C n} := hshiftI
@@ -373,7 +373,7 @@ theorem exists_continuum_caseA_numerator {a : ℝ → Plane} (ha : Measurable a)
     _ ≤ ENNReal.ofReal (2 * (1 / 2 : ℝ) ^ j)
           * ∑ i ∈ Finset.range (2 ^ j), volume {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1
               ∧ a (α + (i : ℝ) * (1 / 2 : ℝ) ^ j) + t • dir (α + (i : ℝ) * (1 / 2 : ℝ) ^ j)
-                ∈ ⋃ n ∈ (g ⁻¹' {j} : Set ℕ), C n} := mul_le_mul_left' hshift _
+                ∈ ⋃ n ∈ (g ⁻¹' {j} : Set ℕ), C n} := mul_le_mul_right hshift _
     _ = ∑ i ∈ Finset.range (2 ^ j), ENNReal.ofReal (2 * (1 / 2 : ℝ) ^ j)
           * volume {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1
               ∧ a (α + (i : ℝ) * (1 / 2 : ℝ) ^ j) + t • dir (α + (i : ℝ) * (1 / 2 : ℝ) ^ j)

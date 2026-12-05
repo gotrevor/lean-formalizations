@@ -47,8 +47,8 @@ private lemma exists_algebraMap_eq_of_pow_eq {p : ℕ} [Fact p.Prime]
   classical
   have hp1 : 1 < p := (Fact.out : p.Prime).one_lt
   set P : K[X] := X ^ p - X with hP
-  have hPne : P ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero K hp1
-  have hdeg : P.natDegree = p := FiniteField.X_pow_card_sub_X_natDegree_eq K hp1
+  have hPne : P ≠ 0 := Polynomial.X_pow_sub_X_ne_zero hp1
+  have hdeg : P.natDegree = p := Polynomial.natDegree_X_pow_sub_X hp1
   set T : Finset K := Finset.univ.image (algebraMap (ZMod p) K) with hT
   have hinj : Function.Injective (algebraMap (ZMod p) K) := (algebraMap (ZMod p) K).injective
   have hTcard : T.card = p := by

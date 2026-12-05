@@ -209,7 +209,8 @@ theorem integral_tail_le (hX : 0 < X)
         gcongr
         exact lintegral_tail_le hfc (fun _ ↦ by positivity) hY hB
       _ = _ := (ENNReal.ofReal_mul (by positivity)).symm
-  rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ fun _ ↦ by positivity)
+  rw [integral_eq_lintegral_of_nonneg_ae (f := fun ξ => ‖LSeries a (sArg ξ) / sArg ξ‖ ^ 2)
+    (ae_of_all _ fun _ ↦ by positivity)
     ((continuous_LSeries_div_sArg hX hsupp).norm.pow 2).aestronglyMeasurable]
   exact ENNReal.toReal_le_of_le_ofReal (by positivity) hL
 
@@ -423,7 +424,7 @@ theorem mr16_core {T₀ h₁ h₂ : ℝ} (hX : 2 ≤ X) (hT₀ : 1 ≤ T₀) (hh
       _ = ENNReal.ofReal 3 * (∫⁻ x, ENNReal.ofReal (‖winDif Plo h₁ h₂ x‖ ^ 2) ∂μ +
           ∫⁻ x, ENNReal.ofReal (‖winDif Pmid h₁ h₂ x‖ ^ 2) ∂μ +
           ∫⁻ x, ENNReal.ofReal (‖winDif Phh h₁ h₂ x‖ ^ 2) ∂μ) := by
-        rw [lintegral_const_mul _ (((hmeas _ hPloc.measurable).add
+        erw [lintegral_const_mul _ (((hmeas _ hPloc.measurable).add
           (hmeas _ hPmidc.measurable)).add (hmeas _ hPhhm)),
           lintegral_add_left ((hmeas _ hPloc.measurable).add (hmeas _ hPmidc.measurable)),
           lintegral_add_left (hmeas _ hPloc.measurable)]

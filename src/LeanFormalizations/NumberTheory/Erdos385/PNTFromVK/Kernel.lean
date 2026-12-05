@@ -337,7 +337,7 @@ theorem mellin_wt_one {A B η : ℝ} (hA : 0 < A) (hAB : A * Real.exp η ≤ B *
     have h2 : ∫ x in Set.Icc p q, wr A B η x ≤ ∫ x in Set.Ioi (0:ℝ), wr A B η x :=
       setIntegral_mono_set hint
         ((ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall fun x _ =>
-          (wr_bounds hA hAB' hη x).1)) hsub'.eventuallyLE
+          (wr_bounds hA hAB' hη x).1)) (Filter.Eventually.of_forall hsub')
     rw [h1, setIntegral_const, Real.volume_real_Icc_of_le hAB, smul_eq_mul, mul_one] at h2
     exact h2
   · rw [hI]
