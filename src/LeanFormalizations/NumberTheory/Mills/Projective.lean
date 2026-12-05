@@ -47,8 +47,8 @@ private lemma exists_algebraMap_eq_of_pow_eq {p : ℕ} [Fact p.Prime]
   classical
   have hp1 : 1 < p := (Fact.out : p.Prime).one_lt
   set P : K[X] := X ^ p - X with hP
-  have hPne : P ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero K hp1
-  have hdeg : P.natDegree = p := FiniteField.X_pow_card_sub_X_natDegree_eq K hp1
+  have hPne : P ≠ 0 := Polynomial.X_pow_sub_X_ne_zero hp1
+  have hdeg : P.natDegree = p := Polynomial.natDegree_X_pow_sub_X hp1
   set T : Finset K := Finset.univ.image (algebraMap (ZMod p) K) with hT
   have hinj : Function.Injective (algebraMap (ZMod p) K) := (algebraMap (ZMod p) K).injective
   have hTcard : T.card = p := by
@@ -114,17 +114,17 @@ theorem dvd_trace_of_irreducible_mod (C : Matrix (Fin 3) (Fin 3) ℤ) {p m : ℕ
     (hm : 1 ≤ m) (hdiv : (p : ℤ) ∣ (C ^ (3 ^ m)).trace) (hdet : ¬ (p : ℤ) ∣ C.det) :
     ∃ j, 1 ≤ j ∧ (p : ℤ) ∣ (C ^ (3 ^ (m + j))).trace := by
   classical
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   set D : Matrix (Fin 3) (Fin 3) (ZMod p) := C.map (Int.castRingHom (ZMod p)) with hD
   set F : (ZMod p)[X] := D.charpoly with hF
-  haveI : Fact (Irreducible F) := ⟨hirr⟩
+  have : Fact (Irreducible F) := ⟨hirr⟩
   have hFdeg : F.natDegree = 3 := by
     rw [hF, Matrix.charpoly_natDegree_eq_dim]; simp
   have hFne : F ≠ 0 := (Matrix.charpoly_monic D).ne_zero
   set K := AdjoinRoot F with hK
-  letI pb : PowerBasis (ZMod p) K := AdjoinRoot.powerBasis hFne
-  haveI : Module.Finite (ZMod p) K := Module.Finite.of_basis pb.basis
-  letI : Fintype K := Module.fintypeOfFintype pb.basis
+  let pb : PowerBasis (ZMod p) K := AdjoinRoot.powerBasis hFne
+  have : Module.Finite (ZMod p) K := Module.Finite.of_basis pb.basis
+  let : Fintype K := Module.fintypeOfFintype pb.basis
   have hcard : Fintype.card K = p ^ 3 := by
     rw [Module.card_eq_pow_finrank (K := ZMod p) (V := K), ZMod.card, pb.finrank,
       AdjoinRoot.powerBasis_dim, hFdeg]

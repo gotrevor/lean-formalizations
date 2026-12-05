@@ -83,8 +83,8 @@ theorem primes_le_rough (N z : ℕ) :
   unfold rough sift
   refine card_le_card_of_injOn (fun p => (p : ℤ)) ?_ (fun a _ b _ h => by simpa using h)
   intro p hp
-  simp only [coe_filter, Set.mem_setOf_eq, mem_Icc] at hp
-  simp only [coe_filter, mem_Ico, Set.mem_setOf_eq]
+  simp only [coe_filter, Set.mem_ofPred_eq, mem_Icc] at hp
+  simp only [coe_filter, mem_Ico, Set.mem_ofPred_eq]
   obtain ⟨⟨hzp, hpN⟩, hpp⟩ := hp
   refine ⟨⟨by exact_mod_cast hpp.one_lt.le, by omega⟩, ?_⟩
   rw [survives_zero_iff]

@@ -106,11 +106,11 @@ lemma sum_norm_expSum_sq (S : Finset ℕ) (w : ℕ → ℂ) (q : ℕ) (hq : 0 < 
       = ∑ n ∈ S, ∑ m ∈ S, w n * (starRingEnd ℂ) (w m) * (if n % q = m % q then 1 else 0) := by
     simp_rw [map_sum, Finset.sum_mul, Finset.mul_sum, Finset.sum_filter]
     rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun n _ => ?_
-    rw [Finset.sum_ite_eq (range q) (n % q), if_pos (Finset.mem_range.2 (Nat.mod_lt _ hq))]
+    rw [Finset.sum_ite_eq (range q) (n % q), ite_eq_left (Finset.mem_range.2 (Nat.mod_lt _ hq))]
     refine Finset.sum_congr rfl fun m _ => ?_
     by_cases h : m % q = n % q
-    · rw [if_pos h, if_pos h.symm]; ring
-    · rw [if_neg h, if_neg (Ne.symm h)]; ring
+    · rw [ite_eq_left h, ite_eq_left h.symm]; ring
+    · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]; ring
   rw [lhs, rhs, Finset.mul_sum]; refine Finset.sum_congr rfl fun n _ => ?_
   rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun m _ => ?_
   split_ifs <;> ring

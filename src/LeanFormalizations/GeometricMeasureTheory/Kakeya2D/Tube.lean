@@ -33,6 +33,8 @@ import Mathlib.Analysis.Normed.Lp.Matrix
 open Set MeasureTheory Metric RealInnerProductSpace Matrix
 open scoped NNReal ENNReal
 
+noncomputable section
+
 namespace LeanFormalizations.Kakeya2D
 
 /-- Abbreviation for the planar Euclidean space `Plane`. -/
@@ -189,7 +191,7 @@ theorem volume_coordBox {v u : Plane} (hv : ‖v‖ = 1) (hu : ‖u‖ = 1) (huv
       = (fun x : Plane => WithLp.ofLp ((frame hv hu huv).repr (x - a))) ⁻¹'
           (Set.univ.pi (fun i : Fin 2 => ![Icc (-δ) (1 + δ), Icc (-δ) δ] i)) := by
     ext x
-    simp only [coordBox, mem_setOf_eq, mem_preimage, Set.mem_univ_pi, Fin.forall_fin_two,
+    simp only [coordBox, mem_ofPred_eq, mem_preimage, Set.mem_univ_pi, Fin.forall_fin_two,
       Matrix.cons_val_zero, Matrix.cons_val_one,
       frame_coord_zero hv hu huv a x, frame_coord_one hv hu huv a x]
   rw [hset, hmp.measure_preimage]
@@ -261,7 +263,7 @@ theorem volume_prod_box {I J : Set ℝ} (hI : MeasurableSet I) (hJ : MeasurableS
   have hset : {y : Plane | y 0 ∈ I ∧ y 1 ∈ J}
       = WithLp.ofLp ⁻¹' (Set.univ.pi (fun i : Fin 2 => ![I, J] i)) := by
     ext y
-    simp only [mem_setOf_eq, mem_preimage, Set.mem_univ_pi, Fin.forall_fin_two,
+    simp only [mem_ofPred_eq, mem_preimage, Set.mem_univ_pi, Fin.forall_fin_two,
       Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [hset, (PiLp.volume_preserving_ofLp (Fin 2)).measure_preimage
       (MeasurableSet.univ_pi (fun i => by fin_cases i <;> assumption)).nullMeasurableSet,
@@ -303,7 +305,7 @@ theorem volume_two_slab {n₁ n₂ : Plane} {δ : ℝ} (c₁ c₂ : ℝ)
       = (!![n₁ 0, n₁ 1; n₂ 0, n₂ 1] : Matrix (Fin 2) (Fin 2) ℝ).toLpLin 2 2 ⁻¹'
           {y : Plane | y 0 ∈ Icc (c₁ - δ) (c₁ + δ) ∧ y 1 ∈ Icc (c₂ - δ) (c₂ + δ)} := by
     ext x
-    simp only [mem_setOf_eq, mem_preimage, matrix_coord0, matrix_coord1, mem_Icc, abs_le]
+    simp only [mem_ofPred_eq, mem_preimage, matrix_coord0, matrix_coord1, mem_Icc, abs_le]
     constructor
     · rintro ⟨⟨h1, h2⟩, h3, h4⟩; exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
     · rintro ⟨⟨h1, h2⟩, h3, h4⟩; exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
@@ -350,7 +352,7 @@ theorem volume_inter_tube_le {a b v w : Plane} (hv : ‖v‖ = 1) (hw : ‖w‖ 
         {x : Plane | |⟪perp v, x⟫ - ⟪perp v, a⟫| ≤ δ ∧ |⟪perp w, x⟫ - ⟪perp w, b⟫| ≤ δ} := by
       intro x hx
       have h := inter_tube_subset_parallelogram hv hw hδ.le hx
-      simp only [Set.mem_setOf_eq] at h ⊢
+      simp only [Set.mem_ofPred_eq] at h ⊢
       rw [← inner_sub_right, ← inner_sub_right]
       exact h
     calc volume (tube a v δ ∩ tube b w δ)
@@ -418,7 +420,7 @@ theorem volume_frame_box {v : Plane} (hv : ‖v‖ = 1) (a : Plane) {I J : Set �
       = (fun x : Plane => WithLp.ofLp ((frame hv (norm_perp hv) (inner_perp v)).repr (x - a))) ⁻¹'
           (Set.univ.pi (fun i : Fin 2 => ![I, J] i)) := by
     ext x
-    simp only [mem_setOf_eq, mem_preimage, Set.mem_univ_pi, Fin.forall_fin_two,
+    simp only [mem_ofPred_eq, mem_preimage, Set.mem_univ_pi, Fin.forall_fin_two,
       Matrix.cons_val_zero, Matrix.cons_val_one,
       frame_coord_zero hv (norm_perp hv) (inner_perp v) a x,
       frame_coord_one hv (norm_perp hv) (inner_perp v) a x]
@@ -440,3 +442,5 @@ theorem volume_tube_ge {a v : Plane} (hv : ‖v‖ = 1) {δ : ℝ} :
     _ ≤ volume (tube a v δ) := measure_mono (subBox_subset_tube hv)
 
 end LeanFormalizations.Kakeya2D
+
+end

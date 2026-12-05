@@ -66,7 +66,7 @@ theorem esymm_one_eq_sum {R : Type*} [CommRing R] (s : Multiset R) : s.esymm 1 =
 theorem sq_sum_eq_psum_add_two_esymm {R : Type*} [CommRing R] (s : Multiset R) :
     s.sum ^ 2 = s.psum 2 + 2 * s.esymm 2 := by
   induction s using Multiset.induction with
-  | empty => simp [Multiset.psum_def, Multiset.esymm]
+  | empty => simp [Multiset.psum_def, Multiset.esymm, Multiset.powersetCard_zero_right]
   | cons a s ih =>
       have hp : (a ::ₘ s).psum 2 = a ^ 2 + s.psum 2 := by
         simp [Multiset.psum_def]

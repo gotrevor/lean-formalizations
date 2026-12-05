@@ -159,18 +159,18 @@ theorem fiveExponentials_of_shifted_of_baker (h : SixExponentialsShifted) (hB : 
     refine htr ?_
     fin_cases j
     · show IsAlgebraic ℚ (Complex.exp (x i * y 0 - _))
-      rw [if_neg (by simp)]
+      rw [ite_eq_right (by simp)]
       simpa using h4 i 0
     · show IsAlgebraic ℚ (Complex.exp (x i * y 1 - _))
-      rw [if_neg (by simp)]
+      rw [ite_eq_right (by simp)]
       simpa using h4 i 1
     · show IsAlgebraic ℚ (Complex.exp (x i * y₃ - _))
       fin_cases i
-      · rw [if_neg (by simp)]
+      · rw [ite_eq_right (by simp)]
         show IsAlgebraic ℚ (Complex.exp (x 0 * y₃ - 0))
         rw [sub_zero, hcol1]
         exact h5
-      · rw [if_pos (by simp)]
+      · rw [ite_eq_left (by simp)]
         show IsAlgebraic ℚ (Complex.exp (x 1 * y₃ - γ))
         rw [hcol2, Complex.exp_zero]
         exact isAlgebraic_one

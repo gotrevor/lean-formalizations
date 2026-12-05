@@ -50,7 +50,7 @@ theorem harmonic_sub_log_sub_gamma_bounds {n : ℕ} (hn : 1 ≤ n) :
   -- lower: γ < harmonic n − log n
   have h1 : eulerMascheroniConstant < (harmonic n : ℝ) - Real.log n := by
     have := eulerMascheroniConstant_lt_eulerMascheroniSeq' n
-    rwa [eulerMascheroniSeq', if_neg (by omega)] at this
+    rwa [eulerMascheroniSeq', ite_eq_right (by omega)] at this
   -- upper: harmonic n − log(n+1) < γ
   have h2 : (harmonic n : ℝ) - Real.log (n + 1) < eulerMascheroniConstant :=
     eulerMascheroniSeq_lt_eulerMascheroniConstant n
@@ -121,7 +121,7 @@ theorem hyperbola_identity (N : ℕ) :
         (∑ b ∈ Finset.Icc 1 N, ite (a * b ≤ N ∧ a ≤ K) 1 0) = ite (a ≤ K) (N / a) 0 := by
       intro a ha; rw [Finset.mem_Icc] at ha
       by_cases haK : a ≤ K
-      · simp only [haK, and_true, if_true]
+      · simp only [haK, and_true, ite_true]
         rw [← Finset.card_filter]; exact hcount a ha.1
       · simp [haK]
     rw [Finset.sum_congr rfl step, ← Finset.sum_filter, hsetK]
@@ -133,7 +133,7 @@ theorem hyperbola_identity (N : ℕ) :
         (∑ a ∈ Finset.Icc 1 N, ite (a * b ≤ N ∧ b ≤ K) 1 0) = ite (b ≤ K) (N / b) 0 := by
       intro b hb; rw [Finset.mem_Icc] at hb
       by_cases hbK : b ≤ K
-      · simp only [hbK, and_true, if_true]
+      · simp only [hbK, and_true, ite_true]
         rw [← Finset.card_filter]
         have hcomm : (Finset.Icc 1 N).filter (fun a => a * b ≤ N)
             = (Finset.Icc 1 N).filter (fun x => b * x ≤ N) := by

@@ -79,7 +79,7 @@ theorem isAlgebraic_of_quad {K : Type} [CommRing K] [Nontrivial K] [Algebra K �
     IsAlgebraic K z := by
   refine ⟨Polynomial.X ^ 2 + Polynomial.C b * Polynomial.X + Polynomial.C d, ?_, by simpa using h⟩
   intro hzero
-  have hco := congrArg (fun q => Polynomial.coeff q 2) hzero
+  have hco := congrArg (fun q => q.coeff 2) hzero
   simp at hco
 
 /-- The algebraic closure of `ℚ` in `ℂ`, as an algebra, has injective structure map from `ℚ`. -/

@@ -38,7 +38,7 @@ theorem integral_nearSet_le_sum {f : ℝ → ℝ} (hf : Continuous f) (hf0 : ∀
         (integral_indicator (measurableSet_nearSet S 1)).symm
     _ ≤ ∫ t, ∑ s ∈ S, (Icc (s - 1) (s + 1)).indicator f t := by
         refine integral_mono_of_nonneg (Filter.Eventually.of_forall fun t => indicator_nonneg
-          (fun t _ => hf0 t) t) (integrable_finset_sum _ fun s _ => hint s)
+          (fun t _ => hf0 t) t) (integrable_finsetSum _ fun s _ => hint s)
           (Filter.Eventually.of_forall fun t => ?_)
         by_cases ht : t ∈ nearSet S 1
         · rw [indicator_of_mem ht]
@@ -50,7 +50,7 @@ theorem integral_nearSet_le_sum {f : ℝ → ℝ} (hf : Continuous f) (hf0 : ∀
         · rw [indicator_of_notMem ht]
           exact Finset.sum_nonneg fun s _ => indicator_nonneg (fun t _ => hf0 t) t
     _ = ∑ s ∈ S, ∫ t in Icc (s - 1) (s + 1), f t := by
-        rw [integral_finset_sum _ fun s _ => hint s]
+        rw [integral_finsetSum _ fun s _ => hint s]
         exact Finset.sum_congr rfl fun s _ => integral_indicator measurableSet_Icc
     _ ≤ ∑ s ∈ S, 2 * f (τ s) := by
         refine Finset.sum_le_sum fun s hs => ?_

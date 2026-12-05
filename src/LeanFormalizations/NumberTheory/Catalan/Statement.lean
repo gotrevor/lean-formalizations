@@ -51,8 +51,8 @@ theorem exists_row_set_det_ne_zero {F : Type*} [Field F] [CharZero F] {T : ℕ �
   have hrank : (resid T B S).rank = S := resid_rank T hT hS hBS
   rw [Matrix.rank_eq_finrank_span_row] at hrank
   obtain ⟨κ, a, ha, hspan, hli⟩ := exists_linearIndependent' F (resid T B S).row
-  haveI : Finite κ := Finite.of_injective a ha
-  haveI : Fintype κ := Fintype.ofFinite κ
+  have : Finite κ := Finite.of_injective a ha
+  have : Fintype κ := Fintype.ofFinite κ
   have hcard : Fintype.card κ = S := by
     rw [← finrank_span_eq_card hli, hspan, hrank]
   let e : κ ≃ Fin S := Fintype.equivFinOfCardEq hcard

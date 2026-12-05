@@ -294,9 +294,8 @@ theorem bUp_le_bins {s s' : ℝ} (hs : 2 ≤ s) (hss' : s < s') {k : ℕ} (hk : 
   have hcont : ContinuousAt (fun δ : ℝ => ∑ i ∈ range k, binD s h δ i) 0 := by
     unfold binD
     refine tendsto_finsetSum _ fun i _ => ?_
-    have h1 : ContinuousAt (fun δ : ℝ => (1 - δ) / (1 + δ)) 0 :=
-      (continuousAt_const.sub continuousAt_id).div (continuousAt_const.add continuousAt_id)
-        (by norm_num)
+    have h1 : ContinuousAt (fun δ : ℝ => (1 - δ) / (1 + δ)) 0 := by
+      fun_prop (disch := norm_num)
     exact (((continuous_const.sub continuous_id).max continuous_const).continuousAt.mul h1).mul
       continuousAt_const |>.mul (continuousAt_const.sub continuousAt_id)
   have hlim : Tendsto (fun δ : ℝ => ∑ i ∈ range k, binD s h δ i) (𝓝[Set.Ioo 0 1] 0)
@@ -344,7 +343,7 @@ lemma integral_delay_le {a h : ℝ} (ha : 1 < a) (hh : 0 ≤ h) :
   have h1 : 0 < a - 1 := by linarith
   have hu1 : 0 < u - 1 := by linarith [hu.1]
   have hmono : f (u - 1) ≤ f (a + h - 1) :=
-    hf hu1 (show (0:ℝ) < a + h - 1 by linarith) (by linarith [hu.2])
+    hf (Set.mem_Ioi.mpr hu1) (Set.mem_Ioi.mpr (show (0:ℝ) < a + h - 1 by linarith)) (by linarith [hu.2])
   have hfu := hf0 _ hu1
   calc f (u - 1) / (u - 1) ≤ f (a + h - 1) / (u - 1) := div_le_div_of_nonneg_right hmono hu1.le
     _ ≤ f (a + h - 1) / (a - 1) :=
@@ -428,7 +427,8 @@ theorem riemann_delay_ge {s s' : ℝ} (hs : 2 ≤ s) (hss' : s < s') {k : ℕ} (
         fun u hu => ?_
       have hu1 : 1 / 2 ≤ u - 1 := by linarith [hu.1]
       have hfu : f (u - 1) ≤ f s' :=
-        hf (show (0:ℝ) < u - 1 by linarith) (show (0:ℝ) < s' by linarith) (by linarith [hu.2])
+        hf (Set.mem_Ioi.mpr (show (0:ℝ) < u - 1 by linarith))
+          (Set.mem_Ioi.mpr (show (0:ℝ) < s' by linarith)) (by linarith [hu.2])
       have hfu0 := hf0 (u - 1) (by linarith)
       calc g u = f (u - 1) / (u - 1) := rfl
         _ ≤ f s' / (u - 1) := div_le_div_of_nonneg_right hfu (by linarith)

@@ -31,7 +31,7 @@ lemma ii_shift_div {f : ℝ → ℝ} {s s' : ℝ} (hs : 2 ≤ s) (hss : s ≤ s'
   refine hf.mul_continuousOn ?_
   refine ContinuousOn.inv₀ (continuousOn_id.sub continuousOn_const) fun t ht => ?_
   rw [uIcc_of_le hss] at ht
-  linarith [ht.1]
+  exact sub_ne_zero.mpr (show (1 : ℝ) < t by linarith [ht.1]).ne'
 
 lemma ii_mono_shift {f : ℝ → ℝ} (hf : Monotone f) (s s' : ℝ) :
     IntervalIntegrable (fun t => f (t - 1)) volume s s' :=

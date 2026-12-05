@@ -342,7 +342,7 @@ theorem exists_auto_over {f : ℤ[X]} (hmon : f.Monic) (hdeg : f.natDegree = 3)
     (hx : (f.map (Int.castRingHom AlgQ)).eval x = 0)
     (hy : (f.map (Int.castRingHom AlgQ)).eval y = 0) :
     ∃ σ : AlgQ ≃ₐ[L] AlgQ, σ x = y := by
-  haveI : Normal L AlgQ := Normal.tower_top_of_normal ℚ L AlgQ
+  have : Normal L AlgQ := Normal.tower_top_of_normal ℚ L AlgQ
   set g : L[X] := f.map (Int.castRingHom L) with hg
   have hgm : g.Monic := hmon.map _
   have hgd : g.natDegree = 3 := by rw [hg, hmon.natDegree_map, hdeg]
@@ -720,7 +720,7 @@ theorem window_shift {f : ℤ[X]} {α : ℝ} (hD : PisotData f α) {s : ℤ} (hP
   have hval : n < padicValNat 3 (ThreeAdic.glCard f.natDegree p) := by
     by_contra hcon
     push_neg at hcon
-    haveI : Fact p.Prime := ⟨hpp⟩
+    have : Fact p.Prime := ⟨hpp⟩
     obtain ⟨j, hj1, hj⟩ := ShiftedWindow.exists_period_orderOf_dvd f.natDegree Nat.prime_three hcon
     obtain ⟨N2, hN2⟩ := eventually_atTop.1 (hgrow.eventually_ge_atTop ((p : ℤ) + 1))
     set K := max N0 N2 + 1 with hK
@@ -1160,8 +1160,8 @@ theorem cycField_isCyclotomic (Q : ℕ) [NeZero Q] : IsCyclotomicExtension {Q} �
 theorem three_dvd_totient {f : ℤ[X]} (hmon : f.Monic) (hirr : Irreducible f)
     (hdeg : f.natDegree = 3) {Q : ℕ} [NeZero Q] {x : AlgQ}
     (hx : (f.map (Int.castRingHom AlgQ)).eval x = 0) (hxL : x ∈ cycField Q) : 3 ∣ Q.totient := by
-  haveI := cycField_isCyclotomic Q
-  haveI : FiniteDimensional ℚ (cycField Q) := IsCyclotomicExtension.finiteDimensional {Q} ℚ _
+  have := cycField_isCyclotomic Q
+  have : FiniteDimensional ℚ (cycField Q) := IsCyclotomicExtension.finiteDimensional {Q} ℚ _
   have hfin : Module.finrank ℚ (cycField Q) = Q.totient :=
     IsCyclotomicExtension.finrank (cycField Q) (cyclotomic.irreducible_rat (NeZero.pos Q))
   set g := f.map (Int.castRingHom ℚ) with hg
@@ -1209,7 +1209,7 @@ exact arithmetic in `ℤ[C₁₃]`) shows that they force `u` constant or `w` co
 
 /-- A primitive 13th root of unity in the algebraic numbers. -/
 theorem exists_zeta13 : ∃ ζ : AlgQ, IsPrimitiveRoot ζ 13 := by
-  haveI := cycField_isCyclotomic 13
+  have := cycField_isCyclotomic 13
   have h := IsCyclotomicExtension.zeta_spec 13 ℚ (cycField 13)
   exact ⟨_, h.map_of_injective (f := (cycField 13).val) (cycField 13).val.injective⟩
 
@@ -1244,7 +1244,7 @@ theorem exists_poly_of_mem_cycField {ζ : AlgQ} (hζ : IsPrimitiveRoot ζ 13) {y
     · rw [← h]; exact hmem
     · rw [← neg_neg z, ← h]; exact neg_mem hmem
   have hy' : y ∈ ℚ⟮ζ⟯.toSubalgebra := hle hy
-  rw [IntermediateField.adjoin_simple_toSubalgebra_of_integral hint,
+  rw [IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic hint.isAlgebraic,
     Algebra.adjoin_singleton_eq_range_aeval] at hy'
   obtain ⟨q, hq⟩ := hy'
   exact ⟨q, hq⟩
@@ -1348,10 +1348,10 @@ theorem isZ_of_ev {ζ : AlgQ} (hζ : IsPrimitiveRoot ζ 13) (a : E1Cert.Cyc)
   have hev : aeval ζ P = E1Cert.ev ζ a := by
     have h12 : ζ ^ 12 = -∑ i : Fin 12, ζ ^ (i : ℕ) := by
       rw [Fin.sum_univ_castSucc] at hsum
-      simp only [Fin.coe_castSucc, Fin.val_last] at hsum
+      simp only [Fin.val_castSucc, Fin.val_last] at hsum
       linear_combination hsum
     rw [E1Cert.ev, Fin.sum_univ_castSucc]
-    simp only [Fin.coe_castSucc, Fin.val_last, hP, map_sum, map_mul, aeval_C, map_pow, aeval_X]
+    simp only [Fin.val_castSucc, Fin.val_last, hP, map_sum, map_mul, aeval_C, map_pow, aeval_X]
     rw [h12, mul_neg, Finset.mul_sum, ← sub_eq_add_neg, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     simp only [hg, eq_ratCast, Rat.cast_sub, Rat.cast_intCast]
@@ -1367,7 +1367,7 @@ theorem isZ_of_ev {ζ : AlgQ} (hζ : IsPrimitiveRoot ζ 13) (a : E1Cert.Cyc)
   have hcoef : ∀ i : Fin 12, g i = 0 := by
     intro i
     have := congrArg (fun p : ℚ[X] => p.coeff i) hP0
-    simp only [hP, finset_sum_coeff, coeff_C_mul, coeff_X_pow, coeff_zero] at this
+    simp only [hP, finsetSum_coeff, coeff_C_mul, coeff_X_pow, coeff_zero] at this
     rw [Finset.sum_eq_single i] at this
     · simpa using this
     · intro j _ hj
@@ -1409,12 +1409,12 @@ theorem exists_code {ζ : AlgQ} (hζ : IsPrimitiveRoot ζ 13) {τ : AlgQ ≃ₐ[
     intro m; rw [map_pow, tau_pow_zeta hτ, ← pow_mul, mul_comm]
   rcases sq_eq_sq_iff_eq_or_eq_neg.1 hsq with h | h
   · refine ⟨⟨1 + a, by omega⟩, fun m => ?_⟩
-    rw [← h, hτa, E1Cert.code, if_neg (by simp), if_pos (by simp; omega),
+    rw [← h, hτa, E1Cert.code, ite_eq_right (by simp), ite_eq_left (by simp; omega),
       E1Cert.ev_cunit h13]
     simp
   · refine ⟨⟨14 + a, by omega⟩, fun m => ?_⟩
     rw [show u = -(ζ ^ a) by rw [h, neg_neg], map_neg, hτa, E1Cert.code,
-      if_neg (by simp only [Fin.val_mk]; omega), if_neg (by simp only [Fin.val_mk]; omega),
+      ite_eq_right (by simp only [Fin.val_mk]; omega), ite_eq_right (by simp only [Fin.val_mk]; omega),
       E1Cert.ev_cunit h13]
     simp
 

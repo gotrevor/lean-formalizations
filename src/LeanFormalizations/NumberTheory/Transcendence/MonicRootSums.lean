@@ -196,7 +196,7 @@ theorem transcendental_pi_of_subsetSumEsymm
     Transcendental ℚ Real.pi := by
   intro hpi
   have hpiC : IsAlgebraic ℚ (Real.pi : ℂ) := isAlgebraic_pi_complex_of_real hpi
-  have hI : IsAlgebraic ℚ Complex.I := isAlgebraic_iff_isIntegral.mpr Complex.isIntegral_rat_I
+  have hI : IsAlgebraic ℚ Complex.I := isAlgebraic_iff_isIntegral.mpr (Complex.isIntegral_I ℚ)
   have hIpi : IsAlgebraic ℚ (Complex.I * (Real.pi : ℂ)) := by
     rw [isAlgebraic_iff_isIntegral] at hI hpiC ⊢; exact hI.mul hpiC
   set α : ℂ := Complex.I * (Real.pi : ℂ) with hα

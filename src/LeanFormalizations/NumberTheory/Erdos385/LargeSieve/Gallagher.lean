@@ -80,9 +80,9 @@ lemma integral_norm_expSum_sq (S : Finset ℕ) (b : ℕ → ℂ) :
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun n hn => ?_
   rw [Finset.sum_eq_single n]
-  · simp only [sub_self, if_true]; rw [← normSq_eq_mul_conj]; push_cast; ring
+  · simp only [sub_self, ite_true]; rw [← normSq_eq_mul_conj]; push_cast; ring
   · intro m _ hmn
-    rw [if_neg (by omega)]; ring
+    rw [ite_eq_right (by omega)]; ring
   · intro h; exact absurd hn h
 
 /-- One-variable step: `f x ≤ f t + ∫_a^b |f'|` for `t, x ∈ [a, b]`. -/
@@ -133,7 +133,7 @@ lemma sum_arc_integral_le {g : ℝ → ℝ} (hg : Continuous g) (hg0 : ∀ x, 0 
   · apply setIntegral_mono_set
     · exact hg.integrableOn_Ioc
     · exact Filter.Eventually.of_forall fun u => hg0 u
-    · refine (Set.iUnion₂_subset fun x hx => ?_).eventuallyLE
+    · refine Filter.Eventually.of_forall (Set.iUnion₂_subset fun x hx => ?_)
       have := hpts x hx
       exact Set.Ioc_subset_Ioc (by linarith) (by linarith)
   · intro x hx y hy hxy

@@ -74,9 +74,9 @@ theorem IsSqrtTower.finrank_eq_pow_two {K : IntermediateField ℚ ℝ} (h : IsSq
   | base => exact ⟨0, by simp [IntermediateField.finrank_bot]⟩
   | @step K hK a ha ih =>
     obtain ⟨n, hn⟩ := ih
-    haveI : FiniteDimensional ℚ K := .of_finrank_pos (by rw [hn]; positivity)
-    haveI hai : IsIntegral K a := isIntegral_of_sq_mem ha
-    haveI : FiniteDimensional K K⟮a⟯ := adjoin.finiteDimensional hai
+    have : FiniteDimensional ℚ K := .of_finrank_pos (by rw [hn]; positivity)
+    have hai : IsIntegral K a := isIntegral_of_sq_mem ha
+    have : FiniteDimensional K K⟮a⟯ := adjoin.finiteDimensional hai
     have hstep : finrank ℚ ((K⟮a⟯).restrictScalars ℚ) = finrank ℚ K * finrank K K⟮a⟯ :=
       (Module.finrank_mul_finrank ℚ K K⟮a⟯).symm
     have hle : finrank K K⟮a⟯ ≤ 2 := finrank_adjoin_le_two ha
@@ -94,7 +94,7 @@ theorem IsConstructible.finrank_adjoin_eq_pow_two {x : ℝ} (hx : IsConstructibl
     ∃ n : ℕ, finrank ℚ ℚ⟮x⟯ = 2 ^ n := by
   obtain ⟨K, hK, hmem⟩ := hx
   obtain ⟨n, hn⟩ := hK.finrank_eq_pow_two
-  haveI : FiniteDimensional ℚ K := .of_finrank_pos (by rw [hn]; positivity)
+  have : FiniteDimensional ℚ K := .of_finrank_pos (by rw [hn]; positivity)
   have hle : ℚ⟮x⟯ ≤ K := by rw [IntermediateField.adjoin_simple_le_iff]; exact hmem
   have hdvd : finrank ℚ ℚ⟮x⟯ ∣ finrank ℚ K :=
     ⟨_, (IntermediateField.finrank_bot_mul_relfinrank hle).symm⟩
@@ -109,7 +109,7 @@ algebraic, forcing `π` algebraic — contradicting Lindemann.) -/
 theorem IsConstructible.isAlgebraic {x : ℝ} (hx : IsConstructible x) :
     IsAlgebraic ℚ x := by
   obtain ⟨n, hn⟩ := hx.finrank_adjoin_eq_pow_two
-  haveI : FiniteDimensional ℚ ℚ⟮x⟯ := .of_finrank_pos (by rw [hn]; positivity)
+  have : FiniteDimensional ℚ ℚ⟮x⟯ := .of_finrank_pos (by rw [hn]; positivity)
   have hgen : IsAlgebraic ℚ (AdjoinSimple.gen ℚ x) := IsAlgebraic.of_finite _ _
   have h := hgen.algebraMap (A := ℝ)
   rwa [AdjoinSimple.algebraMap_gen] at h

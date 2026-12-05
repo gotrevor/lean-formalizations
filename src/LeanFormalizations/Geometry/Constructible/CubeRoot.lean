@@ -34,7 +34,8 @@ lemma cbrt2_cube : cbrt2 ^ 3 = 2 := by
 lemma irrational_cbrt2 : Irrational cbrt2 := by
   have h : cbrt2 ^ 3 = ((2 : ℤ) : ℝ) := by push_cast; exact cbrt2_cube
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  exact irrational_nrt_of_n_not_dvd_multiplicity 3 (by norm_num) 2 h (by simp [multiplicity_self])
+  exact irrational_nrt_of_n_not_dvd_multiplicity 3 2 h (by
+    push_cast; rw [multiplicity_self (Int.finiteMultiplicity_iff.mpr ⟨by norm_num, by norm_num⟩)]; norm_num)
 
 /-- `2` is not a cube in `ℚ`. (Bridge to the real irrationality of `∛2`.) -/
 lemma no_rat_cube_two : ∀ b : ℚ, b ^ 3 ≠ 2 := by
@@ -48,7 +49,7 @@ lemma no_rat_cube_two : ∀ b : ℚ, b ^ 3 ≠ 2 := by
 
 /-- `X³ - 2` is irreducible over `ℚ` (Kummer: `2` is not a cube). -/
 lemma irreducible_X3_sub_2 : Irreducible (X ^ 3 - C 2 : ℚ[X]) :=
-  X_pow_sub_C_irreducible_of_prime (by norm_num) no_rat_cube_two
+  irreducible_X_pow_sub_C_of_prime (by norm_num) no_rat_cube_two
 
 /-- `∛2` is a root of the monic `X³ - 2 ∈ ℚ[X]`. -/
 lemma aeval_cbrt2 : (aeval cbrt2) (X ^ 3 - C 2 : ℚ[X]) = 0 := by

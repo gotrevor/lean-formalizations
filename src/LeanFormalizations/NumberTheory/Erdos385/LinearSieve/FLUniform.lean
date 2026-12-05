@@ -116,7 +116,7 @@ theorem rankin_prod_le {w : ℕ} (hw : 2 ≤ w) :
   have hMP : mertensP (w - 1) = ∏ p ∈ (range w).filter Nat.Prime, (p : ℝ) / ((p : ℝ) - 1) := by
     unfold mertensP; rw [Nat.sub_add_cancel (by omega)]
   calc _ ≤ ∏ p ∈ (range w).filter Nat.Prime, ((p : ℝ) / ((p : ℝ) - 1) * Real.exp (x p)) := by
-        refine prod_le_prod (fun p hp => ?_) hfac
+        refine prod_le_prod₀ (fun p hp => ?_) hfac
         have : (1 : ℝ) < p := by exact_mod_cast (mem_filter.mp hp).2.one_lt
         have := Real.rpow_nonneg (show (0 : ℝ) ≤ p by linarith) ε
         have : 0 ≤ (p : ℝ) ^ ε / ((p : ℝ) - 1) := div_nonneg this (by linarith)

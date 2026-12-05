@@ -131,11 +131,11 @@ theorem floor_pow_eq_lucasV_add (a b : ℤ) {α β : ℝ} (hsum : α + β = a) (
   have hne : β ^ N ≠ 0 := pow_ne_zero _ hβ0
   obtain ⟨hlo, hhi⟩ := abs_lt.1 habs
   rcases lt_or_gt_of_ne (Ne.symm hne) with hpos | hneg
-  · rw [if_pos hpos, Int.floor_eq_iff]
+  · rw [ite_eq_left hpos, Int.floor_eq_iff]
     constructor
     · push_cast; linarith
     · push_cast; linarith
-  · rw [if_neg (by linarith), Int.floor_eq_iff]
+  · rw [ite_eq_right (by linarith), Int.floor_eq_iff]
     constructor
     · push_cast; linarith
     · push_cast; linarith
@@ -278,7 +278,7 @@ hypothesis of the window lemma `TheoremDGround.exists_pow_sub_one_of_lt_padicVal
 So the good/stuck dichotomy needs no finer information. -/
 theorem orderOf_dvd_glCard {p : ℕ} (hp : p.Prime) (D : GL (Fin 2) (ZMod p)) :
     orderOf D ∣ glCard 2 p := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hcard : Nat.card (GL (Fin 2) (ZMod p)) = glCard 2 p := by
     rw [Matrix.card_GL_field]; simp [glCard, ZMod.card]
   rw [← hcard]
@@ -322,7 +322,7 @@ theorem stuck_alternation (a b : ℤ) {α β : ℝ} (hsum : α + β = a) (hprod 
         orderOf D ∣ glCard 2 (⌊α ^ (c ^ n + s)⌋₊) :=
     fun D _ => orderOf_dvd_glCard hPp D
   have hA : (glCard 2 (⌊α ^ (c ^ n + s)⌋₊)).factorization c ≤ n := by
-    rwa [Nat.factorization_def _ hc]
+    rwa [Nat.factorization_def _ hc, ← Nat.padicValNat_def]
   obtain ⟨j, hj1, hjd⟩ :=
     lucasV_stuck_period a b hPp hPb hc (glCard_two_pos hPp) hord hA s
   refine ⟨j, hj1, fun k hk => ?_⟩
@@ -335,8 +335,8 @@ theorem stuck_alternation (a b : ℤ) {α β : ℝ} (hsum : α + β = a) (hprod 
   have hoff : (if 0 < β ^ (c ^ (n + k * j) + s) then (-1 : ℤ) else 0)
       = (if 0 < β ^ (c ^ n + s) then (-1 : ℤ) else 0) := by
     by_cases h : 0 < β ^ (c ^ n + s)
-    · rw [if_pos (hiff.mpr h), if_pos h]
-    · rw [if_neg (fun hx => h (hiff.mp hx)), if_neg h]
+    · rw [ite_eq_left (hiff.mpr h), ite_eq_left h]
+    · rw [ite_eq_right (fun hx => h (hiff.mp hx)), ite_eq_right h]
   have he1 := floor_pow_eq_lucasV_add a b hsum hprod hβ hβ0
     (N := c ^ (n + k * j) + s) (hcpos _)
   have he2 := floor_pow_eq_lucasV_add a b hsum hprod hβ hβ0
@@ -383,13 +383,13 @@ theorem good_unbounded {ε : ℕ → Bool} {Stuck : ℕ → Prop} {n₀ : ℕ}
   have hj1 : ∀ x, 1 ≤ j x := by
     intro x
     by_cases h : ∃ i, 1 ≤ i ∧ ∀ k, 1 ≤ k → ε (x + k * i) ≠ ε x
-    · simp only [hjdef, dif_pos h]; exact h.choose_spec.1
-    · simp only [hjdef, dif_neg h]
+    · simp only [hjdef, dite_eq_left h]; exact h.choose_spec.1
+    · simp only [hjdef, dite_eq_right h]
       exact le_rfl
   have hjspec : ∀ x, N ≤ x → ∀ k, 1 ≤ k → ε (x + k * j x) ≠ ε x := by
     intro x hx
     have h := halt x (le_trans (le_max_left _ _) hx) (hstuck x hx)
-    simp only [hjdef, dif_pos h]
+    simp only [hjdef, dite_eq_left h]
     exact h.choose_spec.2
   refine TheoremDGround.not_stuck_twice ε j hj1 N (hjspec N le_rfl) ?_
   exact hjspec (N + j N) (by omega)
@@ -493,7 +493,7 @@ theorem exists_class_frequently {T : Finset ℤ} {Q : ℕ → ℤ → Prop} {f :
   have hbd : ∀ r, ∀ t ∈ T, ∀ n, bd r t ≤ n → n % f = r → ¬ Q n t := by
     intro r t htT n hn hr
     have hex : ∃ m, ∀ n, m ≤ n → n % f = r → ¬ Q n t := hcon r t htT
-    simp only [hbdef, dif_pos hex] at hn
+    simp only [hbdef, dite_eq_left hex] at hn
     exact hex.choose_spec n hn hr
   obtain ⟨n, hn, t, htT, hQ⟩ := h ((Finset.range f ×ˢ T).sup fun p => bd p.1 p.2)
   have hr : n % f ∈ Finset.range f := Finset.mem_range.2 (Nat.mod_lt _ hf)
@@ -700,7 +700,7 @@ theorem trace_coords_mul (a b x y : ℤ) (s : ℕ) :
 each `c`-th power gains one level (`TeichmullerCongruence.pow_congr_lift`). -/
 theorem compMat_pow_congr_one (a b : ℤ) {c : ℕ} (hc : c.Prime) (hcb : ¬ (c : ℤ) ∣ b) (n : ℕ) :
     ∀ i j, (c : ℤ) ^ (n + 1) ∣ ((compMat a b ^ glCard 2 c) ^ (c ^ n) - 1) i j := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   -- base case: `C^Q ≡ I (mod c)`
   have hbase : ∀ i j, (c : ℤ) ∣ (compMat a b ^ glCard 2 c - 1) i j := by
     set φ : ℤ →+* ZMod c := Int.castRingHom (ZMod c) with hφ

@@ -82,7 +82,7 @@ lemma norm_expSum_shift (M N : ℕ) (S : Finset ℕ) (hS : ∀ n ∈ S, M < n �
     rw [Finset.sum_image (fun a _ b _ h => by simpa using h), Finset.sum_filter, Finset.mul_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
     split_ifs with h
-    · beta_reduce; rw [if_pos h, one_mul, one_mul, ← ee_add]; congr 1; push_cast; ring
+    · beta_reduce; rw [ite_eq_left h, one_mul, one_mul, ← ee_add]; congr 1; push_cast; ring
     · simp [h]
   rw [e, norm_mul, norm_ee, one_mul]
 

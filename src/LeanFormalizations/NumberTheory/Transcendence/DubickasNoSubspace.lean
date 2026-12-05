@@ -260,7 +260,7 @@ conjugates — uniformly in `N`.  (`α^N ∈ ℚ⟮α⟯`, and `minpoly.natDegre
 `ℚ`-rank of the ambient field, which is `deg α`.) -/
 theorem card_otherConj_pow_le {α : ℝ} (halg : IsIntegral ℚ α) (N : ℕ) :
     (otherConj (α ^ N)).card + 1 ≤ (minpoly ℚ α).natDegree := by
-  haveI : FiniteDimensional ℚ ℚ⟮α⟯ := IntermediateField.adjoin.finiteDimensional halg
+  have : FiniteDimensional ℚ ℚ⟮α⟯ := IntermediateField.adjoin.finiteDimensional halg
   set g : ℚ⟮α⟯ := IntermediateField.AdjoinSimple.gen ℚ α with hg
   have hinj : Function.Injective (algebraMap ℚ⟮α⟯ ℝ) := (algebraMap ℚ⟮α⟯ ℝ).injective
   have hgmap : algebraMap ℚ⟮α⟯ ℝ g = α := IntermediateField.AdjoinSimple.algebraMap_gen ℚ α
@@ -330,7 +330,7 @@ noncomputable def tracePowSum (α : ℝ) (N : ℕ) : ℂ := (((minpoly ℚ α).a
 stopping at `ℚ`: no integral closure step, so no integrality hypothesis.) -/
 theorem tracePowSum_rat {α : ℝ} (halg : IsIntegral ℚ α) (N : ℕ) :
     ∃ u : ℚ, tracePowSum α N = (u : ℂ) := by
-  haveI : FiniteDimensional ℚ ℚ⟮α⟯ := IntermediateField.adjoin.finiteDimensional halg
+  have : FiniteDimensional ℚ ℚ⟮α⟯ := IntermediateField.adjoin.finiteDimensional halg
   set g : ℚ⟮α⟯ := IntermediateField.AdjoinSimple.gen ℚ α with hg
   have hinj : Function.Injective (algebraMap ℚ⟮α⟯ ℝ) := (algebraMap ℚ⟮α⟯ ℝ).injective
   have hgmap : algebraMap ℚ⟮α⟯ ℝ g = α := IntermediateField.AdjoinSimple.algebraMap_gen ℚ α
@@ -534,7 +534,7 @@ theorem no_bounded_den_of_unique_max_valuation {L : Type*} [Field L] [NumberFiel
     exact hmv
   have hmono : V ^ n₀ ≤ V ^ N := pow_le_pow_right₀ (le_of_lt hz) hNn₀
   have hgt : 1 < v.valuation L (q : L) * V ^ N :=
-    lt_of_lt_of_le hn₀ (mul_le_mul_left' hmono _)
+    lt_of_lt_of_le hn₀ (mul_le_mul_right hmono _)
   exact absurd hle (not_le.2 hgt)
 
 
@@ -825,7 +825,7 @@ theorem valuation_factorial_mul_esymm_le {L : Type*} [Field L] [NumberField L]
     v.valuation L ((j.factorial : L) * x.esymm j) ≤ ε := by
   classical
   obtain ⟨m, rfl⟩ : ∃ m, j = m + 1 := ⟨j - 1, by omega⟩
-  set F : Finset (ℕ × ℕ) := {a ∈ Finset.antidiagonal (m + 1) | a.1 < m + 1} with hF
+  set F : Finset (ℕ × ℕ) := {a ∈ Finset.HasAntidiagonal.antidiagonal (m + 1) | a.1 < m + 1} with hF
   have hN := multiset_mul_esymm_eq_sum x (m + 1)
   have hfac : (((m + 1).factorial : ℕ) : L) = (m.factorial : L) * (((m + 1 : ℕ)) : L) := by
     rw [Nat.factorial_succ]; push_cast; ring
@@ -841,7 +841,7 @@ theorem valuation_factorial_mul_esymm_le {L : Type*} [Field L] [NumberField L]
   rw [hkey, Valuation.map_mul, map_pow, Valuation.map_neg, map_one, one_pow, one_mul]
   refine valuation_finset_sum_le v _ _ ?_
   intro a ha
-  rw [hF, Finset.mem_filter, Finset.mem_antidiagonal] at ha
+  rw [hF, Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal] at ha
   obtain ⟨ha1, ha2⟩ := ha
   have ha2pos : 0 < a.2 := by omega
   have ha2le : a.2 ≤ x.card := by omega
@@ -849,14 +849,14 @@ theorem valuation_factorial_mul_esymm_le {L : Type*} [Field L] [NumberField L]
     rw [Valuation.map_mul, Valuation.map_mul, map_pow, Valuation.map_neg, map_one, one_pow, one_mul]
     calc v.valuation L ((m.factorial : L)) * v.valuation L (x.esymm a.1)
         ≤ 1 * v.valuation L (x.esymm a.1) :=
-          mul_le_mul_right' (valuation_natCast_le_one v _) _
+          mul_le_mul_left (valuation_natCast_le_one v _) _
       _ = v.valuation L (x.esymm a.1) := one_mul _
       _ ≤ 1 := valuation_esymm_le_one v hx a.1
   calc v.valuation L ((m.factorial : L) * ((-1 : L) ^ a.1 * x.esymm a.1 * x.psum a.2))
       = v.valuation L ((m.factorial : L) * ((-1 : L) ^ a.1 * x.esymm a.1))
           * v.valuation L (x.psum a.2) := by
         rw [← Valuation.map_mul]; congr 1; ring
-    _ ≤ 1 * v.valuation L (x.psum a.2) := mul_le_mul_right' hleft _
+    _ ≤ 1 * v.valuation L (x.psum a.2) := mul_le_mul_left hleft _
     _ = v.valuation L (x.psum a.2) := one_mul _
     _ ≤ ε := hps a.2 ha2pos ha2le
 
@@ -899,7 +899,7 @@ theorem valuation_sum_unit_pow_mulClosed {L : Type*} [Field L] [NumberField L]
       simp only [Function.comp_apply, ← pow_mul]
       rw [Nat.mul_comm]
     rw [hrw]
-    refine le_trans (hsum _ hjN) (mul_le_mul_left' ?_ B)
+    refine le_trans (hsum _ hjN) (mul_le_mul_right ?_ B)
     refine pow_le_pow_of_le_one (by simp) hr.le ?_
     calc n ≤ N := hNge
       _ = 1 * N := (one_mul N).symm
@@ -966,7 +966,7 @@ theorem false_of_bounded_den_tie_le {L : Type*} [Field L] [NumberField L]
         = (v.valuation L (q : L))⁻¹ * (v.valuation L (q : L)
             * v.valuation L ((R.map (· ^ N)).sum)) := by
           rw [← mul_assoc, inv_mul_cancel₀ hqv0, one_mul]
-      _ ≤ (v.valuation L (q : L))⁻¹ * 1 := by exact mul_le_mul_left' h1 _
+      _ ≤ (v.valuation L (q : L))⁻¹ * 1 := by exact mul_le_mul_right h1 _
       _ = (v.valuation L (q : L))⁻¹ := mul_one _
   have hc1 : 1 ≤ W.card := Multiset.card_pos.2 (fun h ↦ by simp [h] at hzW)
   have hWR : W.card ≤ K := by rw [hW]; exact hK
@@ -1020,22 +1020,22 @@ theorem false_of_bounded_den_tie_le {L : Type*} [Field L] [NumberField L]
   have h2 : v.valuation L ((U.map (· ^ N)).sum)
       ≤ max ((v.valuation L (q : L))⁻¹) (r₀ ^ N) / V ^ N := by
     rw [hUsum, Valuation.map_div, map_pow, ← hV, div_eq_mul_inv, div_eq_mul_inv]
-    exact mul_le_mul_right' h1 _
+    exact mul_le_mul_left h1 _
   refine le_trans h2 ?_
   have hrV : (1 : WithZero (Multiplicative ℤ)) ≤ r * V := by
     calc (1 : WithZero (Multiplicative ℤ)) = V⁻¹ * V := (inv_mul_cancel₀ hV0.ne').symm
-      _ ≤ r * V := mul_le_mul_right' (le_max_left _ _) _
+      _ ≤ r * V := mul_le_mul_left (le_max_left _ _) _
   have hr0V : r₀ ≤ r * V := by
     calc r₀ = (r₀ / V) * V := (div_mul_cancel₀ r₀ hV0.ne').symm
-      _ ≤ r * V := mul_le_mul_right' (le_max_right _ _) _
+      _ ≤ r * V := mul_le_mul_left (le_max_right _ _) _
   rw [div_le_iff₀ (pow_pos hV0 N), mul_assoc, ← mul_pow]
   refine max_le ?_ ?_
   · calc (v.valuation L (q : L))⁻¹ ≤ B := le_max_left _ _
       _ = B * 1 := (mul_one _).symm
-      _ ≤ B * (r * V) ^ N := mul_le_mul_left' (one_le_pow₀ hrV) _
+      _ ≤ B * (r * V) ^ N := mul_le_mul_right (one_le_pow₀ hrV) _
   · calc r₀ ^ N ≤ (r * V) ^ N := pow_le_pow_left₀ (by simp) hr0V N
       _ = 1 * (r * V) ^ N := (one_mul _).symm
-      _ ≤ B * (r * V) ^ N := mul_le_mul_right' (le_max_right _ _) _
+      _ ≤ B * (r * V) ^ N := mul_le_mul_left (le_max_right _ _) _
 
 /-- `false_of_bounded_den_tie_le` at `K = |R|`: no tie-size hypothesis, but the exponent set must be
 closed under multiplication by every `j ≤ |R|`. -/
@@ -1554,7 +1554,7 @@ theorem false_of_two_unit_pow_sums_small {L : Type*} [Field L] [NumberField L]
   have hNS : N ∈ S := hpow j
   have hmono : ∀ M : ℕ, n ≤ M → B * r ^ M ≤ B * r ^ n := by
     intro M hM
-    refine mul_le_mul_left' ?_ B
+    refine mul_le_mul_right ?_ B
     exact pow_le_pow_of_le_one (by simp) hr.le hM
   have hx : B * r ^ N < c := lt_of_le_of_lt (hmono N hj) hn
   have hx2 : B * r ^ (2 * N) < c := lt_of_le_of_lt (hmono (2 * N) (by omega)) hn
@@ -1564,7 +1564,7 @@ theorem false_of_two_unit_pow_sums_small {L : Type*} [Field L] [NumberField L]
     calc (v.valuation L (u₁ ^ N + u₂ ^ N)) ^ 2
         ≤ (B * r ^ N) ^ 2 := pow_le_pow_left₀ (by simp) (hsum N hNS) 2
       _ = (B * r ^ N) * (B * r ^ N) := by rw [sq]
-      _ ≤ (B * r ^ N) * 1 := mul_le_mul_left' hxle1 _
+      _ ≤ (B * r ^ N) * 1 := mul_le_mul_right hxle1 _
       _ = B * r ^ N := mul_one _
   have h2 : v.valuation L (u₁ ^ (2 * N) + u₂ ^ (2 * N)) < c :=
     lt_of_le_of_lt (hsum (2 * N) (hdbl N hNS)) hx2
@@ -1624,7 +1624,7 @@ theorem valuation_factorial_mul_esymm_le_of_closed {L : Type*} [Field L] [Number
     obtain ⟨hjD, hisplit⟩ := hG j hjG
     obtain ⟨m, hm⟩ : ∃ m, j = m + 1 := ⟨j - 1, by omega⟩
     subst hm
-    set F : Finset (ℕ × ℕ) := {a ∈ Finset.antidiagonal (m + 1) | a.1 < m + 1} with hF
+    set F : Finset (ℕ × ℕ) := {a ∈ Finset.HasAntidiagonal.antidiagonal (m + 1) | a.1 < m + 1} with hF
     have hN := multiset_mul_esymm_eq_sum x (m + 1)
     have hfac : (((m + 1).factorial : ℕ) : L) = (m.factorial : L) * (((m + 1 : ℕ)) : L) := by
       rw [Nat.factorial_succ]; push_cast; ring
@@ -1640,7 +1640,7 @@ theorem valuation_factorial_mul_esymm_le_of_closed {L : Type*} [Field L] [Number
     rw [hkey, Valuation.map_mul, map_pow, Valuation.map_neg, map_one, one_pow, one_mul]
     refine valuation_finset_sum_le v _ _ ?_
     intro a ha
-    rw [hF, Finset.mem_filter, Finset.mem_antidiagonal] at ha
+    rw [hF, Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal] at ha
     obtain ⟨ha1, ha2⟩ := ha
     have ha2pos : 0 < a.2 := by omega
     have ha2le : a.2 ≤ x.card := by omega
@@ -1652,7 +1652,7 @@ theorem valuation_factorial_mul_esymm_le_of_closed {L : Type*} [Field L] [Number
       have ha2j : a.2 = m + 1 := by omega
       rw [hre, Valuation.map_mul]
       calc v.valuation L ((m.factorial : L)) * v.valuation L (x.psum a.2)
-          ≤ 1 * v.valuation L (x.psum a.2) := mul_le_mul_right' (valuation_natCast_le_one v _) _
+          ≤ 1 * v.valuation L (x.psum a.2) := mul_le_mul_left (valuation_natCast_le_one v _) _
         _ = v.valuation L (x.psum a.2) := one_mul _
         _ ≤ ε := by rw [ha2j]; exact hD _ hjD (by omega) hjk
     · rcases hisplit a.1 hpos ha2 with hiG | hiD
@@ -1671,13 +1671,13 @@ theorem valuation_factorial_mul_esymm_le_of_closed {L : Type*} [Field L] [Number
             one_pow, mul_one]
           calc v.valuation L ((C : L)) * v.valuation L (x.psum a.2)
               ≤ 1 * v.valuation L (x.psum a.2) :=
-                mul_le_mul_right' (valuation_natCast_le_one v _) _
+                mul_le_mul_left (valuation_natCast_le_one v _) _
             _ = v.valuation L (x.psum a.2) := one_mul _
             _ ≤ 1 := valuation_psum_le_one v hx _
         calc v.valuation L ((C : L) * (-1 : L) ^ a.1 * x.psum a.2)
               * v.valuation L ((a.1.factorial : L) * x.esymm a.1)
             ≤ 1 * v.valuation L ((a.1.factorial : L) * x.esymm a.1) :=
-              mul_le_mul_right' hleft _
+              mul_le_mul_left hleft _
           _ = v.valuation L ((a.1.factorial : L) * x.esymm a.1) := one_mul _
           _ ≤ ε := ih a.1 (by omega) hiG hpos (by omega)
       · -- `j − i ∈ D`: the power sum itself is small
@@ -1690,12 +1690,12 @@ theorem valuation_factorial_mul_esymm_le_of_closed {L : Type*} [Field L] [Number
             one_pow, mul_one]
           calc v.valuation L ((m.factorial : L)) * v.valuation L (x.esymm a.1)
               ≤ 1 * v.valuation L (x.esymm a.1) :=
-                mul_le_mul_right' (valuation_natCast_le_one v _) _
+                mul_le_mul_left (valuation_natCast_le_one v _) _
             _ = v.valuation L (x.esymm a.1) := one_mul _
             _ ≤ 1 := valuation_esymm_le_one v hx _
         calc v.valuation L ((m.factorial : L) * (-1 : L) ^ a.1 * x.esymm a.1)
               * v.valuation L (x.psum a.2)
-            ≤ 1 * v.valuation L (x.psum a.2) := mul_le_mul_right' hleft _
+            ≤ 1 * v.valuation L (x.psum a.2) := mul_le_mul_left hleft _
           _ = v.valuation L (x.psum a.2) := one_mul _
           _ ≤ ε := hD _ (by rw [ha2eq]; exact hiD) ha2pos ha2le
 
@@ -1744,7 +1744,7 @@ theorem valuation_sum_unit_pow_card_four {L : Type*} [Field L] [NumberField L]
       simp only [Function.comp_apply, ← pow_mul]
       rw [Nat.mul_comm]
     rw [hrw]
-    refine le_trans (hsum _ (hmem j hjmem)) (mul_le_mul_left' ?_ B)
+    refine le_trans (hsum _ (hmem j hjmem)) (mul_le_mul_right ?_ B)
     refine pow_le_pow_of_le_one (by simp) hr.le ?_
     calc n ≤ N := hNge
       _ = 1 * N := (one_mul N).symm
@@ -1807,7 +1807,7 @@ theorem valuation_sum_unit_pow_of_common_pow {L : Type*} [Field L] [NumberField 
   have hle := hsum N hNS
   rw [hval] at hle
   have hmono : B * r ^ N ≤ B * r ^ n :=
-    mul_le_mul_left' (pow_le_pow_of_le_one (by simp) hr.le hNn.le) B
+    mul_le_mul_right (pow_le_pow_of_le_one (by simp) hr.le hNn.le) B
   exact absurd (le_trans hle hmono) (not_le.2 hn)
 
 /-! ### Sharpness of the doubling-closure frontier -/

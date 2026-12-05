@@ -273,17 +273,17 @@ theorem saito_lemma36C (hB : BakerHarmanPintz2001) (hM : Matomaki2007) (hc : 3 �
   -- glue `p_1, …, p_{k+1}` in front of the chain
   set b : ℕ → ℕ := fun m => if m ≤ k then mdigitC c A m else ch (m - k - 1) with hbdef
   have hb_le : ∀ m, m ≤ k → b m = mdigitC c A m := by
-    intro m h; rw [hbdef]; simp only [if_pos h]
+    intro m h; rw [hbdef]; simp only [ite_eq_left h]
   have hb_gt : ∀ j, b (k + 1 + j) = ch j := by
     intro j
     rw [hbdef]
-    simp only [if_neg (by omega : ¬ (k + 1 + j ≤ k))]
+    simp only [ite_eq_right (by omega : ¬ (k + 1 + j ≤ k))]
     congr 1
     omega
   have hb_k1 : b (k + 1) = q₁ := by
     have h0 : k + 1 - k - 1 = 0 := by omega
     rw [hbdef]
-    simp only [if_neg (by omega : ¬ (k + 1 ≤ k)), h0]
+    simp only [ite_eq_right (by omega : ¬ (k + 1 ≤ k)), h0]
     try rfl
   have hb_gt' : ∀ j, b (k + 1 + j + 1) = ch (j + 1) := by
     intro j

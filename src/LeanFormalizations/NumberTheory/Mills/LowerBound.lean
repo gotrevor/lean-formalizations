@@ -29,6 +29,9 @@ import LeanFormalizations.NumberTheory.Mills.RH
 
 namespace LeanFormalizations.Mills
 
+-- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.
+set_option maxRecDepth 100000 in
+set_option linter.constructorNameAsVariable false in
 /-- **Every Mills number exceeds `1.3063778838`.**  Unconditional. -/
 theorem lower_bound_of_isMills {A : ℝ} (hA1 : 1 < A) (hA : IsMills A) :
     (1.3063778838 : ℝ) < A := by

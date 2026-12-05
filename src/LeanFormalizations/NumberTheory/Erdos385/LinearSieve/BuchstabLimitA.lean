@@ -27,10 +27,11 @@ lemma intervalIntegrable_delay {a b : ℝ} (ha : 1 < a) (hab : a ≤ b) :
   have hm : MonotoneOn (fun u => f (u - 1)) (uIcc a b) := by
     intro x hx y hy hxy
     rw [uIcc_of_le hab] at hx hy
-    exact hf (show (0:ℝ) < x - 1 by linarith [hx.1]) (show (0:ℝ) < y - 1 by linarith [hy.1])
+    exact hf (Set.mem_Ioi.mpr (show (0:ℝ) < x - 1 by linarith [hx.1]))
+      (Set.mem_Ioi.mpr (show (0:ℝ) < y - 1 by linarith [hy.1]))
       (by linarith)
   have hc : ContinuousOn (fun u : ℝ => (u - 1)⁻¹) (uIcc a b) := by
-    refine ContinuousOn.inv₀ (by fun_prop) fun x hx => ?_
+    refine ContinuousOn.inv₀ (f := fun u : ℝ => u - 1) (by fun_prop) fun x hx => ?_
     rw [uIcc_of_le hab] at hx; linarith [hx.1]
   simpa [div_eq_mul_inv] using hm.intervalIntegrable.mul_continuousOn hc
 
@@ -45,7 +46,7 @@ lemma integral_delay_ge {a h : ℝ} (ha : 1 < a) (hh : 0 ≤ h) :
   have h1 : 0 < a - 1 := by linarith
   have hu1 : 0 < u - 1 := by linarith [hu.1]
   have hfa := hf0 _ h1
-  have hmono : f (a - 1) ≤ f (u - 1) := hf h1 hu1 (by linarith [hu.1])
+  have hmono : f (a - 1) ≤ f (u - 1) := hf (Set.mem_Ioi.mpr h1) (Set.mem_Ioi.mpr hu1) (by linarith [hu.1])
   calc f (a - 1) / (a + h - 1) ≤ f (a - 1) / (u - 1) :=
         div_le_div_of_nonneg_left hfa hu1 (by linarith [hu.2])
     _ ≤ f (u - 1) / (u - 1) := div_le_div_of_nonneg_right hmono hu1.le
@@ -134,7 +135,8 @@ theorem riemann_delay_le {s s' : ℝ} (hs : 2 ≤ s) (hss' : s < s') {k : ℕ} (
       (intervalIntegrable_delay hf (by linarith) (by linarith)) intervalIntegrable_const
       fun u hu => ?_
     have hu1 : 1 ≤ u - 1 := by linarith [hu.1]
-    have hfu : f (u - 1) ≤ f (s' + 1) := hf (show (0:ℝ) < u - 1 by linarith) (show (0:ℝ) < s' + 1 by linarith) (by linarith [hu.2])
+    have hfu : f (u - 1) ≤ f (s' + 1) := hf (Set.mem_Ioi.mpr (show (0:ℝ) < u - 1 by linarith))
+      (Set.mem_Ioi.mpr (show (0:ℝ) < s' + 1 by linarith)) (by linarith [hu.2])
     have hfu0 := hf0 (u - 1) (by linarith)
     calc g u = f (u - 1) / (u - 1) := rfl
       _ ≤ f (u - 1) / 1 := div_le_div_of_nonneg_left hfu0 one_pos hu1

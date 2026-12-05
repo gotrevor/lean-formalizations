@@ -398,6 +398,6 @@ theorem caseA_content {d : ℝ} (hd : 0 ≤ d)
     _ ≤ (∑ k ∈ Finset.range (2 ^ j), ENNReal.ofReal (2 * (1 / 2 : ℝ) ^ j) * volume (A k)) ^ 2
           * (ENNReal.ofReal ((1 / 2 : ℝ) ^ (j + 1))) ^ d := by gcongr
     _ ≤ (∑ n ∈ s, Metric.ediam (U n) ^ d) * C0 := hps
-    _ ≤ (∑' n, Metric.ediam (U n) ^ d) * C0 := mul_le_mul_right' (ENNReal.sum_le_tsum s) C0
+    _ ≤ (∑' n, Metric.ediam (U n) ^ d) * C0 := mul_le_mul_left (ENNReal.sum_le_tsum s) C0
 
 end LeanFormalizations.Kakeya2D

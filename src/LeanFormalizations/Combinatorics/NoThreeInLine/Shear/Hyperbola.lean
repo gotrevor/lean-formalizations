@@ -51,7 +51,7 @@ theorem hyperbola_card {p : ℕ} (hp : 0 < p) (k : ℕ) : (hyperbola p k).card =
 
 /-- The arc lies in the `p × p` grid. -/
 theorem hyperbola_grid {p : ℕ} (hp : 0 < p) (k : ℕ) : IsGridSet p (hyperbola p k) := by
-  haveI : NeZero p := ⟨hp.ne'⟩
+  have : NeZero p := ⟨hp.ne'⟩
   intro x hx
   simp only [hyperbola, Finset.mem_image, Finset.mem_erase, Finset.mem_range] at hx
   obtain ⟨a, ⟨_, ha⟩, rfl⟩ := hx
@@ -60,8 +60,8 @@ theorem hyperbola_grid {p : ℕ} (hp : 0 < p) (k : ℕ) : IsGridSet p (hyperbola
 /-- **No three points of the modular-hyperbola arc are collinear.** -/
 theorem hyperbola_noThreeCollinear {p k : ℕ} (hp : p.Prime) (hk : ¬ (p ∣ k)) :
     NoThreeCollinear (hyperbola p k) := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  have : Fact p.Prime := ⟨hp⟩
+  have : NeZero p := ⟨hp.pos.ne'⟩
   intro P hP Q hQ R hR hcol
   simp only [hyperbola, Finset.mem_image, Finset.mem_erase, Finset.mem_range] at hP hQ hR
   obtain ⟨a, ⟨ha0, ha⟩, rfl⟩ := hP
@@ -212,8 +212,8 @@ theorem hyperbola_lift_collinear_share_residue {p k : ℕ} (hp : p.Prime) (hk : 
     ((P.1 : ZMod p) = (Q.1 : ZMod p) ∧ (P.2 : ZMod p) = (Q.2 : ZMod p)) ∨
     ((P.1 : ZMod p) = (R.1 : ZMod p) ∧ (P.2 : ZMod p) = (R.2 : ZMod p)) ∨
     ((Q.1 : ZMod p) = (R.1 : ZMod p) ∧ (Q.2 : ZMod p) = (R.2 : ZMod p)) := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  have : Fact p.Prime := ⟨hp⟩
+  have : NeZero p := ⟨hp.pos.ne'⟩
   have hkk : (k : ZMod p) ≠ 0 := by rw [Ne, ZMod.natCast_eq_zero_iff]; exact hk
   exact hyperbola_collinear_zmod hkk hP hQ hR (collinear_imp_modp_det_zero p hcol)
 
@@ -339,8 +339,8 @@ theorem shear_hyperbola_lift_share_residue {p : ℕ} (hp : p.Prime) (hp2 : p ≠
     ((P.1 : ZMod p) = (Q.1 : ZMod p) ∧ (P.2 : ZMod p) = (Q.2 : ZMod p)) ∨
     ((P.1 : ZMod p) = (R.1 : ZMod p) ∧ (P.2 : ZMod p) = (R.2 : ZMod p)) ∨
     ((Q.1 : ZMod p) = (R.1 : ZMod p) ∧ (Q.2 : ZMod p) = (R.2 : ZMod p)) := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  have : Fact p.Prime := ⟨hp⟩
+  have : NeZero p := ⟨hp.pos.ne'⟩
   have h2ne : (2 : ZMod p) ≠ 0 := by
     have h : ((2 : ℕ) : ZMod p) ≠ 0 := by
       rw [Ne, ZMod.natCast_eq_zero_iff]
@@ -427,7 +427,7 @@ theorem shearSel_card {p : ℕ} (hp : p.Prime) : (shearSel p).card = 3 * (p - 1)
 
 /-- **The sheared selection lies in the `2p × 2p` grid.** -/
 theorem shearSel_grid {p : ℕ} (hp : p.Prime) : IsGridSet (2 * p) (shearSel p) := by
-  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  have : NeZero p := ⟨hp.pos.ne'⟩
   intro q hq
   simp only [shearSel, Finset.mem_biUnion, Finset.mem_erase, Finset.mem_range] at hq
   obtain ⟨x, ⟨_, hxp⟩, hqk⟩ := hq
@@ -443,7 +443,7 @@ theorem shearY_lt {p : ℕ} [NeZero p] (x : ℕ) : shearY p x < p := ZMod.val_lt
 /-- Off the pole column, the shear factor `2x+1` is a unit mod `p`. -/
 theorem shear_two_ne {p x : ℕ} (hp : p.Prime) (hx : x < p) (hne : x ≠ (p - 1) / 2) :
     (2 * (x : ZMod p) + 1) ≠ 0 := by
-  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  have : NeZero p := ⟨hp.pos.ne'⟩
   intro h
   have hcast : ((2 * x + 1 : ℕ) : ZMod p) = 0 := by push_cast; linear_combination h
   have hdvd : p ∣ (2 * x + 1) := (ZMod.natCast_eq_zero_iff _ _).mp hcast
@@ -465,8 +465,8 @@ theorem shear_two_ne {p x : ℕ} (hp : p.Prime) (hx : x < p) (hne : x ≠ (p - 1
 /-- **The base column lies on the sheared hyperbola.** For `x ≠ pole`, `(2x+1)·shearY = 1` mod `p`. -/
 theorem shear_curve {p x : ℕ} (hp : p.Prime) (hx : x < p) (hne : x ≠ (p - 1) / 2) :
     (2 * (x : ZMod p) + 1) * ((shearY p x : ℕ) : ZMod p) = 1 := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  have : Fact p.Prime := ⟨hp⟩
+  have : NeZero p := ⟨hp.pos.ne'⟩
   have hval : ((shearY p x : ℕ) : ZMod p) = (2 * (x : ZMod p) + 1)⁻¹ := by
     rw [shearY]; simp [ZMod.natCast_val, ZMod.cast_id]
   rw [hval, mul_inv_cancel₀ (shear_two_ne hp hx hne)]
@@ -475,8 +475,8 @@ theorem shear_curve {p x : ℕ} (hp : p.Prime) (hx : x < p) (hne : x ≠ (p - 1)
 injective maps (`x ↦ 2x+1` injective on residues, inversion an involution on the field). -/
 theorem shearY_injective {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) {x x' : ℕ} (hx : x < p) (hx' : x' < p)
     (h : shearY p x = shearY p x') : x = x' := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  have : Fact p.Prime := ⟨hp⟩
+  have : NeZero p := ⟨hp.pos.ne'⟩
   rw [shearY, shearY] at h
   have hv : (2 * (x : ZMod p) + 1)⁻¹ = (2 * (x' : ZMod p) + 1)⁻¹ :=
     ZMod.val_injective p h
@@ -497,7 +497,7 @@ The reusable input to `shear_hyperbola_lift_share_residue` for each of `P,Q,R`. 
 theorem shearSel_mem_curve {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) {P : ℕ × ℕ}
     (hP : P ∈ shearSel p) :
     P.1 < 2 * p ∧ P.2 < 2 * p ∧ (2 * (P.1 : ZMod p) + 1) * (P.2 : ZMod p) = 1 := by
-  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  have : NeZero p := ⟨hp.pos.ne'⟩
   simp only [shearSel, Finset.mem_biUnion, Finset.mem_erase, Finset.mem_range] at hP
   obtain ⟨a, ⟨hane, hap⟩, hPk⟩ := hP
   have hxy := mem_shearKept hPk
@@ -527,7 +527,7 @@ theorem shearSel_share_residue {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) {P Q R :
 theorem shearSel_yres_of_xres {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) {P R : ℕ × ℕ}
     (hP : P ∈ shearSel p) (hR : R ∈ shearSel p)
     (h : (R.1 : ZMod p) = (P.1 : ZMod p)) : (R.2 : ZMod p) = (P.2 : ZMod p) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have cP := (shearSel_mem_curve hp hp2 hP).2.2
   have cR := (shearSel_mem_curve hp hp2 hR).2.2
   have hne : (2 * (P.1 : ZMod p) + 1) ≠ 0 := by
@@ -540,7 +540,7 @@ curve `y ≠ 0`, so equal `y`-residues force equal `x`-residues. -/
 theorem shearSel_xres_of_yres {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) {P R : ℕ × ℕ}
     (hP : P ∈ shearSel p) (hR : R ∈ shearSel p)
     (h : (R.2 : ZMod p) = (P.2 : ZMod p)) : (R.1 : ZMod p) = (P.1 : ZMod p) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have cP := (shearSel_mem_curve hp hp2 hP).2.2
   have cR := (shearSel_mem_curve hp hp2 hR).2.2
   have hyne : (P.2 : ZMod p) ≠ 0 := by
@@ -582,8 +582,8 @@ theorem shear_diag_partner {p a c : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     (hopp : (a ≤ (p - 1) / 2 ∧ ¬ shearY p a ≤ (p - 1) / 2) ∨
             (¬ a ≤ (p - 1) / 2 ∧ shearY p a ≤ (p - 1) / 2)) :
     R = shearDrop p c (shearY p c) := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  have : Fact p.Prime := ⟨hp⟩
+  have : NeZero p := ⟨hp.pos.ne'⟩
   have hp0 := hp.pos
   have hp3 : 3 ≤ p := lt_of_le_of_ne hp.two_le hp2.symm
   have hpodd : 2 * ((p - 1) / 2) + 1 = p := by
@@ -652,8 +652,8 @@ theorem shear_anti_partner {p a c : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     (hsame : (a ≤ (p - 1) / 2 ∧ shearY p a ≤ (p - 1) / 2) ∨
              (¬ a ≤ (p - 1) / 2 ∧ ¬ shearY p a ≤ (p - 1) / 2)) :
     R = shearDrop p c (shearY p c) := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  have : Fact p.Prime := ⟨hp⟩
+  have : NeZero p := ⟨hp.pos.ne'⟩
   have hp0 := hp.pos
   have hp3 : 3 ≤ p := lt_of_le_of_ne hp.two_le hp2.symm
   have hpodd : 2 * ((p - 1) / 2) + 1 = p := by
@@ -709,8 +709,8 @@ theorem shearSel_cross_diag {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) {P Q R : �
     (hRdiff : ¬ ((R.1 : ZMod p) = (P.1 : ZMod p) ∧ (R.2 : ZMod p) = (P.2 : ZMod p)))
     (_hPQ : P ≠ Q) (_hPR : P ≠ R) (_hQR : Q ≠ R) (hx1 : P.1 ≠ Q.1) (hy1 : P.2 ≠ Q.2) :
     ¬ Collinear ℝ ({toReal P, toReal Q, toReal R} : Set (ℝ × ℝ)) := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  have : Fact p.Prime := ⟨hp⟩
+  have : NeZero p := ⟨hp.pos.ne'⟩
   intro hcol
   have hp0 := hp.pos
   have hpne : (p : ℤ) ≠ 0 := by exact_mod_cast hp.pos.ne'

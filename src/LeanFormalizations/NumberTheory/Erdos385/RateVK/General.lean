@@ -221,7 +221,7 @@ theorem card_badWindow_le {δ κ : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 4) (hκ 
   set N := ⌊(1 + δ / 2) * Z⌋₊ + 1
   set T := (Finset.range N).filter (· ∈ badWindow δ Z)
   have hBT : badWindow δ Z = ↑T := by
-    ext n; simp only [T, Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq]
+    ext n; simp only [T, Finset.coe_filter, Finset.mem_range, Set.mem_ofPred_eq]
     constructor
     · intro hn; refine ⟨?_, hn⟩
       have := Nat.le_floor hn.2.1; omega
@@ -543,7 +543,7 @@ theorem longAverage_lower (hPNT : PNTExp a) {δ : ℝ} (hδ : 0 < δ) (hδ' : δ
       refine ⟨Finset.mem_Icc.2 ⟨hq3, hq4⟩, Nat.mem_primeFactors.2 ⟨hpp, dvd_mul_right p q,
         mul_ne_zero hpp.ne_zero hqp.ne_zero⟩, ?_⟩
       simp only [hTdef]
-      rw [Nat.mul_div_cancel_left q hpp.pos, if_pos ⟨hqp, hq1, hq2⟩]
+      rw [Nat.mul_div_cancel_left q hpp.pos, ite_eq_left ⟨hqp, hq1, hq2⟩]
       have : g (p / √Z) = 1 := hg.2.2.2 _ (by rw [le_div_iff₀ hsZ]; linarith)
         (by rw [div_le_iff₀ hsZ]; linarith)
       rw [this, mul_one])

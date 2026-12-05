@@ -81,16 +81,16 @@ lemma ae_continuousAt_band {G : ℝ → ℂ} (hG : Continuous G) (T₀ Y : ℝ) 
       ((|2 * Real.pi * η| ≤ Y ↔ |2 * Real.pi * ξ| ≤ Y) ∧
       (|2 * Real.pi * η| < Y ↔ |2 * Real.pi * ξ| < Y)) := by
     intro ξ hξ
-    simp only [E, mem_union, mem_setOf_eq, not_or] at hξ
+    simp only [E, mem_union, mem_ofPred_eq, not_or] at hξ
     exact (hc.continuousAt.eventually (eventually_side hξ.1)).and
       (hc.continuousAt.eventually (eventually_side hξ.2))
   refine ⟨ae_continuousAt_indicator hG hE fun ξ hξ ↦ ?_,
     ae_continuousAt_indicator hG hE fun ξ hξ ↦ ?_,
     ae_continuousAt_indicator hG hE fun ξ hξ ↦ ?_⟩ <;>
   filter_upwards [key ξ hξ] with η hη
-  · simp only [bandLo, mem_setOf_eq, hη.1.2]
-  · simp only [bandAll, mem_setOf_eq, hη.2.1]
-  · simp only [bandMid, mem_setOf_eq]; simp only [← not_lt (b := T₀), hη.1.2, hη.2.1]
+  · simp only [bandLo, mem_ofPred_eq, hη.1.2]
+  · simp only [bandAll, mem_ofPred_eq, hη.2.1]
+  · simp only [bandMid, mem_ofPred_eq]; simp only [← not_lt (b := T₀), hη.1.2, hη.2.1]
 
 lemma measurableSet_bandLo (T₀ : ℝ) : MeasurableSet (bandLo T₀) :=
   measurableSet_lt (by fun_prop) measurable_const
@@ -132,10 +132,10 @@ lemma bandAll_indicator (G : ℝ → ℂ) {T₀ Y : ℝ} (hTY : T₀ ≤ Y) :
   funext ξ
   simp only [Pi.add_apply, indicator, bandAll, bandLo, bandMid, mem_setOf_eq]
   by_cases h1 : |2 * Real.pi * ξ| < T₀
-  · rw [if_pos (h1.le.trans hTY), if_pos h1, if_neg (fun h ↦ not_le.2 h1 h.1), add_zero]
+  · rw [ite_eq_left (h1.le.trans hTY), ite_eq_left h1, ite_eq_right (fun h ↦ not_le.2 h1 h.1), add_zero]
   · by_cases h2 : |2 * Real.pi * ξ| ≤ Y
-    · rw [if_pos h2, if_neg h1, if_pos ⟨not_lt.1 h1, h2⟩, zero_add]
-    · rw [if_neg h2, if_neg h1, if_neg (fun h ↦ h2 h.2), add_zero]
+    · rw [ite_eq_left h2, ite_eq_right h1, ite_eq_left ⟨not_lt.1 h1, h2⟩, zero_add]
+    · rw [ite_eq_right h2, ite_eq_right h1, ite_eq_right (fun h ↦ h2 h.2), add_zero]
 
 section LSeries
 
@@ -209,7 +209,8 @@ theorem integral_tail_le (hX : 0 < X)
         gcongr
         exact lintegral_tail_le hfc (fun _ ↦ by positivity) hY hB
       _ = _ := (ENNReal.ofReal_mul (by positivity)).symm
-  rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ fun _ ↦ by positivity)
+  rw [integral_eq_lintegral_of_nonneg_ae (f := fun ξ => ‖LSeries a (sArg ξ) / sArg ξ‖ ^ 2)
+    (ae_of_all _ fun _ ↦ by positivity)
     ((continuous_LSeries_div_sArg hX hsupp).norm.pow 2).aestronglyMeasurable]
   exact ENNReal.toReal_le_of_le_ofReal (by positivity) hL
 
@@ -423,7 +424,7 @@ theorem mr16_core {T₀ h₁ h₂ : ℝ} (hX : 2 ≤ X) (hT₀ : 1 ≤ T₀) (hh
       _ = ENNReal.ofReal 3 * (∫⁻ x, ENNReal.ofReal (‖winDif Plo h₁ h₂ x‖ ^ 2) ∂μ +
           ∫⁻ x, ENNReal.ofReal (‖winDif Pmid h₁ h₂ x‖ ^ 2) ∂μ +
           ∫⁻ x, ENNReal.ofReal (‖winDif Phh h₁ h₂ x‖ ^ 2) ∂μ) := by
-        rw [lintegral_const_mul _ (((hmeas _ hPloc.measurable).add
+        erw [lintegral_const_mul _ (((hmeas _ hPloc.measurable).add
           (hmeas _ hPmidc.measurable)).add (hmeas _ hPhhm)),
           lintegral_add_left ((hmeas _ hPloc.measurable).add (hmeas _ hPmidc.measurable)),
           lintegral_add_left (hmeas _ hPloc.measurable)]

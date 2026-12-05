@@ -103,21 +103,21 @@ theorem bb_tendsto_exists (hβ : IsPisot β) {z : ℂ} {J₀ : ℕ}
       obtain ⟨f, hf⟩ := ih
       obtain ⟨M, hM0, J, hJ⟩ := bb_rec_approx hβ hbase (k := k + 1) (by omega)
       -- the right-hand side converges
-      set R : ℂ := (∑ p ∈ Finset.antidiagonal k, f p.1 * f p.2)
+      set R : ℂ := (∑ p ∈ Finset.HasAntidiagonal.antidiagonal k, f p.1 * f p.2)
         + (if (k + 1) % 2 = 1 then f (k / 2) else 0) with hRdef
-      have hRto : Tendsto (fun j => (∑ p ∈ Finset.antidiagonal k, bb β p.1 j * bb β p.2 j)
+      have hRto : Tendsto (fun j => (∑ p ∈ Finset.HasAntidiagonal.antidiagonal k, bb β p.1 j * bb β p.2 j)
           + (if (k + 1) % 2 = 1 then bb β (k / 2) (j + 1) else 0)) atTop (𝓝 R) := by
         refine Tendsto.add ?_ ?_
         · refine tendsto_finsetSum _ fun p hp => ?_
-          rw [Finset.mem_antidiagonal] at hp
+          rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
           exact (hf p.1 (by omega)).mul (hf p.2 (by omega))
         · by_cases hpar : (k + 1) % 2 = 1
-          · simp only [if_pos hpar]
+          · simp only [ite_eq_left hpar]
             exact (hf (k / 2) (by omega)).comp (tendsto_add_atTop_nat 1)
-          · simp only [if_neg hpar]; exact tendsto_const_nhds
+          · simp only [ite_eq_right hpar]; exact tendsto_const_nhds
       -- the error tends to zero
       have herr : Tendsto (fun j => 2 * bb β (k + 1) j
-          - ((∑ p ∈ Finset.antidiagonal k, bb β p.1 j * bb β p.2 j)
+          - ((∑ p ∈ Finset.HasAntidiagonal.antidiagonal k, bb β p.1 j * bb β p.2 j)
             + (if (k + 1) % 2 = 1 then bb β (k / 2) (j + 1) else 0))) atTop (𝓝 0) := by
         refine squeeze_zero_norm' (a := fun j => M * qq β j ^ 2)
           (eventually_atTop.2 ⟨J, fun j hj => ?_⟩) ?_
@@ -158,7 +158,7 @@ theorem eFull_two_const_eq_zero_or_one (hβ : IsPisot β) {z : ℂ} {J₀ : ℕ}
   have hb0 : b 0 = -z := tendsto_nhds_unique (hb 0) (bb_zero_tendsto hβ hE2)
   -- the limits satisfy the recursion
   have hrec : ∀ n : ℕ, 2 * b (n + 1)
-      = (∑ p ∈ Finset.antidiagonal n, b p.1 * b p.2)
+      = (∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, b p.1 * b p.2)
         + (if n % 2 = 0 then b (n / 2) else 0) := by
     intro n
     obtain ⟨M, hM0, J, hJ⟩ := bb_rec_approx hβ hbase (k := n + 1) (by omega)
@@ -166,19 +166,19 @@ theorem eFull_two_const_eq_zero_or_one (hβ : IsPisot β) {z : ℂ} {J₀ : ℕ}
         = (if n % 2 = 0 then bb β (n / 2) (j + 1) else 0) := by
       intro j
       by_cases h : n % 2 = 0
-      · rw [if_pos h, if_pos (by omega)]
-      · rw [if_neg h, if_neg (by omega)]
-    set R : ℂ := (∑ p ∈ Finset.antidiagonal n, b p.1 * b p.2)
+      · rw [ite_eq_left h, ite_eq_left (by omega)]
+      · rw [ite_eq_right h, ite_eq_right (by omega)]
+    set R : ℂ := (∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, b p.1 * b p.2)
       + (if n % 2 = 0 then b (n / 2) else 0) with hRdef
-    have hRto : Tendsto (fun j => (∑ p ∈ Finset.antidiagonal n, bb β p.1 j * bb β p.2 j)
+    have hRto : Tendsto (fun j => (∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, bb β p.1 j * bb β p.2 j)
         + (if n % 2 = 0 then bb β (n / 2) (j + 1) else 0)) atTop (𝓝 R) := by
       refine Tendsto.add (tendsto_finsetSum _ fun p _ => (hb p.1).mul (hb p.2)) ?_
       by_cases hpar : n % 2 = 0
-      · simp only [if_pos hpar]
+      · simp only [ite_eq_left hpar]
         exact (hb (n / 2)).comp (tendsto_add_atTop_nat 1)
-      · simp only [if_neg hpar]; exact tendsto_const_nhds
+      · simp only [ite_eq_right hpar]; exact tendsto_const_nhds
     have herr : Tendsto (fun j => 2 * bb β (n + 1) j
-        - ((∑ p ∈ Finset.antidiagonal n, bb β p.1 j * bb β p.2 j)
+        - ((∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, bb β p.1 j * bb β p.2 j)
           + (if n % 2 = 0 then bb β (n / 2) (j + 1) else 0))) atTop (𝓝 0) := by
       refine squeeze_zero_norm' (a := fun j => M * qq β j ^ 2)
         (eventually_atTop.2 ⟨J, fun j hj => ?_⟩) ?_

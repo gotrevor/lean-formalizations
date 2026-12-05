@@ -185,7 +185,7 @@ theorem toOrdinal_mono_and_bound (b : ℕ) (hb : 2 ≤ b) (n : ℕ) :
         _ = ω ^ toOrdinal b (Nat.log b n) * ((n / b ^ Nat.log b n : ℕ) + 1) := by rw [mul_add_one]
         _ ≤ ω ^ toOrdinal b (Nat.log b n) * ω :=
               mul_le_mul_right (by rw [← Nat.cast_add_one]; exact (natCast_lt_omega0 _).le) _
-        _ = ω ^ (toOrdinal b (Nat.log b n) + 1) := by rw [← opow_succ, Order.succ_eq_add_one]
+        _ = ω ^ (toOrdinal b (Nat.log b n) + 1) := by rw [← opow_add_one]
 
 /-- **Crux (ℕ side).** The exact analog of `toOrdinal_mono_and_bound` for `bump`:
 `bump b` is strictly monotone with leading bound `(b+1)^(bump b (log b n) + 1)`.

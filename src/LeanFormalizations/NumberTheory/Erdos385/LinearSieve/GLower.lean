@@ -169,7 +169,7 @@ theorem selE_le (z ξ : ℕ) : selE z ξ ≤ ξ * mertensP ξ := by
     have hd0 : d ≠ 0 := by
       rintro rfl; simp [levelL] at hd
     unfold mertensP
-    refine prod_le_prod_of_subset_of_one_le (fun p hp => ?_) (fun p hp => ?_) (fun p hp _ => ?_)
+    refine prod_le_prod_of_subset_of_one_le₀ (fun p hp => ?_) (fun p hp => ?_) (fun p hp _ => ?_)
     · simp only [mem_filter, mem_range]
       have := Nat.le_of_mem_primeFactors hp
       have := Nat.le_of_dvd (Nat.pos_of_ne_zero hd0) (Nat.dvd_of_mem_primeFactors hp)

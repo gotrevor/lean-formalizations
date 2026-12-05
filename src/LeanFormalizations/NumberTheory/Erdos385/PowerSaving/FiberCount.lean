@@ -99,7 +99,7 @@ lemma sep_card_fiber' {T : Finset ℝ} (hT : Separated T) {S : Finset ℂ} {W : 
   let f : ℝ → ℂ := fun t => if h : ∃ ρ ∈ S, abs (|t| - ρ.im) ≤ W then h.choose else 0
   refine sep_card_fiber hT hW f fun t ht => ?_
   have h := hf t ht
-  simp only [f, dif_pos h]
+  simp only [f, dite_eq_left h]
   exact h.choose_spec
 
 end LeanFormalizations.Erdos385

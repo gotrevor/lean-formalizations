@@ -128,7 +128,7 @@ theorem wr_zero_right {A B η x : ℝ} (hA : 0 < A) (hB : 0 < B) (hAB : A ≤ B)
     (hx : B * Real.exp η < x) : wr A B η x = 0 := by
   have h0 : 0 < x := lt_trans (by positivity) hx
   unfold wr
-  rw [if_pos h0]
+  rw [ite_eq_left h0]
   have h1 : Real.log B + η < Real.log x := by
     rw [Real.lt_log_iff_exp_lt h0, Real.exp_add, Real.exp_log hB]; exact hx
   have h2 : Real.log A ≤ Real.log B := Real.log_le_log hA hAB
@@ -200,7 +200,7 @@ theorem qfun_eq {A η x : ℝ} (hA : 0 < A) (hη : 0 < η) (hx : 0 < x) :
   have h1 : 0 < A⁻¹ * x := by positivity
   have h2 : 0 < (A⁻¹ * x) ^ (1 / η) := Real.rpow_pos_of_pos h1 _
   unfold qfun phi
-  rw [if_pos h2, Real.log_rpow h1, Real.log_mul (inv_pos.2 hA).ne' hx.ne', Real.log_inv]
+  rw [ite_eq_left h2, Real.log_rpow h1, Real.log_mul (inv_pos.2 hA).ne' hx.ne', Real.log_inv]
   push_cast
   congr 2
   ring
@@ -337,7 +337,7 @@ theorem mellin_wt_one {A B η : ℝ} (hA : 0 < A) (hAB : A * Real.exp η ≤ B *
     have h2 : ∫ x in Set.Icc p q, wr A B η x ≤ ∫ x in Set.Ioi (0:ℝ), wr A B η x :=
       setIntegral_mono_set hint
         ((ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall fun x _ =>
-          (wr_bounds hA hAB' hη x).1)) hsub'.eventuallyLE
+          (wr_bounds hA hAB' hη x).1)) (Filter.Eventually.of_forall hsub')
     rw [h1, setIntegral_const, Real.volume_real_Icc_of_le hAB, smul_eq_mul, mul_one] at h2
     exact h2
   · rw [hI]

@@ -56,7 +56,7 @@ lemma winDelta_eq_integral {G : ℝ → ℂ} (hG : Integrable G) {x h : ℝ} (hx
         ((volume.restrict (uIoc x (x + h))).prod volume) := by
       refine (hG.1.comp_snd).mul ?_
       exact (Measurable.aestronglyMeasurable (by fun_prop))
-    haveI : IsFiniteMeasure (volume.restrict (uIoc x (x + h))) :=
+    have : IsFiniteMeasure (volume.restrict (uIoc x (x + h))) :=
       isFiniteMeasure_restrict.mpr (by rw [uIoc_of_le (by linarith)]; simp)
     refine Integrable.mono' ((integrable_const (1 : ℝ)).mul_prod hG.norm) hm ?_
     have hmem : ∀ᵐ p : ℝ × ℝ ∂((volume.restrict (uIoc x (x + h))).prod volume),

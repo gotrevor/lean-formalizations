@@ -20,14 +20,17 @@ open MeasureTheory ProbabilityTheory
 theorem hoeffding_finite {β : Type*} [Fintype β] [Nonempty β] (g : β → ℝ) (c l : ℝ)
     (hmean : ∑ x, g x = 0) (hosc : ∀ x y, |g x - g y| ≤ c) :
     ∑ x, Real.exp (l * g x) ≤ Fintype.card β * Real.exp (l ^ 2 * c ^ 2 / 8) := by
-  letI : MeasurableSpace β := ⊤
-  haveI : MeasurableSingletonClass β := ⟨fun _ => trivial⟩
-  set p := PMF.uniformOfFintype β
-  set μ := p.toMeasure
+  let : MeasurableSpace β := ⊤
+  have : MeasurableSingletonClass β := ⟨fun _ => trivial⟩
+  set μ : Measure β := Measure.uniformOfFinset (Finset.univ : Finset β)
+  have : IsProbabilityMeasure μ := ⟨by
+    simp [μ, Measure.uniformOfFinset_apply, Finset.card_univ, ENNReal.div_self]⟩
   have hN : (0 : ℝ) < Fintype.card β := by exact_mod_cast Fintype.card_pos
   have hint (F : β → ℝ) : ∫ x, F x ∂μ = (∑ x, F x) / Fintype.card β := by
-    rw [PMF.integral_eq_sum]
-    simp [p, PMF.uniformOfFintype_apply, div_eq_inv_mul, ENNReal.toReal_inv, Finset.mul_sum]
+    rw [integral_fintype]
+    · simp [μ, measureReal_def, Measure.uniformOfFinset_apply_singleton, div_eq_inv_mul,
+        Finset.mul_sum, ENNReal.toReal_inv]
+    · exact .of_finite
   obtain ⟨x0, -, hx0⟩ := Finset.exists_min_image Finset.univ g Finset.univ_nonempty
   obtain ⟨x1, -, hx1⟩ := Finset.exists_max_image Finset.univ g Finset.univ_nonempty
   have hs := hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero (μ := μ) (X := g)

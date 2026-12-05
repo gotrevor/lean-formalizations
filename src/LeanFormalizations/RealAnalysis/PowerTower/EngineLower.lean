@@ -119,10 +119,10 @@ theorem two_cycle_collapse_of_lt {x β γ : ℝ} (hx0 : 0 < x) (hx1 : x < 1)
     intro t
     have hderiv : deriv g t = (x ^ (x ^ t) * Real.log x) * (x ^ t * Real.log x) :=
       (hasDeriv_g x hx0 t).deriv
-    rw [← NNReal.coe_le_coe, coe_nnnorm, hderiv, Real.norm_eq_abs, hK,
+    rw [← NNReal.coe_le_coe, coe_nnNorm, hderiv, Real.norm_eq_abs, hK,
         Real.coe_toNNReal _ hKnonneg]
     exact deriv_bound x hx0 hx1 t
-  have hLip : LipschitzWith K g := lipschitzWith_of_nnnorm_deriv_le hdiff hbound
+  have hLip : LipschitzWith K g := lipschitzWith_of_nnNorm_deriv_le hdiff hbound
   have hK1 : K < 1 := by
     rw [hK, ← Real.toNNReal_one]
     refine (Real.toNNReal_lt_toNNReal_iff (by norm_num)).mpr ?_
@@ -222,7 +222,7 @@ theorem two_cycle_collapse_boundary {β γ : ℝ}
       rw [hb] at h1'; rw [ha] at h2'; linarith
     obtain ⟨t₀, ht₀mem, ht₀ne⟩ : ∃ t₀ ∈ Set.Ioo a b, t₀ ≠ Real.exp (-1) := by
       obtain ⟨t₀, ht₀⟩ :=
-        ((Set.Ioo_infinite hab).diff (Set.finite_singleton (Real.exp (-1)))).nonempty
+        ((Set.Ioo_infinite hab).sdiff (Set.finite_singleton (Real.exp (-1)))).nonempty
       exact ⟨t₀, ht₀.1, ht₀.2⟩
     have hev : h =ᶠ[𝓝 t₀] (fun _ => 0) :=
       Filter.eventuallyEq_of_mem (Ioo_mem_nhds ht₀mem.1 ht₀mem.2) (fun s hs => hconst s hs)
@@ -509,7 +509,7 @@ theorem strict_two_cycle_exists (hx0 : 0 < x) (hlt : x < eNegE) :
     nlinarith [hlogy, mul_self_nonneg (Real.log y + 1)]
   -- a neighbourhood (radius ε) where g' > 1
   obtain ⟨ε, hε, hball⟩ :=
-    Metric.isOpen_iff.mp (isOpen_lt continuous_const hG'cont) y hG'y
+    Metric.isOpen_iff.mp (isOpen_lt (continuous_const (y := (1 : ℝ))) hG'cont) y hG'y
   -- shrink ε so the interval [y-δ', y+δ'] stays inside (x,1) ∩ ball y ε
   obtain ⟨δ', hδ'pos, hδ'ε, hδ'1y, hδ'yx⟩ :
       ∃ δ' : ℝ, 0 < δ' ∧ δ' < ε ∧ δ' < 1 - y ∧ δ' < y - x := by

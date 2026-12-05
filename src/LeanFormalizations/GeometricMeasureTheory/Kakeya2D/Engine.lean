@@ -297,7 +297,7 @@ theorem kakeya_subresolution_content_is_unsound :
       rw [hUk n hn]; simp [Metric.ediam]
   have hfin : D⁻¹ * ENNReal.ofReal cR ≤ 1 := hax.trans htsum
   have hle : ENNReal.ofReal cR ≤ D := by
-    have h2 := mul_le_mul_left' hfin D
+    have h2 := mul_le_mul_right hfin D
     rwa [← mul_assoc, ENNReal.mul_inv_cancel hDpos.ne' hDtop, one_mul, mul_one] at h2
   have hgt : D < ENNReal.ofReal cR := by
     conv_lhs => rw [← ENNReal.ofReal_toReal hDtop]

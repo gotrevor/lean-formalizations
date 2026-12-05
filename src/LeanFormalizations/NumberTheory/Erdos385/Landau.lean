@@ -111,8 +111,11 @@ theorem vk_small_height (t₁ : ℝ) :
     have ha : AnalyticAt ℂ riemannZeta s := hd.analyticAt (isOpen_compl_singleton.mem_nhds h1)
     have hsub : s - 1 ≠ 0 := sub_ne_zero.mpr h1
     apply ContinuousAt.continuousWithinAt
-    exact (ha.deriv.continuousAt.div ha.continuousAt h0).add
-      (continuousAt_const.div (continuousAt_id.sub continuousAt_const) hsub)
+    have hA : ContinuousAt (fun z => deriv riemannZeta z / riemannZeta z) s :=
+      ha.deriv.continuousAt.div ha.continuousAt h0
+    have hB : ContinuousAt (fun z : ℂ => 1 / (z - 1)) s := by
+      fun_prop (disch := exact hsub)
+    exact hA.add hB
   obtain ⟨M, hM⟩ := hKc.exists_bound_of_continuousOn hgc
   refine ⟨c₂, hc₂0, max (max M B) (2 + C₃), fun σ y hy hσ hs1 => ?_⟩
   refine ⟨hZ y (abs_le.mpr ⟨by linarith [neg_abs_le y, le_abs_self y], hy.trans' (le_abs_self y)⟩)

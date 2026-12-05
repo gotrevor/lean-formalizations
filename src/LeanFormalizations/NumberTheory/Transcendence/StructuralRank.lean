@@ -228,7 +228,7 @@ theorem exists_dual {t : ℕ} {e : Fin t → ℂ} (h : LinearIndependent ℚ e) 
   · have hne : (⟨e l, hmem l⟩ : hs.extend (Set.subset_univ _)) ≠ ⟨e k, hmem k⟩ := by
       simp only [ne_eq, Subtype.mk.injEq]
       exact fun hc => hkl (h.injective hc).symm
-    rw [if_neg hkl, if_neg hne]
+    rw [ite_eq_right hkl, ite_eq_right hne]
 
 
 /-- If `M` factors as `A * b` with `b` a *rational* matrix of inner dimension `p`, then every

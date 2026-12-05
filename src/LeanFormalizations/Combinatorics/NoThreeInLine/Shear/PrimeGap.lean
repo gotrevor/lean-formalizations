@@ -170,13 +170,13 @@ theorem log_lcm_Icc_eq_psi (N : ℕ) :
     refine (Finset.sum_subset (Finset.filter_subset _ _) ?_).symm
     intro x hx hxnf
     rw [Finset.mem_filter, not_and] at hxnf
-    rw [ArithmeticFunction.vonMangoldt_apply, if_neg (hxnf hx)]
+    rw [ArithmeticFunction.vonMangoldt_apply, ite_eq_right (hxnf hx)]
   have hNsum : ∑ n ∈ Finset.Ioc 0 N, Λ n
       = ∑ n ∈ (Finset.Ioc 0 N).filter (fun d => IsPrimePow d), Λ n := by
     refine (Finset.sum_subset (Finset.filter_subset _ _) ?_).symm
     intro x hx hxnf
     rw [Finset.mem_filter, not_and] at hxnf
-    rw [ArithmeticFunction.vonMangoldt_apply, if_neg (hxnf hx)]
+    rw [ArithmeticFunction.vonMangoldt_apply, ite_eq_right (hxnf hx)]
   rw [hLsum, hNsum, key]
 
 /-- **Chebyshev `ψ` lower bound.** `n·log 4 − log n < ψ(2n)` for `n ≥ 4` — a genuine lower bound on
@@ -548,9 +548,7 @@ theorem logFactorial_leading_identity {x : ℝ} (hx : 0 < x) :
 `(n/k)·log(n/k)` (what `logFactorial_leading_identity` cancels) in the analytic-half assembly. -/
 theorem mul_log_le_mul_log {m x : ℝ} (h1 : 1 ≤ m) (hmx : m ≤ x) :
     m * Real.log m ≤ x * Real.log x := by
-  have h := Real.log_mul_self_monotoneOn (Set.mem_setOf_eq ▸ h1)
-    (Set.mem_setOf_eq ▸ le_trans h1 hmx) hmx
-  simpa [mul_comm] using h
+  exact mul_le_mul hmx (Real.log_le_log (by linarith) hmx) (Real.log_nonneg h1) (by linarith)
 
 /-- **Per-term upper bound for the subtracted log-factorials** (continuous form). For `1 ≤ k ≤ n`,
 `log(⌊n/k⌋!) ≤ (n/k)·log(n/k) − ⌊n/k⌋ + log(2n)/2 + 1 − log2/2`: `log_factorial_le` at `m=⌊n/k⌋`,
