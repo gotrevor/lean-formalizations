@@ -188,9 +188,8 @@ theorem geometricPair_zero_small_escape (n y : ℕ) (hy : y + 2 ≤ n) :
     (by simpa [he] using hy)
   simpa [twoStepOutput_eq_diag, geometricPair] using h
 
-/-- The bounded-pair strengthening of the two-zero geometric echo. Proved as
-`geometricBoundedPairEscape` in `GeometricEscape.lean`. The arbitrary-state block crux
-remains open; this node only concerns the geometric prefix. -/
+/-- The bounded-pair strengthening of the two-zero geometric echo (stated here, not proved
+in this folder). This node only concerns the geometric prefix. -/
 def GeometricBoundedPairEscape : Prop :=
   ∀ n M x y : ℕ, 4 * (M + 1) ≤ n → x ≤ M → y ≤ M →
     2 ≤ diag (geometricPair n x y) (n + 2)

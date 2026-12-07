@@ -361,9 +361,7 @@ theorem ae_diag_escapes_of_not_tendsto_escapeProbability_zero
 /-- A quantitative finite-triangle target for the remaining heavy-tail case.
 Open as a consequence of T1's assumptions: at arbitrarily late
 deterministic times, the escape probability stays above a fixed positive number
-which may depend on the law. Finite computations through time 1024 distinguish the
-Pareto/dyadic samples from bounded controls, but dilute and gapped laws are noisy.
-No asymptotic estimate or uniform constant follows from those samples. -/
+which may depend on the law. -/
 def PersistentMarginalEscape {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     (X : ℕ → Ω → ℕ) : Prop :=
   ∃ ε : ℝ, 0 < ε ∧ ∃ᶠ n in atTop, ε ≤ μ.real (escapeEvent X n)
@@ -433,8 +431,7 @@ theorem tendsto_blockEscapeProbability_zero_of_ae_binary
 /-- The weaker finite-window target: a law-dependent positive probability of
 at least one escape in `[n,2*n]` at arbitrarily late deterministic scales.
 Open under T1's hypotheses. This permits marginal escape probabilities
-to tend to zero. Finite half-window computations motivate it but prove no
-asymptotic estimate; neither necessity nor equivalence to T1 is claimed. -/
+to tend to zero. Neither necessity nor equivalence to T1 is claimed. -/
 def PersistentBlockEscape {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     (X : ℕ → Ω → ℕ) : Prop :=
   ∃ ε : ℝ, 0 < ε ∧ ∃ᶠ n in atTop, ε ≤ μ.real (blockEscapeEvent X n)
