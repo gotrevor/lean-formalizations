@@ -312,5 +312,15 @@ import LeanFormalizations.NumberTheory.Erdos385.DensityEES
 import LeanFormalizations.NumberTheory.Erdos385.Hyperbola
 import LeanFormalizations.NumberTheory.Erdos385.PowerSaving
 import LeanFormalizations.NumberTheory.Erdos385.Remainder
+-- Bollobás–Erdős–Szemerédi triangles in tripartite graphs (disclosed sorries; see docs/notes/bes-triangles.md):
+import LeanFormalizations.Combinatorics.BesTriangles.Basic
+import LeanFormalizations.Combinatorics.BesTriangles.Conjectures
+import LeanFormalizations.Combinatorics.BesTriangles.AntiCluster
+import LeanFormalizations.Combinatorics.BesTriangles.Reduction
+import LeanFormalizations.Combinatorics.BesTriangles.Universal
+import LeanFormalizations.Combinatorics.BesTriangles.Circulation
+import LeanFormalizations.Combinatorics.BesTriangles.TwoClass
+import LeanFormalizations.Combinatorics.BesTriangles.ArcCodegree
+import LeanFormalizations.Combinatorics.BesTriangles.Maze
 -- Hilbert–Waring, existence form (headline is a disclosed sorry):
 import LeanFormalizations.NumberTheory.HilbertWaring.Statement
