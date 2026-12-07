@@ -312,3 +312,36 @@ import LeanFormalizations.NumberTheory.Erdos385.DensityEES
 import LeanFormalizations.NumberTheory.Erdos385.Hyperbola
 import LeanFormalizations.NumberTheory.Erdos385.PowerSaving
 import LeanFormalizations.NumberTheory.Erdos385.Remainder
+-- Bollobás–Erdős–Szemerédi triangles in tripartite graphs (disclosed sorries; see docs/notes/bes-triangles.md):
+import LeanFormalizations.Combinatorics.BesTriangles.Basic
+import LeanFormalizations.Combinatorics.BesTriangles.Conjectures
+import LeanFormalizations.Combinatorics.BesTriangles.AntiCluster
+import LeanFormalizations.Combinatorics.BesTriangles.Reduction
+import LeanFormalizations.Combinatorics.BesTriangles.Universal
+import LeanFormalizations.Combinatorics.BesTriangles.Circulation
+import LeanFormalizations.Combinatorics.BesTriangles.TwoClass
+import LeanFormalizations.Combinatorics.BesTriangles.ArcCodegree
+import LeanFormalizations.Combinatorics.BesTriangles.Maze
+-- Hilbert–Waring, existence form (headline is a disclosed sorry):
+import LeanFormalizations.NumberTheory.HilbertWaring.Statement
+-- Gijswijt's sequence and the curling number conjecture (disclosed sorries; see docs/notes/gijswijt.md):
+import LeanFormalizations.Combinatorics.Gijswijt.Curling
+import LeanFormalizations.Combinatorics.Gijswijt.Sequence
+import LeanFormalizations.Combinatorics.Gijswijt.FirstFive
+import LeanFormalizations.Combinatorics.Gijswijt.FirstSix
+import LeanFormalizations.Combinatorics.Gijswijt.CNC
+import LeanFormalizations.Combinatorics.Gijswijt.Siblings
+import LeanFormalizations.Combinatorics.Gijswijt.Descent
+import LeanFormalizations.Combinatorics.Gijswijt.Statistical
+import LeanFormalizations.Combinatorics.Gijswijt.Reduction
+import LeanFormalizations.Combinatorics.Gijswijt.Potential
+import LeanFormalizations.Combinatorics.Gijswijt.Chains
+import LeanFormalizations.Combinatorics.Gijswijt.Funnel
+import LeanFormalizations.Combinatorics.Gijswijt.Rotten
+import LeanFormalizations.Combinatorics.Gijswijt.CubeSeed
+import LeanFormalizations.Combinatorics.Gijswijt.BoundedCubes
+import LeanFormalizations.Combinatorics.Gijswijt.Support
+import LeanFormalizations.Combinatorics.Gijswijt.LiveRoot
+import LeanFormalizations.Combinatorics.Gijswijt.CubeBoundsReview
+import LeanFormalizations.Combinatorics.Gijswijt.SeamDescent
+import LeanFormalizations.Combinatorics.Gijswijt.Maze
