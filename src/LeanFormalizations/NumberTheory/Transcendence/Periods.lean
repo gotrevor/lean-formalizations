@@ -114,7 +114,7 @@ theorem fiveExponentials_of_sharp (h : SixExponentialsSharp) (hB : Baker1966) :
       (by intro i j; split; exacts [hγ, isAlgebraic_zero]) ?_
     · have h00 : x 0 * y 0 = 0 := by
         have := hconc 0 0
-        rw [if_neg (by simp)] at this
+        rw [ite_eq_right (by simp)] at this
         exact this
       rcases mul_eq_zero.1 h00 with h0 | h0
       · exact hx.ne_zero 0 h0
@@ -122,18 +122,18 @@ theorem fiveExponentials_of_sharp (h : SixExponentialsSharp) (hB : Baker1966) :
     · intro i j
       fin_cases j
       · show IsAlgebraic ℚ (Complex.exp (x i * y 0 - _))
-        rw [if_neg (by simp)]
+        rw [ite_eq_right (by simp)]
         simpa using h4 i 0
       · show IsAlgebraic ℚ (Complex.exp (x i * y 1 - _))
-        rw [if_neg (by simp)]
+        rw [ite_eq_right (by simp)]
         simpa using h4 i 1
       · show IsAlgebraic ℚ (Complex.exp (x i * y₃ - _))
         fin_cases i
-        · rw [if_neg (by simp)]
+        · rw [ite_eq_right (by simp)]
           show IsAlgebraic ℚ (Complex.exp (x 0 * y₃ - 0))
           rw [sub_zero, hcol1]
           exact h5
-        · rw [if_pos (by simp)]
+        · rw [ite_eq_left (by simp)]
           show IsAlgebraic ℚ (Complex.exp (x 1 * y₃ - γ))
           rw [hcol2, Complex.exp_zero]
           exact isAlgebraic_one

@@ -60,7 +60,7 @@ theorem repr_toONote (b : ℕ) (hb : 2 ≤ b) : ∀ n, (toONote b n).repr = toOr
       have hbe_le : b ^ Nat.log b n ≤ n := Nat.pow_log_le_self b hn
       have hr_lt_n : n % b ^ Nat.log b n < n := lt_of_lt_of_le (Nat.mod_lt _ hbe_pos) hbe_le
       have hc_pos : 0 < n / b ^ Nat.log b n := Nat.div_pos hbe_le hbe_pos
-      rw [toONote, dif_neg hn, toOrdinal_pos b n hn, ONote.repr, ih _ hlog, ih _ hr_lt_n]
+      rw [toONote, dite_eq_right hn, toOrdinal_pos b n hn, ONote.repr, ih _ hlog, ih _ hr_lt_n]
       congr 2
       exact_mod_cast PNat.toPNat'_coe hc_pos
 
@@ -91,7 +91,7 @@ theorem toONote_NF (b : ℕ) (hb : 2 ≤ b) : ∀ n, (toONote b n).NF := by
           refine ((toOrdinal_mono_and_bound b hb (n % b ^ Nat.log b n)).2 hr0).trans_le
             (opow_le_opow_right omega0_pos ?_)
           rw [← Order.succ_eq_add_one]; exact Order.succ_le_of_lt hmono
-      rw [toONote, dif_neg hn]
+      rw [toONote, dite_eq_right hn]
       refine NF.oadd (ih _ hlog) _ (NF.below_of_lt' ?_ (ih _ hr_lt_n))
       rw [repr_toONote b hb, repr_toONote b hb]; exact hbound
 
@@ -125,7 +125,7 @@ nonzero argument produces an `oadd`, which is positive). -/
 theorem toONote_eq_zero_iff (b n : ℕ) : toONote b n = 0 ↔ n = 0 := by
   refine ⟨fun h => ?_, fun h => by rw [h, toONote_zero]⟩
   by_contra hn
-  rw [toONote, dif_neg hn] at h
+  rw [toONote, dite_eq_right hn] at h
   exact absurd h (oadd_pos _ _ _).ne'
 
 /-- `seqONote m k = 0 ↔ goodsteinSeq m k = 0`: the notation hits `0` exactly at termination.
@@ -171,8 +171,8 @@ with the same `repr` (the bump invariance `toOrdinal_bump` at the ordinal level)
 equal by `repr_inj`. This is the notation-level companion of `Engine.toOrdinal_bump`. -/
 theorem toONote_bump (b : ℕ) (hb : 2 ≤ b) (n : ℕ) :
     toONote (b + 1) (bump b n) = toONote b n := by
-  haveI := toONote_NF (b + 1) (by omega) (bump b n)
-  haveI := toONote_NF b hb n
+  have := toONote_NF (b + 1) (by omega) (bump b n)
+  have := toONote_NF b hb n
   rw [← repr_inj, repr_toONote (b + 1) (by omega), repr_toONote b hb, toOrdinal_bump b hb]
 
 /-- **Constructor form of `toONote`.** When `1 ≤ c < b` and `s < b^e`, the base-`b` notation
@@ -194,7 +194,7 @@ theorem toONote_oadd (b : ℕ) (hb : 2 ≤ b) {c e s : ℕ} (hc : 1 ≤ c) (hcb 
     rw [Nat.add_comm, Nat.add_mul_div_right _ _ hbe_pos, Nat.div_eq_of_lt hs, Nat.zero_add]
   have hmod : (c * b ^ e + s) % b ^ e = s := by
     rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hs]
-  rw [toONote, dif_neg hn0, hlog, hdiv, hmod]
+  rw [toONote, dite_eq_right hn0, hlog, hdiv, hmod]
   congr 1
   exact PNat.coe_injective (by simpa using PNat.toPNat'_coe hc)
 
@@ -223,10 +223,10 @@ theorem hstep_oadd_zero_zero (b : ℕ) (hb : 2 ≤ b) (c : ℕ) (hc1 : 1 ≤ c) 
     hstep (oadd 0 ⟨c, hc1⟩ 0) b = toONote (b + 1) (c - 1) := by
   have hnp : PNat.natPred ⟨c, hc1⟩ = c - 1 := PNat.natPred_eq_pred hc1
   rcases eq_or_ne c 1 with rfl | hc2
-  · rw [hstep_succ _ (by rw [fundamentalSequence_oadd_zero_zero, hnp]; rfl)]; simp
+  · rw [hstep_succ _ (by erw [fundamentalSequence_oadd_zero_zero, hnp]; rfl)]; simp
   · have hfs : fundamentalSequence (oadd 0 ⟨c, hc1⟩ 0)
         = Sum.inl (some (oadd 0 (c - 2).succPNat 0)) := by
-      rw [fundamentalSequence_oadd_zero_zero, hnp, show c - 1 = (c - 2) + 1 from by omega]
+      erw [fundamentalSequence_oadd_zero_zero, hnp, show c - 1 = (c - 2) + 1 from by omega]
     rw [hstep_succ _ hfs, toONote_single (b + 1) (by omega) (show 1 ≤ c - 1 by omega) (by omega)]
     show oadd 0 (c - 2).succPNat 0 = oadd 0 ⟨c - 1, by omega⟩ 0
     congr 1
@@ -245,11 +245,11 @@ theorem fundSeq_oadd_coeff (E : ONote) (hE : E ≠ 0) (k : ℕ) :
   rcases e : fundamentalSequence E with (_ | E') | f
   · exact absurd ((fundamentalSequenceProp_inl_none E).1 (e ▸ fundamentalSequence_has_prop E)) hE
   · refine ⟨fun i => oadd E' i.succPNat 0, ?_, ?_⟩ <;>
-      · rw [fundamentalSequence]
+      · erw [fundamentalSequence]
         simp only [show fundamentalSequence (0 : ONote) = Sum.inl none from rfl, e]
         rfl
   · refine ⟨fun i => oadd (f i) 1 0, ?_, ?_⟩ <;>
-      · rw [fundamentalSequence]
+      · erw [fundamentalSequence]
         simp only [show fundamentalSequence (0 : ONote) = Sum.inl none from rfl, e]
         rfl
 
@@ -299,7 +299,7 @@ theorem evalNat_toONote (b : ℕ) (hb : 2 ≤ b) : ∀ L, evalNat b (toONote b L
       have hr_lt : L % b ^ Nat.log b L < L :=
         lt_of_lt_of_le (Nat.mod_lt _ hbe_pos) hbe_le
       have hc_pos : 0 < L / b ^ Nat.log b L := Nat.div_pos hbe_le hbe_pos
-      rw [toONote, dif_neg hL, evalNat_oadd, ih _ hlog, ih _ hr_lt, bump_pos b L hL]
+      rw [toONote, dite_eq_right hL, evalNat_oadd, ih _ hlog, ih _ hr_lt, bump_pos b L hL]
       congr 2
       exact_mod_cast PNat.toPNat'_coe hc_pos
 
@@ -429,7 +429,7 @@ theorem hstep_finite_pred (c : ℕ) (hc : 2 ≤ c) (n : ℕ) :
   obtain ⟨e, rfl⟩ : ∃ e, c = e + 2 := ⟨c - 2, by omega⟩
   have hfs : fundamentalSequence (oadd 0 ⟨e + 2, by omega⟩ 0)
       = Sum.inl (some (oadd 0 ⟨e + 1, by omega⟩ 0)) := by
-    rw [fundamentalSequence_oadd_zero_zero]; rfl
+    erw [fundamentalSequence_oadd_zero_zero]; rfl
   rw [hstep_succ _ hfs]
   rfl
 
@@ -464,7 +464,7 @@ theorem hstep_oadd_one_of_limit {E : ONote} {f : ℕ → ONote}
 theorem fundSeq_finite_succ (c : ℕ) (hc : 2 ≤ c) :
     fundamentalSequence (oadd 0 ⟨c, by omega⟩ 0) = Sum.inl (some (oadd 0 ⟨c - 1, by omega⟩ 0)) := by
   obtain ⟨e, rfl⟩ : ∃ e, c = e + 2 := ⟨c - 2, by omega⟩
-  rw [fundamentalSequence_oadd_zero_zero]; rfl
+  erw [fundamentalSequence_oadd_zero_zero]; rfl
 
 /-- **Lemma B, finite base case (PROVED).** For `0 ≤ d ≤ b`, one Hardy step on
 `ω^(d+1) = oadd (finite (d+1)) 1 0` at argument `b` is the all-digits-`b` notation
@@ -589,8 +589,8 @@ theorem canon_repr (b : ℕ) (hb : 2 ≤ b) :
 /-- A `Canon` NF notation round-trips through `evalNat`: `toONote (b+1) (evalNat b E) = E`. -/
 theorem canon_round_trip (b : ℕ) (hb : 2 ≤ b) (E : ONote) (hcanon : Canon b E) (hNF : E.NF) :
     toONote (b + 1) (evalNat b E) = E := by
-  haveI : (toONote (b + 1) (evalNat b E)).NF := toONote_NF (b + 1) (by omega) (evalNat b E)
-  haveI : E.NF := hNF
+  have : (toONote (b + 1) (evalNat b E)).NF := toONote_NF (b + 1) (by omega) (evalNat b E)
+  have : E.NF := hNF
   rw [← repr_inj, repr_toONote (b + 1) (by omega), canon_repr b hb E hcanon hNF]
 
 /-- `Good b o`: `o` is `Canon` except for at most one coefficient `= b+1`, parked at the active
@@ -634,7 +634,7 @@ theorem Canon_toONote (b : ℕ) (hb : 2 ≤ b) : ∀ L, Canon b (toONote b L) :=
         apply Nat.div_lt_of_lt_mul
         have h := Nat.lt_pow_succ_log_self (show 1 < b by omega) L
         rwa [pow_succ] at h
-      rw [toONote, dif_neg hL]
+      rw [toONote, dite_eq_right hL]
       refine (Canon_oadd b _ _ _).2 ⟨?_, ih _ hlog, ih _ hr_lt⟩
       rw [PNat.toPNat'_coe (Nat.div_pos hbe_le hbe_pos)]
       omega

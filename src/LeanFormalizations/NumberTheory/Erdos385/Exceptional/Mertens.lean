@@ -143,7 +143,7 @@ theorem exists_prod_high_ge {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) :
   have hprod : Real.exp (-2 * ∑ p ∈ hiPs y z, (p : ℝ)⁻¹) ≤
       ∏ p ∈ hiPs y z, (1 - 1 / (p : ℝ)) := by
     rw [mul_sum, Real.exp_sum]
-    apply prod_le_prod (fun _ _ => (Real.exp_pos _).le)
+    apply prod_le_prod₀ (fun _ _ => (Real.exp_pos _).le)
     intro p hp
     have hp2 : (2 : ℝ) ≤ p := by
       exact_mod_cast (mem_filter.1 (mem_filter.1 hp).1).2.two_le

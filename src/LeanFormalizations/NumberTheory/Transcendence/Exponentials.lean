@@ -115,14 +115,14 @@ theorem false_of_exp_algebraic_of_quad (hS : SchanuelConjecture) {a b c d : ℂ}
   have ha0 : a ≠ 0 := by simpa using hab.ne_zero 0
   -- `a, b` are algebraically independent (Schanuel on the linearly independent pair)
   have hABind : AlgebraicIndependent ℚ ![a, b] :=
-    algebraicIndependent_of_exp_isAlgebraic hS _ hab (by intro i; fin_cases i <;> assumption)
+    algebraicIndependent_of_exp_isAlgebraic hS _ hab (by intro i; fin_cases i; exacts [hea, heb])
   by_cases h3 : LinearIndependent ℚ ![a, b, c]
   · have hABCind : AlgebraicIndependent ℚ ![a, b, c] :=
-      algebraicIndependent_of_exp_isAlgebraic hS _ h3 (by intro i; fin_cases i <;> assumption)
+      algebraicIndependent_of_exp_isAlgebraic hS _ h3 (by intro i; fin_cases i; exacts [hea, heb, hec])
     by_cases h4 : LinearIndependent ℚ ![a, b, c, d]
     · -- all four independent: but `d = bc/a` lies in `ℚ(a,b,c)`
       have hABCDind : AlgebraicIndependent ℚ ![a, b, c, d] :=
-        algebraicIndependent_of_exp_isAlgebraic hS _ h4 (by intro i; fin_cases i <;> assumption)
+        algebraicIndependent_of_exp_isAlgebraic hS _ h4 (by intro i; fin_cases i; exacts [hea, heb, hec, hed])
       refine false_of_algebraicIndependent_mem hABCDind (w := ![a, b, c, c]) ?_ ?_
       · intro h
         have : (2 : Fin 4) = 3 := h rfl
@@ -187,7 +187,7 @@ theorem false_of_exp_algebraic_of_quad (hS : SchanuelConjecture) {a b c d : ℂ}
       simpa using this.2
     by_cases h3' : LinearIndependent ℚ ![a, b, d]
     · have hABDind : AlgebraicIndependent ℚ ![a, b, d] :=
-        algebraicIndependent_of_exp_isAlgebraic hS _ h3' (by intro i; fin_cases i <;> assumption)
+        algebraicIndependent_of_exp_isAlgebraic hS _ h3' (by intro i; fin_cases i; exacts [hea, heb, hed])
       refine false_of_algebraicIndependent_mem hABDind (w := ![a, b, b]) ?_ ?_
       · intro h
         have : (1 : Fin 3) = 2 := h rfl

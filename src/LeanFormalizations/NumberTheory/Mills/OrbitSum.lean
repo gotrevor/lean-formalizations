@@ -82,18 +82,18 @@ theorem mapMatrix_pow_card_pow_dim (A : Matrix (Fin d) (Fin d) ℤ) {c : ℕ} (h
     (hirr : Irreducible (A.charpoly.map (Int.castRingHom (ZMod c)))) :
     ((Int.castRingHom (ZMod c)).mapMatrix A) ^ (c ^ d) =
       (Int.castRingHom (ZMod c)).mapMatrix A := by
-  haveI : Fact c.Prime := ⟨hc⟩
-  haveI : Fact (Irreducible (A.charpoly.map (Int.castRingHom (ZMod c)))) := ⟨hirr⟩
+  have : Fact c.Prime := ⟨hc⟩
+  have : Fact (Irreducible (A.charpoly.map (Int.castRingHom (ZMod c)))) := ⟨hirr⟩
   set f := A.charpoly.map (Int.castRingHom (ZMod c)) with hf
   set Abar := (Int.castRingHom (ZMod c)).mapMatrix A with hAbar
   have hchar : Abar.charpoly = f := by
     rw [hAbar, hf, RingHom.mapMatrix_apply, Matrix.charpoly_map]
   have hCH : Polynomial.aeval Abar f = 0 := by
     rw [← hchar]; exact Matrix.aeval_self_charpoly Abar
-  haveI : Module.Finite (ZMod c) (AdjoinRoot f) :=
+  have : Module.Finite (ZMod c) (AdjoinRoot f) :=
     Module.Finite.of_basis (AdjoinRoot.powerBasis' (charpolyBar_monic A c)).basis
-  haveI : Finite (AdjoinRoot f) := Module.finite_of_finite (ZMod c)
-  haveI : Fintype (AdjoinRoot f) := Fintype.ofFinite _
+  have : Finite (AdjoinRoot f) := Module.finite_of_finite (ZMod c)
+  have : Fintype (AdjoinRoot f) := Fintype.ofFinite _
   have hcard : Fintype.card (AdjoinRoot f) = c ^ d := adjoinRoot_card A c
   have hroot : (AdjoinRoot.root f) ^ (c ^ d) = AdjoinRoot.root f := by
     rw [← hcard]; exact FiniteField.pow_card _
@@ -156,7 +156,7 @@ theorem eq_zero_of_aeval_mapMatrix_eq_zero (B : Matrix (Fin d) (Fin d) ℤ) {c :
     (hirr : Irreducible (B.charpoly.map (Int.castRingHom (ZMod c))))
     {r : (ZMod c)[X]} (hdeg : r.natDegree < d)
     (hr : Polynomial.aeval ((Int.castRingHom (ZMod c)).mapMatrix B) r = 0) : r = 0 := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   by_contra hne
   set Bbar := (Int.castRingHom (ZMod c)).mapMatrix B with hBbar
   set f := B.charpoly.map (Int.castRingHom (ZMod c)) with hf
@@ -170,7 +170,7 @@ theorem eq_zero_of_aeval_mapMatrix_eq_zero (B : Matrix (Fin d) (Fin d) ℤ) {c :
   have hcop : IsCoprime f r := (dvd_or_isCoprime f r hirr).resolve_left hnotdvd
   obtain ⟨u, v, huv⟩ := hcop
   have key := congrArg (Polynomial.aeval Bbar) huv
-  haveI : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
   simp only [map_add, map_mul, hfB, hr, mul_zero, add_zero, map_one, zero_add] at key
   exact zero_ne_one key
 
@@ -180,7 +180,7 @@ theorem coeff_dvd_of_aeval_dvd (B : Matrix (Fin d) (Fin d) ℤ) {c : ℕ} (hc : 
     (hirr : Irreducible (B.charpoly.map (Int.castRingHom (ZMod c)))) :
     ∀ (m : ℕ) (r : Polynomial ℤ), r.natDegree < d →
       (∀ i j, (c : ℤ) ^ m ∣ (Polynomial.aeval B r) i j) → ∀ i, (c : ℤ) ^ m ∣ r.coeff i := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   intro m
   induction m with
   | zero => intro r _ _ i; simp
@@ -207,7 +207,7 @@ theorem coeff_dvd_of_aeval_dvd (B : Matrix (Fin d) (Fin d) ℤ) {c : ℕ} (hc : 
         refine eq_zero_of_aeval_mapMatrix_eq_zero B hc hirr ?_ hmap
         exact lt_of_le_of_lt (Polynomial.natDegree_map_le) hdeg
       intro i
-      have := congrArg (fun p => Polynomial.coeff p i) hz
+      have := congrArg (fun p => p.coeff i) hz
       simp only [Polynomial.coeff_map, Polynomial.coeff_zero, eq_intCast] at this
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 this
     obtain ⟨r₁, hr₁⟩ := (Polynomial.C_dvd_iff_dvd_coeff (c : ℤ) r).2 h1
@@ -277,7 +277,7 @@ theorem charpoly_comp_dvd (A : Matrix (Fin d) (Fin d) ℤ) {c : ℕ} (hc : c.Pri
     ((A ^ (c ^ n)).charpoly.map (Int.castRingHom (ZMod (c ^ (n + 1))))) ∣
       (((A ^ (c ^ n)).charpoly.comp (Polynomial.X ^ (c ^ k))).map
         (Int.castRingHom (ZMod (c ^ (n + 1))))) := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   have hd : 0 < d := pos_of_irreducible hirr
   set B := A ^ (c ^ n) with hB
   have hirrB : Irreducible (B.charpoly.map (Int.castRingHom (ZMod c))) := by
@@ -388,15 +388,15 @@ theorem adjoinRoot_card_of_monic {c : ℕ} [Fact c.Prime] {f : (ZMod c)[X]} (hm 
 theorem root_pow_frobenius_injOn {c : ℕ} [Fact c.Prime] {f : (ZMod c)[X]} (hm : f.Monic)
     (hirr : Irreducible f) {i j : ℕ} (hi : i < f.natDegree) (hj : j < f.natDegree) (hij : i ≠ j) :
     (AdjoinRoot.root f) ^ (c ^ i) ≠ (AdjoinRoot.root f) ^ (c ^ j) := by
-  haveI : Fact (Irreducible f) := ⟨hirr⟩
+  have : Fact (Irreducible f) := ⟨hirr⟩
   set K := AdjoinRoot f with hK
   set y : K := AdjoinRoot.root f with hy
-  haveI : Module.Finite (ZMod c) K := Module.Finite.of_basis (AdjoinRoot.powerBasis' hm).basis
-  haveI : Finite K := Module.finite_of_finite (ZMod c)
-  haveI : Fintype K := Fintype.ofFinite _
+  have : Module.Finite (ZMod c) K := Module.Finite.of_basis (AdjoinRoot.powerBasis' hm).basis
+  have : Finite K := Module.finite_of_finite (ZMod c)
+  have : Fintype K := Fintype.ofFinite _
   have hcard : Fintype.card K = c ^ f.natDegree := adjoinRoot_card_of_monic hm
-  haveI : CharP K c := charP_of_injective_algebraMap (algebraMap (ZMod c) K).injective c
-  haveI : ExpChar K c := ExpChar.prime Fact.out
+  have : CharP K c := charP_of_injective_algebraMap (algebraMap (ZMod c) K).injective c
+  have : ExpChar K c := ExpChar.prime Fact.out
   -- the crux: `y ^ (c ^ m) = y` with `1 ≤ m < deg f` is impossible
   have crux : ∀ m : ℕ, 0 < m → m < f.natDegree → y ^ (c ^ m) ≠ y := by
     intro m hm0 hmd hfix
@@ -426,7 +426,7 @@ theorem root_pow_frobenius_injOn {c : ℕ} [Fact c.Prime] {f : (ZMod c)[X]} (hm 
         rw [Polynomial.natDegree_X_pow, Polynomial.natDegree_X]; omega
       rw [hP, Polynomial.natDegree_sub_eq_left_of_natDegree_lt hXd, Polynomial.natDegree_X_pow]
     have hPne : P ≠ 0 := fun h => by
-      have := congrArg (fun q => Polynomial.coeff q (c ^ m)) h
+      have := congrArg (fun q => q.coeff (c ^ m)) h
       simp [hP, Polynomial.coeff_X, show (1 : ℕ) ≠ c ^ m by omega] at this
     have hsub : (Finset.univ : Finset K) ⊆ P.roots.toFinset := by
       intro z _
@@ -502,10 +502,10 @@ theorem orbit_sum_poly (A : Matrix (Fin d) (Fin d) ℤ) {c : ℕ} (hc : c.Prime)
     ((A ^ (c ^ n)).charpoly.map (Int.castRingHom (ZMod (c ^ (n + 1))))) ∣
       ((∑ k ∈ Finset.range d, (Polynomial.X : (ZMod (c ^ (n + 1)))[X]) ^ (c ^ k))
         - Polynomial.C (((A ^ (c ^ n)).trace : ℤ) : ZMod (c ^ (n + 1)))) := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   have hd : 0 < d := pos_of_irreducible hirr
-  haveI : NeZero (c ^ (n + 1)) := ⟨pow_ne_zero _ hc.ne_zero⟩
-  haveI : Nontrivial (ZMod (c ^ (n + 1))) := by
+  have : NeZero (c ^ (n + 1)) := ⟨pow_ne_zero _ hc.ne_zero⟩
+  have : Nontrivial (ZMod (c ^ (n + 1))) := by
     have : 1 < c ^ (n + 1) := Nat.one_lt_pow (by omega) hc.one_lt
     exact ZMod.nontrivial_iff.2 (by omega)
   set B := A ^ (c ^ n) with hB
@@ -526,7 +526,7 @@ theorem orbit_sum_poly (A : Matrix (Fin d) (Fin d) ℤ) {c : ℕ} (hc : c.Prime)
   have hirrgh : Irreducible gh := by rw [hghA]; exact hirr
   have hghm : gh.Monic := hgbm.map _
   have hghdeg : gh.natDegree = d := by rw [hghA, charpolyBar_natDegree]
-  haveI : Fact (Irreducible gh) := ⟨hirrgh⟩
+  have : Fact (Irreducible gh) := ⟨hirrgh⟩
   set T := AdjoinRoot gb with hT
   set K := AdjoinRoot gh with hK
   set x : T := AdjoinRoot.root gb with hx
@@ -548,7 +548,7 @@ theorem orbit_sum_poly (A : Matrix (Fin d) (Fin d) ℤ) {c : ℕ} (hc : c.Prime)
     obtain ⟨q, rfl⟩ := AdjoinRoot.mk_surjective z
     obtain ⟨p, hp⟩ := Polynomial.map_surjective ρ hρsurj q
     exact ⟨AdjoinRoot.mk gb p, by rw [hπmk, hp]⟩
-  haveI : Nontrivial T := π.domain_nontrivial
+  have : Nontrivial T := π.domain_nontrivial
   have hcnil : ((c : T)) ^ (n + 1) = 0 := by
     have h0 : ((c : ZMod (c ^ (n + 1)))) ^ (n + 1) = 0 := by
       rw [← Nat.cast_pow, ZMod.natCast_self]
@@ -567,7 +567,7 @@ theorem orbit_sum_poly (A : Matrix (Fin d) (Fin d) ℤ) {c : ℕ} (hc : c.Prime)
     have hcoeff : ∀ i, (c : ZMod (c ^ (n + 1))) ∣ (p - gb * q).coeff i := by
       intro i
       refine dvd_of_castHom_eq_zero hcd ?_
-      have hcc := congrArg (fun r => Polynomial.coeff r i) hzero
+      have hcc := congrArg (fun r => r.coeff i) hzero
       simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at hcc
       exact hcc
     obtain ⟨s, hs⟩ := (Polynomial.C_dvd_iff_dvd_coeff (c : ZMod (c ^ (n + 1))) _).2 hcoeff
@@ -673,8 +673,8 @@ theorem orbit_sum_congr {d : ℕ} (A : Matrix (Fin d) (Fin d) ℤ) {c : ℕ} (hc
     (hirr : Irreducible (A.charpoly.map (Int.castRingHom (ZMod c)))) (n : ℕ) (i j : Fin d) :
     (c : ℤ) ^ (n + 1) ∣
       (∑ k ∈ Finset.range d, A ^ (c ^ (n + k))) i j - (A ^ (c ^ n)).trace * (1 : Matrix (Fin d) (Fin d) ℤ) i j := by
-  haveI : Fact c.Prime := ⟨hc⟩
-  haveI : NeZero (c ^ (n + 1)) := ⟨pow_ne_zero _ hc.ne_zero⟩
+  have : Fact c.Prime := ⟨hc⟩
+  have : NeZero (c ^ (n + 1)) := ⟨pow_ne_zero _ hc.ne_zero⟩
   obtain ⟨h, hh⟩ := orbit_sum_poly A hc hirr n
   set ψ : Matrix (Fin d) (Fin d) ℤ →+* Matrix (Fin d) (Fin d) (ZMod (c ^ (n + 1))) :=
     (Int.castRingHom (ZMod (c ^ (n + 1)))).mapMatrix with hψ

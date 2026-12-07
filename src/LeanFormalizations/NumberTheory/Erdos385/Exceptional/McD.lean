@@ -55,7 +55,7 @@ theorem mcd_count (h3 : McDiarmidFinite) {ι : Type} [Fintype ι] [DecidableEq �
         ((T.filter fun a => ∀ i, (x i : ℕ) ≠ a % m i).card : ℝ) ≤
           T.card * ∏ i, (1 - 1 / (m i : ℝ)) - t).card : ℝ) ≤
       (∏ i, (m i : ℝ)) * Real.exp (-2 * t ^ 2 / ∑ i, (2 * ((y : ℝ) / m i + 1)) ^ 2) := by
-  haveI : ∀ i, Nonempty (Fin (m i)) := fun i => ⟨⟨0, by have := hm i; omega⟩⟩
+  have : ∀ i, Nonempty (Fin (m i)) := fun i => ⟨⟨0, by have := hm i; omega⟩⟩
   set f : (∀ i, Fin (m i)) → ℝ := fun x => ((T.filter fun a => ∀ i, (x i : ℕ) ≠ a % m i).card : ℝ)
     with hf
   -- one direction of the bounded difference

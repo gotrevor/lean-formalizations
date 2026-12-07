@@ -62,7 +62,7 @@ lemma setIntegral_le_interval {f : ℝ → ℝ} (hf : Continuous f) (hf0 : ∀ t
     ∫ t in M, f t ≤ ∫ t in (-U)..U, f t := by
   rw [intervalIntegral.integral_of_le (by linarith), ← integral_Icc_eq_integral_Ioc]
   exact setIntegral_mono_set (hf.continuousOn.integrableOn_compact isCompact_Icc)
-    (Eventually.of_forall fun t => hf0 t) hMU.eventuallyLE
+    (Eventually.of_forall fun t => hf0 t) (Eventually.of_forall hMU)
 
 /-- Masked bound: on `M ⊆ [−U, U]` where `|P| ≤ ε`, `∫_M |A|² ≤ ε² ∫_{−U}^{U} |Q|²`. -/
 lemma masked_le (hδ : 0 < δ) (hδ' : δ < 1 / 4) (hZ : 1 < Z) (hg : Admissible δ g)

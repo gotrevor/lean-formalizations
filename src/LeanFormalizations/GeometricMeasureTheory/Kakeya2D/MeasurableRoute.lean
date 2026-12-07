@@ -117,7 +117,7 @@ theorem exists_continuum_dominant_scale {a : ℝ → Plane} (ha : Measurable a)
       = {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1 ∧ a θ + t • dir θ ∈ ⋃ n ∈ (g ⁻¹' {j} : Set ℕ), C n} := by
     intro j θ
     ext t
-    simp only [hT, Set.mem_iUnion, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff,
+    simp only [hT, Set.mem_iUnion, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff,
       exists_prop]
     constructor
     · rintro ⟨n, hn, ht, hmem⟩; exact ⟨ht, n, hn, hmem⟩
@@ -138,7 +138,7 @@ theorem exists_continuum_dominant_scale {a : ℝ → Plane} (ha : Measurable a)
   have hTunion : ∀ θ, (⋃ n, T n θ)
       = {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1 ∧ a θ + t • dir θ ∈ ⋃ n, C n} := by
     intro θ; ext t
-    simp only [hT, Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [hT, Set.mem_iUnion, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨n, ht, hmem⟩; exact ⟨ht, n, hmem⟩
     · rintro ⟨ht, n, hmem⟩; exact ⟨n, ht, hmem⟩
@@ -179,7 +179,7 @@ from `exists_continuum_dominant_scale`) it produces, at base angle `α`, exactly
 covered-length numerator the discrete base-angle Córdoba count (`caseA_content`) consumes — at the
 dominant scale's *own* resolution `2⁻ʲ*`, so with no resolution cap and no Case B.
 
-Proof: `lintegral_finset_sum` + the translation `map_add_right_eq_self` (Lebesgue measure is
+Proof: `lintegral_finsetSum` + the translation `map_add_right_eq_self` (Lebesgue measure is
 translation-invariant) + the dyadic tiling of `[0,1)` (`lintegral_biUnion_finset`) give
 `∫_{[0,2⁻ʲ)} (∑_i f(·+i·2⁻ʲ)) = ∫_{[0,1]} f`; then if no offset reached the average the integrand
 would be `< 2ʲ·∫f` everywhere, forcing (via `ae_eq_of_ae_le_of_lintegral_le`) equality a.e. with the
@@ -255,7 +255,7 @@ theorem exists_shift_ge_integral (j : ℕ) {f : ℝ → ℝ≥0∞} (hf : Measur
   -- assemble: ∫_{Ico 0 w} g = I
   have hsum : ∫⁻ α in Set.Ico (0 : ℝ) w, g α = I := by
     simp only [hg]
-    rw [lintegral_finset_sum (Finset.range N) (f := fun i α => f (α + (i : ℝ) * w))
+    rw [lintegral_finsetSum (Finset.range N) (f := fun i α => f (α + (i : ℝ) * w))
       (fun i _ => hf.comp (measurable_id.add_const _))]
     rw [hIco, htile, lintegral_biUnion_finset hdisj (fun i _ => measurableSet_Ico)]
     exact Finset.sum_congr rfl (fun i _ => (htrans i).symm)
@@ -286,7 +286,7 @@ theorem exists_shift_ge_integral (j : ℕ) {f : ℝ → ℝ≥0∞} (hf : Measur
   have hcell : {α | ¬ (α ∈ Set.Ico (0 : ℝ) w → g α = ((N : ℕ) : ℝ≥0∞) * I)}
       = Set.Ico (0 : ℝ) w := by
     ext α
-    simp only [Set.mem_setOf_eq, Classical.not_imp]
+    simp only [Set.mem_ofPred_eq, Classical.not_imp]
     constructor
     · rintro ⟨h, _⟩; exact h
     · intro hα; exact ⟨hα, (hlt α hα).ne⟩
@@ -354,7 +354,7 @@ theorem exists_continuum_caseA_numerator {a : ℝ → Plane} (ha : Measurable a)
             ∈ ⋃ n ∈ (g ⁻¹' {j} : Set ℕ), C n} := by
     calc ((2 ^ j : ℕ) : ℝ≥0∞) * scaleWeight j
         ≤ ((2 ^ j : ℕ) : ℝ≥0∞) * ∫⁻ θ in Set.Icc (0 : ℝ) 1, volume {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1
-            ∧ a θ + t • dir θ ∈ ⋃ n ∈ (g ⁻¹' {j} : Set ℕ), C n} := mul_le_mul_left' hj _
+            ∧ a θ + t • dir θ ∈ ⋃ n ∈ (g ⁻¹' {j} : Set ℕ), C n} := mul_le_mul_right hj _
       _ ≤ ∑ i ∈ Finset.range (2 ^ j), volume {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1
             ∧ a (α + (i : ℝ) * (1 / 2 : ℝ) ^ j) + t • dir (α + (i : ℝ) * (1 / 2 : ℝ) ^ j)
               ∈ ⋃ n ∈ (g ⁻¹' {j} : Set ℕ), C n} := hshiftI
@@ -373,7 +373,7 @@ theorem exists_continuum_caseA_numerator {a : ℝ → Plane} (ha : Measurable a)
     _ ≤ ENNReal.ofReal (2 * (1 / 2 : ℝ) ^ j)
           * ∑ i ∈ Finset.range (2 ^ j), volume {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1
               ∧ a (α + (i : ℝ) * (1 / 2 : ℝ) ^ j) + t • dir (α + (i : ℝ) * (1 / 2 : ℝ) ^ j)
-                ∈ ⋃ n ∈ (g ⁻¹' {j} : Set ℕ), C n} := mul_le_mul_left' hshift _
+                ∈ ⋃ n ∈ (g ⁻¹' {j} : Set ℕ), C n} := mul_le_mul_right hshift _
     _ = ∑ i ∈ Finset.range (2 ^ j), ENNReal.ofReal (2 * (1 / 2 : ℝ) ^ j)
           * volume {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1
               ∧ a (α + (i : ℝ) * (1 / 2 : ℝ) ^ j) + t • dir (α + (i : ℝ) * (1 / 2 : ℝ) ^ j)
@@ -406,7 +406,7 @@ theorem volume_coveredFiber_biUnion_subsingleton_zero {a w : Plane} (hw : w ≠ 
   have hsplit : {t : ℝ | t ∈ I ∧ a + t • w ∈ ⋃ n ∈ s, C n}
       = ⋃ n ∈ s, {t : ℝ | t ∈ I ∧ a + t • w ∈ C n} := by
     ext t
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, exists_prop]
     constructor
     · rintro ⟨ht, n, hn, hmem⟩; exact ⟨n, hn, ht, hmem⟩
     · rintro ⟨n, hn, ht, hmem⟩; exact ⟨ht, n, hn, hmem⟩

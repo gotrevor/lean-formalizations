@@ -48,7 +48,7 @@ open NumberField LeanFormalizations.Literature
 instance : Fact (Nat.Prime 7) := ⟨by norm_num⟩
 
 theorem rank_cyclotomic_eight : Units.rank (CyclotomicField 8 ℚ) = 1 := by
-  haveI : IsCyclotomicExtension {8} ℚ (CyclotomicField 8 ℚ) :=
+  have : IsCyclotomicExtension {8} ℚ (CyclotomicField 8 ℚ) :=
     CyclotomicField.instIsCyclotomicExtensionSingletonNatSetOfCharZero 8 ℚ
   dsimp only [Units.rank]
   rw [InfinitePlace.card_eq_nrRealPlaces_add_nrComplexPlaces,

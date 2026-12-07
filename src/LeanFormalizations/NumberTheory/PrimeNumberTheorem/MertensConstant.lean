@@ -361,7 +361,7 @@ lemma tsum_primeCorrCoeff_eq : (∑' n : ℕ, primeCorrCoeff n) = -mertensCorr 1
     rw [Function.mem_support] at hn
     have hp : n.Prime := by
       by_contra h
-      rw [primeCorrCoeff, if_neg h] at hn; exact hn rfl
+      rw [primeCorrCoeff, ite_eq_right h] at hn; exact hn rfl
     exact ⟨⟨n, hp⟩, rfl⟩
   rw [← hinj.tsum_eq hsupp]
   have hneg : -mertensCorr 1
@@ -371,7 +371,7 @@ lemma tsum_primeCorrCoeff_eq : (∑' n : ℕ, primeCorrCoeff n) = -mertensCorr 1
   rw [hneg]
   refine tsum_congr (fun p => ?_)
   have hp : (p : ℕ).Prime := p.2
-  rw [primeCorrCoeff, if_pos hp, Real.rpow_neg_one]
+  rw [primeCorrCoeff, ite_eq_left hp, Real.rpow_neg_one]
 
 /-- **The final reduction (crux isolated).**  `mertensThirdConst = −γ` follows from the single deep
 **Tauberian limit** `Limit B`: `P(s) + log(s−1) → M − γ` as `s → 1⁺`.  Everything else — Limit A (the ζ
@@ -437,10 +437,10 @@ lemma tsum_primeZetaCoeff_eq {s : ℝ} : (∑' n : ℕ, primeZetaCoeff s n) = pr
     intro n hn
     rw [Function.mem_support] at hn
     have hp : n.Prime := by
-      by_contra h; rw [primeZetaCoeff, if_neg h] at hn; exact hn rfl
+      by_contra h; rw [primeZetaCoeff, ite_eq_right h] at hn; exact hn rfl
     exact ⟨⟨n, hp⟩, rfl⟩
   rw [← hinj.tsum_eq hsupp, primeZeta]
-  exact tsum_congr (fun p => by rw [primeZetaCoeff, if_pos p.2])
+  exact tsum_congr (fun p => by rw [primeZetaCoeff, ite_eq_left p.2])
 
 /-- **Brick B0**: `primeZeta s = lim_N ∑_{p≤N} p^{−s}` (partial sums of prime reciprocal `s`-powers
 converge to the prime zeta) — the form consumed by Abel summation toward Limit B. -/
@@ -505,7 +505,7 @@ noncomputable def primeRecipCoeff (k : ℕ) : ℝ := if k.Prime then (k : ℝ)�
 
 /-- `c(0) = 0` (the `hc` hypothesis of `tendsto_sum_mul_atTop_nhds_one_sub_integral₀`). -/
 lemma primeRecipCoeff_zero : primeRecipCoeff 0 = 0 := by
-  rw [primeRecipCoeff, if_neg Nat.not_prime_zero]
+  rw [primeRecipCoeff, ite_eq_right Nat.not_prime_zero]
 
 /-- The Abel partial sum of `primeRecipCoeff` over `Icc 0 n` is exactly `primeRecipSum n`. -/
 lemma sum_Icc_primeRecipCoeff (n : ℕ) :
@@ -1044,7 +1044,7 @@ open MeasureTheory in
 lemma integrableOn_id_mul_exp_neg_mul {δ : ℝ} (hδ : 0 < δ) :
     IntegrableOn (fun x => x * Real.exp (-(δ * x))) (Set.Ioi (0:ℝ)) := by
   have h := integrableOn_rpow_mul_exp_neg_mul_rpow (s := 1) (p := 1) (b := δ)
-    (by norm_num) le_rfl hδ
+    (by norm_num) one_pos hδ
   refine h.congr_fun (fun x hx => ?_) measurableSet_Ioi
   simp only [Real.rpow_one, neg_mul]
 

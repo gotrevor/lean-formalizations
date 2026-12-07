@@ -91,7 +91,7 @@ lemma Rval_le_div_sq {s n : ℕ} (hs : 3 ≤ s) (u : ℕ) :
       linarith
     calc Q ^ (s * (n + 1)) / 2 ^ (s * (n + 1)) = ∏ _j ∈ range (n + 1), (Q / 2) ^ s := by
           rw [prod_const, card_range, div_pow, pow_mul, pow_mul, div_pow]
-      _ ≤ _ := Finset.prod_le_prod (fun j _ => by positivity) hfac
+      _ ≤ _ := Finset.prod_le_prod₀ (fun j _ => by positivity) hfac
   -- the numerator is at most `K · Q^{3n+1}`
   have hN : 2 ^ (6 * n) * (Nat.factorial n : ℚ) ^ (s - 3) * ((3 * n + 1 + 2 * u : ℕ) : ℚ)
       * (Nat.factorial (u + 3 * n) : ℚ) / (Nat.factorial u : ℚ) ≤ K * Q ^ (3 * n + 1) := by

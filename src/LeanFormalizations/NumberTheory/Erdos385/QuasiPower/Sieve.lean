@@ -104,7 +104,7 @@ theorem sieve_count_gen {C : ℝ} (h1 : LSWith C) {X Q R j : ℕ} (E : Finset �
       rw [prod_union (hdisj T hT)]
       apply Nat.mul_le_mul_left
       have hc := (mem_powersetCard.1 hT).2
-      calc ∏ p ∈ T, p ≤ ∏ _p ∈ T, R := prod_le_prod' fun p hp =>
+      calc ∏ p ∈ T, p ≤ ∏ _p ∈ T, R := prod_le_prod fun p hp =>
             (hpool p ((mem_powersetCard.1 hT).1 hp)).2.2
         _ = R ^ j := by rw [prod_const, hc]
   have hEterm : ∏ p ∈ E, ((p : ℝ) - 1) =
@@ -112,7 +112,7 @@ theorem sieve_count_gen {C : ℝ} (h1 : LSWith C) {X Q R j : ℕ} (E : Finset �
     refine prod_congr rfl fun p hp => ?_
     have hp' := hE p hp
     simp only [hΩ]
-    rw [if_pos hp, card_erase_of_mem (by simp [Nat.mod_lt _ hp'.pos]), card_range]
+    rw [ite_eq_left hp, card_erase_of_mem (by simp [Nat.mod_lt _ hp'.pos]), card_range]
     have : (1 : ℕ) ≤ p := hp'.one_lt.le
     push_cast [this]
     ring_nf
@@ -125,7 +125,7 @@ theorem sieve_count_gen {C : ℝ} (h1 : LSWith C) {X Q R j : ℕ} (E : Finset �
     refine prod_congr rfl fun q hq => ?_
     have hqpool : q ∈ pool := (mem_powersetCard.1 hT).1 hq
     have hqE : q ∉ E := (hpool q hqpool).2.1
-    simp only [hΩ, if_neg hqE, if_pos hqpool]
+    simp only [hΩ, ite_eq_right hqE, ite_eq_left hqpool]
   have hL : (∏ p ∈ E, ((p : ℝ) - 1)) * poolWeight pool A.card j ≤
       ∑ q ∈ (Icc 1 Q).filter Squarefree, term q := by
     calc (∏ p ∈ E, ((p : ℝ) - 1)) * poolWeight pool A.card j

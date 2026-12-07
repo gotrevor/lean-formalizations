@@ -69,7 +69,7 @@ theorem total_count {C : ℝ} (h1 : LSWith C) (hC : 0 ≤ C) {X y Y Q R k : ℕ}
     have hprod : ∏ a ∈ A, (ρ + ∑ p ∈ (Ioc y a).filter Nat.Prime, 1 / ((p : ℝ) - 1)) ≤
         (ρ + δ0) ^ k := by
       rw [← hAk, ← prod_const]
-      refine prod_le_prod (fun a _ => ?_) fun a ha => by linarith [hδ a (hA1 a ha).2]
+      refine prod_le_prod₀ (fun a _ => ?_) fun a ha => by linarith [hδ a (hA1 a ha).2]
       have : 0 ≤ ∑ p ∈ (Ioc y a).filter Nat.Prime, 1 / ((p : ℝ) - 1) := sum_nonneg fun p hp => by
         have : (2 : ℝ) ≤ p := by exact_mod_cast (mem_filter.1 hp).2.two_le
         exact div_nonneg zero_le_one (by linarith)

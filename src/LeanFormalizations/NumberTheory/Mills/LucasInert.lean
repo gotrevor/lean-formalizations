@@ -122,7 +122,7 @@ theorem no_root_inert {P Q : ℤ} {c : ℕ} (hc : c.Prime)
 theorem lucasU_frobenius_inert {P Q : ℤ} {c : ℕ} (hc : c.Prime)
     (hD : ¬ IsSquare ((P ^ 2 - 4 * Q : ℤ) : ZMod c)) :
     (c : ℤ) ∣ lucasU P Q (c + 1) ∧ (c : ℤ) ∣ lucasU P Q c + 1 := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   have hQnd : ¬ (c : ℤ) ∣ Q := not_dvd_of_not_isSquare hD
   have hnr := no_root_inert hc hD
   set f : (ZMod c)[X] := X ^ 2 - C ((P : ℤ) : ZMod c) * X + C ((Q : ℤ) : ZMod c) with hf
@@ -134,12 +134,12 @@ theorem lucasU_frobenius_inert {P Q : ℤ} {c : ℕ} (hc : c.Prime)
     have h : f.eval y = 0 := hy
     rw [hf] at h
     simpa using h
-  haveI : Fact (Irreducible f) := ⟨hirr⟩
+  have : Fact (Irreducible f) := ⟨hirr⟩
   have hfne : f ≠ 0 := hirr.ne_zero
   set K := AdjoinRoot f with hK
-  letI pb : PowerBasis (ZMod c) K := AdjoinRoot.powerBasis hfne
-  haveI : Module.Finite (ZMod c) K := Module.Finite.of_basis pb.basis
-  letI : Fintype K := Module.fintypeOfFintype pb.basis
+  let pb : PowerBasis (ZMod c) K := AdjoinRoot.powerBasis hfne
+  have : Module.Finite (ZMod c) K := Module.Finite.of_basis pb.basis
+  let : Fintype K := Module.fintypeOfFintype pb.basis
   set x : K := AdjoinRoot.root f with hxdef
   have hPK : ((P : ℤ) : K) = algebraMap (ZMod c) K ((P : ℤ) : ZMod c) := (map_intCast _ P).symm
   have hQK : ((Q : ℤ) : K) = algebraMap (ZMod c) K ((Q : ℤ) : ZMod c) := (map_intCast _ Q).symm
@@ -166,7 +166,7 @@ theorem lucasU_frobenius_inert {P Q : ℤ} {c : ℕ} (hc : c.Prime)
     · exfalso
       have hne : (C a * X + C b : (ZMod c)[X]) ≠ 0 := by
         intro h0
-        have h1 := congrArg (fun r => Polynomial.coeff r 1) h0
+        have h1 := congrArg (fun r => r.coeff 1) h0
         simp at h1
         exact ha h1
       have h2 := Polynomial.natDegree_le_of_dvd hdvd hne
@@ -176,8 +176,8 @@ theorem lucasU_frobenius_inert {P Q : ℤ} {c : ℕ} (hc : c.Prime)
     intro a ha
     have := hli 1 (-a) (by rw [map_one, one_mul, map_neg, ha]; ring)
     exact one_ne_zero this.1
-  haveI : CharP K c := charP_of_injective_algebraMap (algebraMap (ZMod c) K).injective c
-  haveI : ExpChar K c := ExpChar.prime hc
+  have : CharP K c := charP_of_injective_algebraMap (algebraMap (ZMod c) K).injective c
+  have : ExpChar K c := ExpChar.prime hc
   have hpc : ((P : ℤ) : K) ^ c = ((P : ℤ) : K) := by rw [hPK, ← map_pow, ZMod.pow_card]
   have hqc : ((Q : ℤ) : K) ^ c = ((Q : ℤ) : K) := by rw [hQK, ← map_pow, ZMod.pow_card]
   have hy : (x ^ c) ^ 2 - ((P : ℤ) : K) * (x ^ c) + ((Q : ℤ) : K) = 0 := by

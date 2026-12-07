@@ -98,7 +98,7 @@ theorem tail_bound (h2 : LinearSieveIntervalLower) (h3 : McDiarmidFinite) {ε : 
     have hset : {a : ℕ | y / 2 < a ∧ a ≤ y ∧ ∀ q : ℕ, q.Prime →
         (q : ℝ) ≤ (y : ℝ) ^ ((1 : ℝ) / 2 - ε / 2) → a % q ≠ r u q % q} = ↑(T u) := by
       ext a
-      simp only [Set.mem_setOf_eq, coe_filter, mem_Icc, T]
+      simp only [Set.mem_ofPred_eq, coe_filter, mem_Icc, T]
       constructor
       · rintro ⟨h1, h2, h3⟩
         refine ⟨⟨by omega, h2⟩, h1, fun q hq => ?_⟩
@@ -148,7 +148,7 @@ theorem tail_bound (h2 : LinearSieveIntervalLower) (h3 : McDiarmidFinite) {ε : 
           simp only [ps, mem_filter, mem_range, mem_Iic] at hp ⊢; exact ⟨by omega, hp.2⟩
         by_cases hpL : p ∈ L
         · have := haL p hpL
-          simp only [r, dif_pos hpL, u, resVec] at this
+          simp only [r, dite_eq_left hpL, u, resVec] at this
           rw [Nat.mod_mod] at this
           exact fun h => this h.symm
         · have := haH ⟨p, mem_sdiff.2 ⟨hpps, hpL⟩⟩

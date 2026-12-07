@@ -284,7 +284,7 @@ theorem not_dvd_of_unit {Q : ℤ} (hQ : Q = 1 ∨ Q = -1) {c : ℕ} (hc : c.Prim
     omega
 
 theorem two_ne_zero_zmod {c : ℕ} (hc : c.Prime) (hc2 : c ≠ 2) : (2 : ZMod c) ≠ 0 := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   have hcast : ((2 : ℕ) : ZMod c) = (2 : ZMod c) := by norm_num
   rw [← hcast, Ne, ZMod.natCast_eq_zero_iff]
   intro hdd
@@ -295,7 +295,7 @@ theorem lucasU_prime_pow_split_eq_one {P Q : ℤ} {c : ℕ} (hc : c.Prime) (hc2 
     (hD : ¬ (c : ℤ) ∣ P ^ 2 - 4 * Q)
     (hsq : IsSquare ((P ^ 2 - 4 * Q : ℤ) : ZMod c)) (n : ℕ) :
     ((lucasU P Q (c ^ n) : ℤ) : ZMod c) = 1 := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   obtain ⟨d, hd⟩ := hsq
   have h2ne : (2 : ZMod c) ≠ 0 := two_ne_zero_zmod hc hc2
   obtain ⟨u, hu⟩ : ∃ u : ZMod c, (2 : ZMod c) * u = 1 :=
@@ -346,7 +346,7 @@ theorem lucasU_prime_pow_split_eq_one {P Q : ℤ} {c : ℕ} (hc : c.Prime) (hc2 
 theorem not_dvd_lucasU_prime_pow {P Q : ℤ} (hQ : Q = 1 ∨ Q = -1) {c : ℕ} (hc : c.Prime)
     (hc2 : c ≠ 2) (hD : ¬ (c : ℤ) ∣ P ^ 2 - 4 * Q) (n : ℕ) :
     ¬ (c : ℤ) ∣ lucasU P Q (c ^ n) := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   intro hdvd
   by_cases hsq : IsSquare ((P ^ 2 - 4 * Q : ℤ) : ZMod c)
   · have h1 := lucasU_prime_pow_split_eq_one hc hc2 hD hsq n

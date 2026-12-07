@@ -28,8 +28,8 @@ def PrimePFloor (δ : ℝ) : Prop :=
 theorem primePFloor_of_richert (h : RichertZetaGrowth) {δ : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 4) :
     PrimePFloor δ := by
   intro g hg
-  haveI : Fact ((0 : ℝ) < 1 / 4) := ⟨by norm_num⟩
-  haveI : Fact ((1 / 4 : ℝ) < 1 / 3) := ⟨by norm_num⟩
+  have : Fact ((0 : ℝ) < 1 / 4) := ⟨by norm_num⟩
+  have : Fact ((1 / 4 : ℝ) < 1 / 3) := ⟨by norm_num⟩
   obtain ⟨K, hK⟩ := Gen.primeP_small (a := 1 / 4)
     (smoothPrimeSumVK_of_VKZ (vkZeroFreeLogDeriv_of_richert h)) hδ hδ' one_pos le_rfl hg
   refine ⟨K, ?_⟩

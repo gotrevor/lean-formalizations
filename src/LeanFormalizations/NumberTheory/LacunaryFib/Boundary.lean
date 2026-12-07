@@ -142,7 +142,7 @@ def RestrictedRigidity : Prop :=
 theorem restrictedRigidity_of_ratioTwoRigidity (h : RatioTwoRigidity) : RestrictedRigidity := by
   intro K hK hKc
   classical
-  haveI : Infinite K := hK.to_subtype
+  have : Infinite K := hK.to_subtype
   let ι := Nat.Subtype.orderIsoOfNat K
   let e : ℕ → ℕ := fun j => (ι j : ℕ)
   have hmono : StrictMono e := fun a b h => by
@@ -169,7 +169,7 @@ theorem restrictedRigidity_of_ratioTwoRigidity (h : RatioTwoRigidity) : Restrict
   apply hKc
   refine (Set.finite_lt_nat (e J)).subset fun m hm => ?_
   by_contra hlt
-  simp only [Set.mem_setOf_eq, not_lt] at hlt
+  simp only [Set.mem_ofPred_eq, not_lt] at hlt
   apply hm
   have := hmem (J + (m - e J))
   rwa [hlin, Nat.add_sub_cancel' hlt] at this

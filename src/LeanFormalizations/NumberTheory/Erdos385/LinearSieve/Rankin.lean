@@ -51,7 +51,7 @@ theorem mertensP_sub_selG_le (z ξ : ℕ) (hξ : 1 ≤ ξ) {ε : ℝ} (hε : 0 �
       (ξ : ℝ) ^ (-ε) * ∏ p ∈ (range z).filter Nat.Prime, (1 + (p : ℝ) ^ ε / ((p : ℝ) - 1)) := by
   classical
   set n := primorial (z - 1)
-  have hn : Squarefree n := squarefree_primorial _
+  have hn : Squarefree n := _root_.Erdos385.Brun.squarefree_primorial _
   have hPF : n.primeFactors = (range z).filter Nat.Prime := by
     rw [primeFactors_primorial]
     rcases Nat.eq_zero_or_pos z with rfl | hz

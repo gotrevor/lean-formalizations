@@ -94,7 +94,7 @@ include h in
 private lemma cubeStep_spec {m : ℕ} (hm : N ≤ m) (hm2 : 2 ≤ m) :
     (cubeStep h m).Prime ∧ m ^ 3 < cubeStep h m ∧ cubeStep h m + 1 < (m + 1) ^ 3 := by
   have hs := (h m hm).choose_spec
-  have he : cubeStep h m = (h m hm).choose := by rw [cubeStep, dif_pos hm]
+  have he : cubeStep h m = (h m hm).choose := by rw [cubeStep, dite_eq_left hm]
   rw [he]
   exact ⟨hs.1, hs.2.1, prime_add_one_lt_cube hm2 hs.1 hs.2.2⟩
 

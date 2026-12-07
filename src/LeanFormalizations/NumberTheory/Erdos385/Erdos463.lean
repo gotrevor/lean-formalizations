@@ -213,7 +213,7 @@ theorem almost_all_erdos463 (h : RichertZetaGrowth) {δ : ℝ} (hδ : 0 < δ) (h
   set W := {n : ℕ | n ∈ E ∧ Z + paramH (1 / 16) Z ≤ n ∧ (n : ℝ) ≤ (1 + 1 / 16 / 2) * Z}
   set T := (Finset.range (⌊(1 + 1 / 16 / 2) * Z⌋₊ + 1)).filter (· ∈ W)
   have hWT : W = ↑T := by
-    ext n; simp only [T, Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq]
+    ext n; simp only [T, Finset.coe_filter, Finset.mem_range, Set.mem_ofPred_eq]
     constructor
     · intro hn; refine ⟨?_, hn⟩
       have := Nat.le_floor hn.2.2; omega

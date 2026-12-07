@@ -111,7 +111,7 @@ theorem sieve_count (h1 : ArithLargeSieve) {X y Q R j : ℕ} (s : ℕ) (A pool :
       rw [prod_union (hdisj T hT), ← primorial_eq_prod_ps]
       apply Nat.mul_le_mul_left
       have hc := (mem_powersetCard.1 hT).2
-      calc ∏ p ∈ T, p ≤ ∏ _p ∈ T, R := prod_le_prod' fun p hp =>
+      calc ∏ p ∈ T, p ≤ ∏ _p ∈ T, R := prod_le_prod fun p hp =>
             (hpool p ((mem_powersetCard.1 hT).1 hp)).2.2
         _ = R ^ j := by rw [prod_const, hc]
   set lower : ℝ := (∏ p ∈ ps y, ((p : ℝ) - 1)) * ((A.card : ℝ) / R) ^ j
@@ -128,19 +128,19 @@ theorem sieve_count (h1 : ArithLargeSieve) {X y Q R j : ℕ} (s : ℕ) (A pool :
       refine prod_congr rfl fun p hp => ?_
       have hp' := (mem_filter.1 hp).2
       simp only [hΩ]
-      rw [if_pos hp, card_erase_of_mem (by simp [Nat.mod_lt _ hp'.pos]), card_range]
+      rw [ite_eq_left hp, card_erase_of_mem (by simp [Nat.mod_lt _ hp'.pos]), card_range]
       have : (1 : ℕ) ≤ p := hp'.one_lt.le
       push_cast [this]
       ring_nf
     refine mul_le_mul hfirst ?_ ?_ (le_trans hnn hfirst)
     · have hc := (mem_powersetCard.1 hT).2
       rw [← hc, ← prod_const]
-      refine prod_le_prod (fun _ _ => by positivity) fun q hq => ?_
+      refine prod_le_prod₀ (fun _ _ => by positivity) fun q hq => ?_
       obtain ⟨hqp, hyq, hqR⟩ := hpool q ((mem_powersetCard.1 hT).1 hq)
       have hqps : q ∉ ps y := by
         intro h; have := mem_range.1 (mem_filter.1 h).1; omega
       have hqpool : q ∈ pool := (mem_powersetCard.1 hT).1 hq
-      simp only [hΩ, if_neg hqps, if_pos hqpool]
+      simp only [hΩ, ite_eq_right hqps, ite_eq_left hqpool]
       have hKq : (A.card : ℝ) < q := by exact_mod_cast (show A.card < q by omega)
       have hR : (q : ℝ) ≤ R := by exact_mod_cast hqR
       have hK0 : (0 : ℝ) ≤ A.card := by positivity

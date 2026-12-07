@@ -93,7 +93,7 @@ theorem pow_prime_pow_period_congr {d : ℕ} (A : Matrix (Fin d) (Fin d) ℤ) {c
     (hunit : ¬ (c : ℤ) ∣ A.det) :
     ∃ f a : ℕ, 1 ≤ f ∧ ∀ n ≥ a, ∀ i j,
       (c : ℤ) ^ (n - a + 1) ∣ (A ^ (c ^ (n + f)) - A ^ (c ^ n)) i j := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   set φ : ℤ →+* ZMod c := Int.castRingHom (ZMod c) with hφ
   set D : Matrix (Fin d) (Fin d) (ZMod c) := φ.mapMatrix A with hD
   have hdetD : IsUnit D.det := by

@@ -347,7 +347,7 @@ theorem vonMangoldtSumDiv_sub_primeSumDiv_le (N : ℕ) :
     obtain ⟨_, _, hrec⟩ := hfacts d hd
     obtain ⟨hpp, _, _, _⟩ := hmem d hd
     have hΛ : Λ d = Real.log (d.minFac) := by
-      rw [ArithmeticFunction.vonMangoldt_apply, if_pos hpp]
+      rw [ArithmeticFunction.vonMangoldt_apply, ite_eq_left hpp]
     have hcast : ((d.minFac : ℝ)) ^ (d.factorization d.minFac) = (d : ℝ) := by
       rw [← Nat.cast_pow, hrec]
     simp only [hG, hφ]

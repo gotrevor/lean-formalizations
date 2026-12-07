@@ -46,7 +46,7 @@ theorem exists_fin_enum {R : Type*} (s : Multiset R) :
 /-- **Newton's identities for a multiset.** -/
 theorem multiset_mul_esymm_eq_sum {R : Type*} [CommRing R] (s : Multiset R) (k : ℕ) :
     (k : R) * s.esymm k = (-1) ^ (k + 1) *
-      ∑ a ∈ {a ∈ Finset.antidiagonal k | a.1 < k}, (-1) ^ a.1 * s.esymm a.1 * s.psum a.2 := by
+      ∑ a ∈ {a ∈ Finset.HasAntidiagonal.antidiagonal k | a.1 < k}, (-1) ^ a.1 * s.esymm a.1 * s.psum a.2 := by
   classical
   obtain ⟨d, f, hf⟩ := exists_fin_enum s
   have hps : ∀ n : ℕ, (MvPolynomial.aeval f) (MvPolynomial.psum (Fin d) R n) = s.psum n := by
@@ -100,12 +100,12 @@ theorem multiset_isRatInt_factorial_mul_esymm {R : Type*} [CommRing R] (s : Mult
       have hmain := multiset_mul_esymm_eq_sum s (m + 1)
       have hfac : ((m + 1).factorial : R) = (m.factorial : R) * ((m + 1 : ℕ) : R) := by
         rw [Nat.factorial_succ]; push_cast; ring
-      set F : Finset (ℕ × ℕ) := {a ∈ Finset.antidiagonal (m + 1) | a.1 < m + 1} with hF
+      set F : Finset (ℕ × ℕ) := {a ∈ Finset.HasAntidiagonal.antidiagonal (m + 1) | a.1 < m + 1} with hF
       have key : IsRatInt ((m.factorial : R) *
           ∑ a ∈ F, (-1 : R) ^ a.1 * s.esymm a.1 * s.psum a.2) := by
         rw [Finset.mul_sum]
         refine IsRatInt.sum _ _ fun a ha => ?_
-        rw [hF, Finset.mem_filter, Finset.mem_antidiagonal] at ha
+        rw [hF, Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal] at ha
         obtain ⟨ha1, ha2⟩ := ha
         obtain ⟨c, hc⟩ : a.1.factorial ∣ m.factorial :=
           Nat.factorial_dvd_factorial (by omega)

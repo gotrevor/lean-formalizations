@@ -123,7 +123,7 @@ lemma continuousAt_phiTerm {m : ℕ} {u : ℝ} (hu : u ≠ Real.log m) :
     rw [indicator_of_notMem (by simpa using hw)]
   · apply (show Continuous (fun u : ℝ ↦ ((Real.exp (-u) : ℝ) : ℂ)) by fun_prop).continuousAt.congr
     filter_upwards [Ioi_mem_nhds h] with w hw
-    rw [indicator_of_mem (show w ∈ Ici _ from mem_Ici.mpr hw.le)]
+    rw [indicator_of_mem (show w ∈ Ici (Real.log m) from mem_Ici.mpr hw.le)]
 
 lemma ae_continuousAt_Phi (a : ℕ → ℂ) (N : ℕ) : ∀ᵐ u ∂volume, ContinuousAt (Phi a N) u := by
   have hfin : ((Finset.range (N + 1)).image (fun m : ℕ ↦ Real.log m) : Set ℝ).Countable :=
@@ -149,12 +149,12 @@ lemma mul_Phi_log {a : ℕ → ℂ} {N : ℕ} (h0 : a 0 = 0) {v : ℝ} (hv : 0 <
   have hm0 : (0 : ℝ) < m := by exact_mod_cast Nat.pos_of_ne_zero hm
   unfold phiTerm
   by_cases hmv : (m : ℝ) ≤ v
-  · rw [if_pos hmv, indicator_of_mem (show Real.log v ∈ Ici _ from
+  · rw [ite_eq_left hmv, indicator_of_mem (show Real.log v ∈ Ici _ from
       Real.log_le_log hm0 hmv), Real.exp_neg, Real.exp_log hv]
     have : (v : ℂ) ≠ 0 := by exact_mod_cast hv.ne'
     push_cast
     field_simp
-  · rw [if_neg hmv, indicator_of_notMem (show Real.log v ∉ Ici (Real.log m) from fun h ↦
+  · rw [ite_eq_right hmv, indicator_of_notMem (show Real.log v ∉ Ici (Real.log m) from fun h ↦
       hmv ((Real.log_le_log_iff hm0 hv).mp h))]
     simp
 

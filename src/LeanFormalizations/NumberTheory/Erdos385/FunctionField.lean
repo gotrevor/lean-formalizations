@@ -92,7 +92,7 @@ theorem X_pow_card_sub_X_dvd_of_not_ffGood [Fintype K] {f : K[X]} (hf : f.Monic)
   have hq : (X ^ Fintype.card K - X : K[X]).Monic := by
     apply monic_X_pow_sub; rw [degree_X]; exact_mod_cast Fintype.one_lt_card
   have heq := prod_multiset_X_sub_C_of_monic_of_roots_card_eq hq (by
-    rw [FiniteField.roots_X_pow_card_sub_X, FiniteField.X_pow_card_sub_X_natDegree_eq _
+    rw [FiniteField.roots_X_pow_card_sub_X, Polynomial.natDegree_X_pow_sub_X
       Fintype.one_lt_card]; rfl)
   rw [← heq, Multiset.prod_X_sub_C_dvd_iff_le_roots hf.ne_zero, FiniteField.roots_X_pow_card_sub_X,
     Multiset.le_iff_subset Finset.univ.nodup]
@@ -102,7 +102,7 @@ theorem X_pow_card_sub_X_dvd_of_not_ffGood [Fintype K] {f : K[X]} (hf : f.Monic)
 theorem card_le_natDegree_of_not_ffGood [Fintype K] {f : K[X]} (hf : f.Monic)
     (hd : 2 ≤ f.natDegree) (h : ¬ FFGood f) : Fintype.card K ≤ f.natDegree := by
   have := natDegree_le_of_dvd (X_pow_card_sub_X_dvd_of_not_ffGood hf hd h) hf.ne_zero
-  rwa [FiniteField.X_pow_card_sub_X_natDegree_eq _ Fintype.one_lt_card] at this
+  rwa [Polynomial.natDegree_X_pow_sub_X Fintype.one_lt_card] at this
 
 /-- The (i) analogue is trivial once the field is larger than the degree. -/
 theorem ffGood_of_natDegree_lt_card [Fintype K] {f : K[X]} (hf : f.Monic)
@@ -115,7 +115,7 @@ theorem shortIntervalPoly_coeff_shift {L : Type*} [Field L] (m : ℕ) (c : Fin (
   simp only [coeff_C_mul_X_pow]
   rw [Finset.sum_eq_single i]
   · simp
-  · intro j _ hj; rw [if_neg]; exact fun h => hj (Fin.ext h.symm)
+  · intro j _ hj; rw [ite_eq_right]; exact fun h => hj (Fin.ext h.symm)
   · simp
 
 theorem natDegree_eq_of_irreducible_dvd {L : Type*} [Field L] {P A : L[X]} (hP : Irreducible P)

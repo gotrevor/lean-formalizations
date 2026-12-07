@@ -126,7 +126,7 @@ lemma exists_period_orderOf_dvd (d : ℕ) {p c m : ℕ} [Fact p.Prime] (hc : c.P
   obtain ⟨v, hvdef⟩ : ∃ v, v = padicValNat c N := ⟨_, rfl⟩
   have hvm : v ≤ m := by rw [hvdef, hN]; exact hv
   obtain ⟨M, hM⟩ : ∃ M, M = N / c ^ v := ⟨_, rfl⟩
-  have hfac : N.factorization c = v := by rw [hvdef, Nat.factorization_def _ hc]
+  have hfac : N.factorization c = v := by rw [hvdef, Nat.factorization_def _ hc, Nat.padicValNat_def]
   have hsplit : c ^ v * M = N := by
     have hmul := Nat.ordProj_mul_ordCompl_eq_self N c
     rw [hfac] at hmul
@@ -193,7 +193,7 @@ theorem window_of_eventually_prime (C : Matrix (Fin 3) (Fin 3) ℤ) (hdet : C.de
   have hval : n < padicValNat 3 (glCard 3 p) := by
     by_contra hcon
     push_neg at hcon
-    haveI : Fact p.Prime := ⟨hpp⟩
+    have : Fact p.Prime := ⟨hpp⟩
     obtain ⟨j, hj1, hj⟩ := exists_period_orderOf_dvd 3 Nat.prime_three hcon
     obtain ⟨N2, hN2⟩ := eventually_atTop.1 (hgrow.eventually_ge_atTop ((p : ℤ) + 1))
     obtain ⟨K, hKdef⟩ : ∃ K : ℕ, K = max N0 N2 := ⟨_, rfl⟩

@@ -93,7 +93,14 @@ theorem siftMax_le_fl : ∃ C : ℝ, 0 < C ∧ ∃ M₀ : ℕ, ∀ M w : ℕ, 2 
   -- `S ≤ (X + E²)/(1 − θ) ≤ (X + E²)(1 + 2θ)`
   have h1 : (1 : ℝ) ≤ (1 - θ) * (1 + 2 * θ) := by nlinarith
   have hE20 := sq_nonneg (t * (C * L))
-  nlinarith [mul_le_mul_of_nonneg_right hSD (show 0 ≤ 1 + 2 * θ by linarith)]
+  -- v4.36: the one-shot `nlinarith` here times out; the same chain, step by step.
+  have hS1 : (siftMax N w : ℝ) ≤ (siftMax N w : ℝ) * ((1 - θ) * (1 + 2 * θ)) := by
+    simpa using mul_le_mul_of_nonneg_left h1 hS0
+  have hS2 : (siftMax N w : ℝ) * (1 - θ) * (1 + 2 * θ) ≤ (N * Vw w + selE w ξ ^ 2) * (1 + 2 * θ) :=
+    mul_le_mul_of_nonneg_right hSD (by linarith)
+  have hS3 : selE w ξ ^ 2 * (1 + 2 * θ) ≤ (t * (C * L)) ^ 2 * 2 :=
+    mul_le_mul hE2 (by linarith) (by linarith) hE20
+  linarith [hS1, hS2, hS3, mul_assoc (siftMax N w : ℝ) (1 - θ) (1 + 2 * θ)]
 
 /-- `V(p) ≤ A / log p` for every `p ≥ 2`. -/
 theorem Vw_le_div_log : ∃ A : ℝ, 0 < A ∧ ∀ p : ℕ, 2 ≤ p → Vw p ≤ A / Real.log p := by
@@ -199,7 +206,7 @@ lemma siftMin_two (N : ℕ) : siftMin N 2 = N := by
 
 lemma Vw_le_one (w : ℕ) : Vw w ≤ 1 := by
   unfold Vw LeanFormalizations.Mertens.primeProd
-  refine prod_le_one (fun p hp => (LeanFormalizations.Mertens.one_sub_inv_pos_of_prime
+  refine prod_le_one₀ (fun p hp => (LeanFormalizations.Mertens.one_sub_inv_pos_of_prime
     (mem_filter.mp hp).2).le) fun p hp => ?_
   have : (0 : ℝ) ≤ (p : ℝ)⁻¹ := by positivity
   linarith

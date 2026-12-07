@@ -207,7 +207,8 @@ theorem two_pow_padicValNat_bigF_dvd_NB (a q : ℤ) (hq : q ≠ 0) (B S : ℕ)
   right
   have h1 : padicValRat 2 ((bigF B : ℚ) * z) = padicValRat 2 (bigF B : ℚ) + padicValRat 2 z :=
     padicValRat.mul hF hz0
-  have h2 : padicValRat 2 (bigF B : ℚ) = padicValNat 2 (bigF B) := padicValRat.of_nat
+  have h2 : padicValRat 2 (bigF B : ℚ) = padicValNat 2 (bigF B) := by
+    rw [padicValRat.of_nat, Nat.padicValNat_def]
   have h3 : 0 ≤ padicValRat 2 z := by
     rw [padicValRat_def, padicValNat.eq_zero_of_not_dvd hzodd.not_two_dvd_den]; simp
   have h4 : padicValRat 2 ((bigF B : ℚ) * z) ≤ padicValInt 2 ((bigF B : ℚ) * z).num := by
@@ -224,10 +225,11 @@ theorem padicValNat_two_bigF_ge (B : ℕ) :
       = ∑ r ∈ range n, padicValNat 2 r.factorial := by
     intro n
     induction n with
-    | zero => simp
+    | zero => simp [Nat.padicValNat_def]
     | succ n ih =>
       rw [Finset.prod_range_succ, Finset.sum_range_succ, ← ih]
-      exact padicValNat.mul (Finset.prod_ne_zero_iff.2 fun r _ => Nat.factorial_ne_zero r)
+      simp only [Nat.padicValNat_def]
+      exact Nat.multiplicity_mul (Finset.prod_ne_zero_iff.2 fun r _ => Nat.factorial_ne_zero r)
         (Nat.factorial_ne_zero n)
   unfold bigF
   rw [hprod]
@@ -236,7 +238,8 @@ theorem padicValNat_two_bigF_ge (B : ℕ) :
   have hr : ∀ r ∈ range (2 * B), r ≤ padicValNat 2 r.factorial + (L + 1) := by
     intro r hr
     have hr' : r < 2 * B := Finset.mem_range.1 hr
-    have hleg := sub_one_mul_padicValNat_factorial (p := 2) r
+    have hleg := Nat.Prime.sub_one_mul_multiplicity_factorial (n := r) Nat.prime_two
+    simp only [← Nat.padicValNat_def] at hleg
     rw [show (2 - 1 : ℕ) = 1 by norm_num, one_mul] at hleg
     rcases Nat.eq_zero_or_pos r with h0 | hpos
     · omega

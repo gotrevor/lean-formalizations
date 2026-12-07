@@ -64,7 +64,7 @@ theorem badCountExpBound_of_lit (h1 : ArithLargeSieve) (h2 : LinearSieveInterval
   refine ⟨max 5 (Real.exp ((Real.log X₀) ^ ((1 : ℝ) / 2 - ε))), fun X hX => ?_⟩
   have hset : {n : ℕ | n ≤ X ∧ 5 ≤ n ∧ Bad n} =
       ↑((Finset.Icc 1 X).filter fun n => 5 ≤ n ∧ Bad n) := by
-    ext n; simp only [Set.mem_setOf_eq, Finset.coe_filter, Finset.mem_Icc]
+    ext n; simp only [Set.mem_ofPred_eq, Finset.coe_filter, Finset.mem_Icc]
     constructor
     · rintro ⟨h1, h2, h3⟩; exact ⟨⟨by omega, h1⟩, h2, h3⟩
     · rintro ⟨⟨_, h1⟩, h2, h3⟩; exact ⟨h1, h2, h3⟩

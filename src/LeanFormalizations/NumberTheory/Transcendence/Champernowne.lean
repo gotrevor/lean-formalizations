@@ -746,11 +746,10 @@ theorem transcendental_champernowne (hR : Roth1955) : Transcendental ℚ champer
             = 2 / 10 ^ blockStart (m + 1) by ring,
         div_lt_div_iff₀ hbs hEpos]
       nlinarith [hpow, hsucc, hEpos, hbs]
+    show |champernowne - (champApprox m : ℝ)| < 1 / ((champApprox m).den : ℝ) ^ (2 + (1:ℝ))
     refine lt_of_lt_of_le hstep ?_
-    rw [hrpow]
-    apply one_div_le_one_div_of_le (by positivity)
-    rw [← hE3] at *
-    exact hcube
+    rw [hrpow, ← hE3]
+    exact one_div_le_one_div_of_le (by positivity) hcube
   exact (Set.infinite_range_of_injective champApprox_injective) (hfin.subset hsub)
 
 /-- The same, from Stephan's machine-checked Ridout theorem (`roth1955_of_stephan`). -/

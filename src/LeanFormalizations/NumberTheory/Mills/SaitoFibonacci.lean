@@ -161,7 +161,7 @@ lemma exists_entry_pow_congr {n : ℕ} (C : Matrix (Fin n) (Fin n) ℤ) {p m c :
     (hv : padicValNat c (glCard n p) ≤ m) :
     ∃ j, 1 ≤ j ∧ ∀ a b : Fin n,
       (p : ℤ) ∣ ((C ^ (c ^ (m + j))) a b - (C ^ (c ^ m)) a b) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   set f : ℤ →+* ZMod p := Int.castRingHom (ZMod p) with hf
   set D : Matrix (Fin n) (Fin n) (ZMod p) := f.mapMatrix C with hD
   have hent : ∀ (N : ℕ) (a b : Fin n), (((C ^ N) a b : ℤ) : ZMod p) = (D ^ N) a b := by
@@ -184,7 +184,7 @@ lemma exists_entry_pow_congr {n : ℕ} (C : Matrix (Fin n) (Fin n) ℤ) {p m c :
   obtain ⟨v, hvdef⟩ : ∃ v, v = padicValNat c N := ⟨_, rfl⟩
   have hvm : v ≤ m := by rw [hvdef, hN]; exact hv
   obtain ⟨M, hM⟩ : ∃ M, M = N / c ^ v := ⟨_, rfl⟩
-  have hfac : N.factorization c = v := by rw [hvdef, Nat.factorization_def _ hc]
+  have hfac : N.factorization c = v := by rw [hvdef, Nat.factorization_def _ hc, Nat.padicValNat_def]
   have hsplit : c ^ v * M = N := by
     have := Nat.ordProj_mul_ordCompl_eq_self N c
     rw [hfac] at this
@@ -290,7 +290,7 @@ private lemma padicValNat_glCard_two {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) :
   have hfp : p.factorization 2 = 0 := by
     simp [Nat.factorization_eq_zero_iff, hodd]
   have := Nat.factorization_def (glCard 2 p) Nat.prime_two
-  rw [← this, hg]
+  rw [Nat.padicValNat_def, ← this, hg]
   rw [Nat.factorization_mul (by positivity) (by positivity),
       Nat.factorization_mul hne1 hne2, Nat.factorization_mul hnep hne1]
   simp [hfp]

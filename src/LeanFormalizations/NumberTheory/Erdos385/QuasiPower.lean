@@ -95,7 +95,7 @@ theorem badCountQuasiPower_holds : BadCountQuasiPower := by
   refine ⟨1 / 32400, by norm_num, max (2 + 2 * C) X₁, fun X hX => ?_⟩
   have hset : {n : ℕ | n ≤ X ∧ 5 ≤ n ∧ Bad n} =
       ↑((Finset.Icc 1 X).filter fun n => 5 ≤ n ∧ Bad n) := by
-    ext n; simp only [Set.mem_setOf_eq, Finset.coe_filter, Finset.mem_Icc]
+    ext n; simp only [Set.mem_ofPred_eq, Finset.coe_filter, Finset.mem_Icc]
     constructor
     · rintro ⟨h1, h2, h3⟩; exact ⟨⟨by omega, h1⟩, h2, h3⟩
     · rintro ⟨⟨_, h1⟩, h2, h3⟩; exact ⟨h1, h2, h3⟩
@@ -260,7 +260,7 @@ theorem badCountExp_threeQuarters : BadCountExpThreeQuarters := by
   have hX0 : (0 : ℝ) < X := by exact_mod_cast (show 0 < X by omega)
   have hcard : ({n : ℕ | n ≤ X ∧ 5 ≤ n ∧ Bad n}.ncard : ℝ) ≤ X := by
     have : {n : ℕ | n ≤ X ∧ 5 ≤ n ∧ Bad n} ⊆ ↑(Finset.Icc 1 X) := by
-      intro n hn; simp only [Set.mem_setOf_eq] at hn
+      intro n hn; simp only [Set.mem_ofPred_eq] at hn
       simp only [Finset.coe_Icc, Set.mem_Icc]; omega
     have h := Set.ncard_le_ncard this (Finset.finite_toSet _)
     rw [Set.ncard_coe_finset, Nat.card_Icc, add_tsub_cancel_right] at h

@@ -53,7 +53,7 @@ theorem covering_of_good_seq {c : ℕ} (t : ℕ → ℤ) (S : Finset ℤ)
     intro h hh
     have hex : ∃ q, Q h q := hm0 h hh
     rw [hP]
-    simp only [dif_pos hex]
+    simp only [dite_eq_left hex]
     exact hex.choose_spec
   set R : ℤ → ℕ → Prop := fun h j => 1 ≤ j ∧
     ∀ k : ℕ, (P h : ℤ) ∣ t (m + k * j) + h with hR
@@ -63,16 +63,16 @@ theorem covering_of_good_seq {c : ℕ} (t : ℕ → ℤ) (S : Finset ℤ)
     obtain ⟨hpr, hpd, hpv⟩ := hPspec h hh
     have hex : ∃ j, R h j := hmech (P h) m h hpr hpv hpd
     rw [hJf]
-    simp only [dif_pos hex]
+    simp only [dite_eq_left hex]
     exact hex.choose_spec
   have hJpos : ∀ h : ℤ, 1 ≤ Jf h := by
     intro h
     rw [hJf]
     by_cases hh : ∃ j, R h j
-    · simp only [dif_pos hh]; exact hh.choose_spec.1
-    · simp only [dif_neg hh]
+    · simp only [dite_eq_left hh]; exact hh.choose_spec.1
+    · simp only [dite_eq_right hh]
       exact le_refl 1
-  refine ⟨m, ∏ h ∈ S, Jf h, Finset.one_le_prod' (fun h _ => hJpos h), P, ?_⟩
+  refine ⟨m, ∏ h ∈ S, Jf h, Finset.one_le_prod (fun h _ => hJpos h), P, ?_⟩
   intro h hhS
   obtain ⟨hpr, hpd, hpv⟩ := hPspec h hhS
   refine ⟨hpr, fun k => ?_⟩

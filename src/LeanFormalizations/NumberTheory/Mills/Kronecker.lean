@@ -139,7 +139,7 @@ theorem trace_pow_periodic_of_splits {n : ℕ} (C : Matrix (Fin n) (Fin n) ℤ) 
     (hsplit : (C.map (Int.castRingHom (ZMod p))).charpoly.Splits)
     (hdet : ¬ (p : ℤ) ∣ C.det) :
     ∃ J, 1 ≤ J ∧ ∀ m, (C ^ (c ^ (m + J))).trace ≡ (C ^ (c ^ m)).trace [ZMOD p] := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   set D := C.map (Int.castRingHom (ZMod p)) with hD
   have hDdet : D.det ≠ 0 := by
     rw [hD, show (C.map (Int.castRingHom (ZMod p))).det = Int.castRingHom (ZMod p) C.det from
@@ -364,7 +364,7 @@ theorem not_isSquare_charDisc_mod_eventually (C : Matrix (Fin 3) (Fin 3) ℤ) (h
     have := hprime k hk0
     rw [Int.prime_iff_natAbs_prime] at this
     simpa [← hpv] using this
-  haveI := Fact.mk hpnat
+  have := Fact.mk hpnat
   have hp3 : p % 3 = 2 := by omega
   have hp2 : p ≠ 2 := by intro h; have := abs_nonneg (charDisc C); omega
   have hcop : Nat.Coprime 3 (p * (p - 1)) := by
@@ -423,7 +423,7 @@ theorem composite_of_jacobi_hit (C : Matrix (Fin 3) (Fin 3) ℤ) (hdet : C.det �
     have : Prime (t k) := hkp
     rw [← hpv, Int.prime_iff_natAbs_prime] at this
     simpa using this
-  haveI := Fact.mk hpnat
+  have := Fact.mk hpnat
   have hpbig : |C.det| + |charDisc C| + 3 < (p : ℤ) := by rw [hpv]; exact hkb
   -- `p ≡ 2 (mod 3)`
   have hp3 : p % 3 = 2 := by

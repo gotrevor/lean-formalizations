@@ -59,7 +59,7 @@ include hc h in
 private lemma powStep_spec {m : ℕ} (hm : N ≤ m) (hm2 : 2 ≤ m) :
     (powStep h m).Prime ∧ m ^ c < powStep h m ∧ powStep h m + 1 < (m + 1) ^ c := by
   have hs := (h m hm).choose_spec
-  have he : powStep h m = (h m hm).choose := by rw [powStep, dif_pos hm]
+  have he : powStep h m = (h m hm).choose := by rw [powStep, dite_eq_left hm]
   rw [he]
   exact ⟨hs.1, hs.2.1, prime_add_one_lt_pow hm2 hc hs.1 hs.2.2⟩
 

@@ -167,9 +167,9 @@ theorem Q_conv : ∃ ω M : ℝ, 0 < ω ∧ 0 ≤ M ∧ ∀ s, 2 ≤ s →
   set m0 := u tmin
   set L0 := u tmax - u tmin
   have hm0 : 0 < m0 := u_pos (by linarith [htmin.1])
-  have hL0 : 0 ≤ L0 := by have := hmax htmin; simp only [mem_setOf_eq] at this; linarith
+  have hL0 : 0 ≤ L0 := by have := hmax htmin; simp only [mem_ofPred_eq] at this; linarith
   have hB0 : Band (x0 - 2) x0 m0 L0 := fun t h1 h2 =>
-    ⟨hmin ⟨h1, h2⟩, by have := hmax ⟨h1, h2⟩; simp only [mem_setOf_eq] at this; linarith⟩
+    ⟨hmin ⟨h1, h2⟩, by have := hmax ⟨h1, h2⟩; simp only [mem_ofPred_eq] at this; linarith⟩
   have hx03 : (3 : ℝ) ≤ x0 := by norm_num
   have bands : ∀ k : ℕ, ∃ m, Band (x0 + 2 * k - 2) (x0 + 2 * k) m (L0 * r ^ k) := by
     intro k

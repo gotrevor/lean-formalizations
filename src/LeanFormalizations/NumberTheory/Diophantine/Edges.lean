@@ -505,7 +505,7 @@ theorem mahler_mul_of_ridout1957 (h : Ridout1957) (q : ℕ) (hq : 0 < q) (α : �
   have hluκ : lu * κ = lu - lv + ε / 2 := by
     rw [hκ_def, hμ_def, hlam_def]; field_simp
   -- ### Ridout, applied with `ϑ = q` and `c = 2q`
-  have hfin := h (q : ℝ) (isAlgebraic_nat q) (by positivity) v.primeFactors u.primeFactors
+  have hfin := h (q : ℝ) (isAlgebraic_natCast q) (by positivity) v.primeFactors u.primeFactors
     (fun r hr => Nat.prime_of_mem_primeFactors hr)
     (fun r hr => Nat.prime_of_mem_primeFactors hr)
     (Nat.Coprime.disjoint_primeFactors hcop.symm)

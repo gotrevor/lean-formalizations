@@ -104,7 +104,7 @@ theorem algebraicIndependent_of_le_trdeg_adjoin
     constructor
     · intro hy; exact ⟨⟨y, hy⟩, trivial, rfl⟩
     · rintro ⟨⟨z, hz⟩, -, rfl⟩; exact hz
-  haveI := isAlgebraic_algebraAdjoin_of_adjoin_eq_top htop
+  have := isAlgebraic_algebraAdjoin_of_adjoin_eq_top htop
   have hb := Algebra.IsAlgebraic.isTranscendenceBasis_of_le_trdeg_of_finite F x'
     (by simpa using h)
   exact hval ▸ hb.1.map' (f := K.val) (Subtype.val_injective)
@@ -124,7 +124,7 @@ the tower formula). -/
 theorem trdeg_le_of_isAlgebraic' {L N : IntermediateField F E} (hLN : L ≤ N)
     (halg : Algebra.IsAlgebraic L (IntermediateField.extendScalars hLN)) :
     Algebra.trdeg F N ≤ Algebra.trdeg F L := by
-  haveI := halg
+  have := halg
   have h2 : Algebra.trdeg F L + Algebra.trdeg L (IntermediateField.extendScalars hLN) =
       Algebra.trdeg F (IntermediateField.extendScalars hLN) := trdeg_add_eq F L
   rw [trdeg_eq_zero (R := L) (A := IntermediateField.extendScalars hLN), add_zero] at h2
@@ -357,7 +357,7 @@ theorem lindemannWeierstrassAlgIndep_of_schanuel (hS : SchanuelConjecture) :
     (linearIndependent_int_of_nat hu).localization ℚ (nonZeroDivisors ℤ)
   refine algebraicIndependent_of_finite_type ?_
   intro t ht
-  haveI : Fintype t := ht.fintype
+  have : Fintype t := ht.fintype
   set n := Fintype.card t with hn
   set e : t ≃ Fin n := Fintype.equivFin t with he
   have hfinQ : AlgebraicIndependent ℚ (fun k : Fin n => Complex.exp ((u (e.symm k) : ℂ))) := by
@@ -372,7 +372,7 @@ theorem lindemannWeierstrassAlgIndep_of_schanuel (hS : SchanuelConjecture) :
           (R := IntermediateField.adjoin ℚ
             (Set.range fun k : Fin n => Complex.exp ((u (e.symm k) : ℂ)))) (A := ℂ)
           ⟨_, subset_adjoin _ _ ⟨k, rfl⟩⟩
-  haveI : Algebra.IsAlgebraic ℚ (integralClosure ℚ ℂ) := Algebra.IsIntegral.isAlgebraic
+  have : Algebra.IsAlgebraic ℚ (integralClosure ℚ ℂ) := Algebra.IsIntegral.isAlgebraic
   have hfin := hfinQ.extendScalars (integralClosure ℚ ℂ)
   have hcomp := hfin.comp e e.injective
   convert hcomp using 1
@@ -601,7 +601,7 @@ theorem factorization_prod_primes {n : ℕ} (p : Fin n → Nat.Primes)
   · intro i _ hij
     rw [Nat.Prime.factorization_pow (p := (p i : ℕ)) (hp := (p i).2)]
     simp only [Finsupp.single_apply]
-    exact if_neg (fun h => hij (hp (Subtype.ext h)))
+    exact ite_eq_right (fun h => hij (hp (Subtype.ext h)))
   · simp
 
 open Real in
@@ -714,7 +714,7 @@ theorem isAlgebraic_two_rpow_rat (q : ℚ) : IsAlgebraic ℚ ((2:ℝ) ^ (q:ℝ))
 theorem irrational_two_rpow_rat {q : ℚ} (hq : q.den ≠ 1) :
     Irrational ((2:ℝ) ^ (q:ℝ)) := by
   rintro ⟨r, hr⟩
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hpow : (r : ℚ) ^ (q.den : ℕ) = (2:ℚ) ^ q.num := by
     have h := two_rpow_pow_den q
     rw [← hr] at h
@@ -747,11 +747,11 @@ theorem eq_zero_of_algebraicIndependent_linear {R A : Type} [CommRing R] [CommRi
     exact hrel
   have hP0 : P = 0 := h (by simpa using haev)
   constructor
-  · have := congrArg (fun p => MvPolynomial.coeff 0 p) hP0
+  · have := congrArg (fun p => p.coeff 0) hP0
     simpa [hP, MvPolynomial.coeff_C, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul,
       MvPolynomial.coeff_X'] using this
   · intro i
-    have := congrArg (fun p => MvPolynomial.coeff (Finsupp.single i 1) p) hP0
+    have := congrArg (fun p => p.coeff (Finsupp.single i 1)) hP0
     simpa [hP, MvPolynomial.coeff_C, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul,
       MvPolynomial.coeff_X', Finsupp.single_eq_single_iff, eq_comm] using this
 
@@ -800,7 +800,7 @@ theorem linearIndependent_zwtower {q : ℚ} (hq : q.den ≠ 1) (n : ℕ)
     · exact absurd h hL
   rw [Fin.sum_univ_succ] at hS
   set K := algebraicClosure ℚ ℝ with hK
-  haveI : Algebra.IsAlgebraic ℚ K := algebraicClosure.isAlgebraic ℚ ℝ
+  have : Algebra.IsAlgebraic ℚ K := algebraicClosure.isAlgebraic ℚ ℝ
   have hIHK : AlgebraicIndependent K (wtower q n) := IH.extendScalars K
   have hg1 : ((2:ℝ) ^ (q:ℝ)) ∈ K := mem_algebraicClosure_iff.2 (isAlgebraic_two_rpow_rat q)
   have hc0K : ((c 0 : ℝ) + (c (Fin.succ 0) : ℝ) * ((2:ℝ) ^ (q:ℝ))) ∈ K := by

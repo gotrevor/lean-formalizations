@@ -381,7 +381,7 @@ theorem dvd_two_mul_lucasV_sub_pow_q {c : ℕ} (hc : c.Prime) (x q : ℤ) :
 /-- **Frobenius for every `q`.**  `V_c(x, q) ≡ x (mod c)` for a prime `c ≠ 2`. -/
 theorem lucasV_prime_mod_q {c : ℕ} (hc : c.Prime) (hc2 : c ≠ 2) (x q : ℤ) :
     (c : ℤ) ∣ lucasV x q c - x := by
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   have hfermat : (c : ℤ) ∣ x ^ c - x := by
     have : ((x ^ c - x : ℤ) : ZMod c) = 0 := by
       push_cast

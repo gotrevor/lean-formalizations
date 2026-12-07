@@ -118,6 +118,9 @@ theorem gseq_two : gseq 2 = 1361 := by
   obtain ⟨h1, h2⟩ := hm
   interval_cases m <;> norm_num
 
+-- v4.36.0 port: the kernel check of this proof exceeds the default recursion depth at v4.36.0
+-- ("deep recursion detected"); proof unchanged.
+set_option maxRecDepth 100000 in
 theorem gseq_three : gseq 3 = 2521008887 := by
   rw [gseq_succ, gseq_two]
   refine lpa_eq (by norm_num) (by norm_num) ?_
@@ -176,6 +179,9 @@ theorem gseq_le_digits {A : ℝ} (hA1 : 1 < A) (hA : IsMills A) (k : ℕ) :
       have hmono : (gseq k) ^ 3 ≤ c ^ 3 := Nat.pow_le_pow_left ih 3
       exact lpa_le (hprime (k+1)) (lt_of_le_of_lt hmono hlt)
 
+-- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.
+set_option maxRecDepth 100000 in
+set_option linter.constructorNameAsVariable false in
 /-- **Primes in every cube gap pin the least Mills number to ten digits.**  Unconditional
 given the hypothesis; this is where the combinatorics and the arithmetic live. -/
 theorem minMills_mem_Ioo_of_primeBetweenCubes (h : PrimeBetweenCubesFrom 1) {A : ℝ}

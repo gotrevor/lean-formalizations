@@ -49,7 +49,7 @@ theorem parabola_grid {p : ℕ} (hp : 0 < p) : IsGridSet p (parabola p) := by
 /-- **No three points of the Erdős parabola set are collinear.** -/
 theorem parabola_noThreeCollinear {p : ℕ} (hp : p.Prime) :
     NoThreeCollinear (parabola p) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   intro P hP Q hQ R hR hcol
   simp only [parabola, Finset.mem_image, Finset.mem_range] at hP hQ hR
   obtain ⟨a, ha, rfl⟩ := hP

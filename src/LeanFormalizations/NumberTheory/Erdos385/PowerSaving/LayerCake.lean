@@ -37,7 +37,7 @@ theorem sum_le_of_count {ι : Type*} (S : Finset ι) (v : ι → ℝ) {V M : ℝ
     (integrableOn_const (by simp)).indicator measurableSet_Iio
   have hsum : ∑ i ∈ S, v i =
       ∫ u in Ioc 0 V, ∑ i ∈ S, (Iio (v i)).indicator (fun _ => (1 : ℝ)) u := by
-    rw [integral_finset_sum _ fun i _ => hint i]
+    rw [integral_finsetSum _ fun i _ => hint i]
     exact Finset.sum_congr rfl fun i hi => (integral_indicator_Iio (hv0 i hi) (hvV i hi)).symm
   have hcount : ∀ u, ∑ i ∈ S, (Iio (v i)).indicator (fun _ => (1 : ℝ)) u =
       ((S.filter fun i => u < v i).card : ℝ) := by
@@ -52,7 +52,7 @@ theorem sum_le_of_count {ι : Type*} (S : Finset ι) (v : ι → ℝ) {V M : ℝ
   rw [hsum]
   calc ∫ u in Ioc 0 V, ∑ i ∈ S, (Iio (v i)).indicator (fun _ => (1 : ℝ)) u
       ≤ ∫ u in Ioc 0 V, M * u ^ (-(1 / 2 : ℝ)) := by
-        refine setIntegral_mono_on (integrable_finset_sum _ fun i _ => hint i) hrpow
+        refine setIntegral_mono_on (integrable_finsetSum _ fun i _ => hint i) hrpow
           measurableSet_Ioc fun u hu => ?_
         rw [hcount]; exact hN u hu.1 hu.2
     _ = M * ∫ u in (0 : ℝ)..V, u ^ (-(1 / 2 : ℝ)) := by

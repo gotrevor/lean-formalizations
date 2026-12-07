@@ -112,7 +112,9 @@ theorem exists_logBasis {ι : Type} [Fintype ι] (z : ι → ℂ) (hz : ∀ i, z
       have h1 : (S.equivFin.symm a : ℂ) = (S.equivFin.symm b : ℂ) := by
         simpa using congrArg (fun t : T => (t : ℂ)) hab
       exact S.equivFin.symm.injective (Subtype.ext h1)
-    exact hTli.comp _ hinj
+    have hcomp := hTli.comp _ hinj
+    convert hcomp using 1
+    exact funext fun _ => rfl
   · intro k
     exact hTsub (hSsub _ (S.equivFin.symm k).2)
   · intro i

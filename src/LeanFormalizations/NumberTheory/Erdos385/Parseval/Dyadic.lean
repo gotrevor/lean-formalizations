@@ -75,7 +75,7 @@ theorem lintegral_tail_le {f : ℝ → ℝ} (hf : Continuous f) (hf0 : ∀ t, 0 
   calc ∫⁻ t in {t : ℝ | T₁ < |t|}, ENNReal.ofReal (f t / t ^ 2)
       ≤ ∫⁻ t in ⋃ k, blk k, ENNReal.ofReal (f t / t ^ 2) := lintegral_mono_set hcover
     _ ≤ ∑' k, ∫⁻ t in blk k, ENNReal.ofReal (f t / t ^ 2) := lintegral_iUnion_le _ _
-    _ ≤ ∑' k : ℕ, ENNReal.ofReal (B / (2 ^ k * T₁ ^ 2)) := ENNReal.tsum_le_tsum hblk
+    _ ≤ ∑' k : ℕ, ENNReal.ofReal (B / (2 ^ k * T₁ ^ 2)) := tsum_le_tsum hblk
     _ ≤ ENNReal.ofReal (2 * B / T₁ ^ 2) := by
         rcases le_or_gt 0 B with hB0 | hB0
         · have hs : Summable fun k : ℕ ↦ B / (2 ^ k * T₁ ^ 2) := by

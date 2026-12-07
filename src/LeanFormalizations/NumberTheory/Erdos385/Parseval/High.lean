@@ -101,8 +101,8 @@ theorem lintegral_winDif_le {g : ℝ → ℂ} (hg : Measurable g) {X h₁ h₂ :
     _ = ENNReal.ofReal (4 / h₁ ^ 2) * ((∫⁻ x in Icc X (2 * X), ‖A h₁ x‖ₑ ^ 2) +
           2 * (∫⁻ x in Icc X (2 * X), ‖A 0 x‖ₑ ^ 2) +
           ∫⁻ x in Icc X (2 * X), ‖A h₂ x‖ₑ ^ 2) := by
-        rw [lintegral_const_mul _ (((hA h₁).add ((hA 0).const_mul 2)).add (hA h₂)),
-          lintegral_add_left ((hA h₁).add ((hA 0).const_mul 2)),
+        rw [lintegral_const_mul _ (by exact ((hA h₁).add ((hA 0).const_mul 2)).add (hA h₂)),
+          lintegral_add_left (by exact (hA h₁).add ((hA 0).const_mul 2)),
           lintegral_add_left (hA h₁), lintegral_const_mul _ (hA 0)]
     _ ≤ ENNReal.ofReal (4 / h₁ ^ 2) * (ENNReal.ofReal ((3 * X) ^ 3) * (∫⁻ u, ‖g u‖ₑ ^ 2) +
           2 * (ENNReal.ofReal ((3 * X) ^ 3) * (∫⁻ u, ‖g u‖ₑ ^ 2)) +

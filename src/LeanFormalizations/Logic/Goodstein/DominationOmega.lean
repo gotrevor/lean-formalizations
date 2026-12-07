@@ -411,7 +411,10 @@ theorem goodsteinLength_dominates_fastGrowing_omega_pow_omega
     {m : ℕ} (hm : 2 ^ (2 ^ (2 ^ 16)) ≤ m) :
     fastGrowing (oadd (oadd 1 1 0) 1 0) m ≤ goodsteinLength m + 2 := by
   apply fastGrowing_omega_pow_omega_le_goodsteinLength
-  have h1 : 2 ^ (2 ^ 16) ≤ Nat.log 2 m := Nat.le_log_of_pow_le Nat.one_lt_two hm
+  -- v4.36: `2 ^ _` here elaborates via `Monoid.toNPow`, the lemma via `instPowNat`; matching the
+  -- closed term makes the kernel evaluate `2 ^ 2 ^ 2 ^ 16` (refused).  Match at a variable exponent.
+  have key : ∀ K, 2 ^ K ≤ m → K ≤ Nat.log 2 m := fun K h => Nat.le_log_of_pow_le Nat.one_lt_two h
+  have h1 : 2 ^ (2 ^ 16) ≤ Nat.log 2 m := key _ hm
   exact Nat.le_log_of_pow_le Nat.one_lt_two h1
 
 /-- **Explicit-threshold form of the `o = ω^j` domination** (every finite `j ≥ 1`). For `m` with
@@ -421,7 +424,10 @@ theorem goodsteinLength_dominates_fastGrowing_omega_pow {m j : ℕ}
     (hm : 2 ^ (2 ^ (2 ^ 16)) ≤ m) (hj1 : 1 ≤ j) (hjm : j < m) :
     fastGrowing (oadd (ONote.ofNat j) 1 0) m ≤ goodsteinLength m + 2 := by
   apply fastGrowing_omega_pow_le_goodsteinLength _ hj1 hjm
-  have h1 : 2 ^ (2 ^ 16) ≤ Nat.log 2 m := Nat.le_log_of_pow_le Nat.one_lt_two hm
+  -- v4.36: `2 ^ _` here elaborates via `Monoid.toNPow`, the lemma via `instPowNat`; matching the
+  -- closed term makes the kernel evaluate `2 ^ 2 ^ 2 ^ 16` (refused).  Match at a variable exponent.
+  have key : ∀ K, 2 ^ K ≤ m → K ≤ Nat.log 2 m := fun K h => Nat.le_log_of_pow_le Nat.one_lt_two h
+  have h1 : 2 ^ (2 ^ 16) ≤ Nat.log 2 m := key _ hm
   exact Nat.le_log_of_pow_le Nat.one_lt_two h1
 
 /-- Anti-vacuity: `ω = oadd 1 1 0` really has `repr = ω`, and `oadd ω 1 0` has `repr = ω^ω` — so the

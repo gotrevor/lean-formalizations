@@ -38,7 +38,7 @@ lemma one_le_analyticOrderNatAt {f : ℂ → ℂ} {z : ℂ} {S : Set ℂ} (hS : 
   unfold analyticOrderNatAt
   obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp hne
   rw [← hn] at h0 ⊢
-  simp only [ENat.toNat_coe]
+  simp only [ENat.toNat_natCast]
   exact Nat.one_le_iff_ne_zero.mpr (by exact_mod_cast h0)
 
 /-- **Landau's local formula** (Titchmarsh Lemma 3.9 shape). -/
@@ -135,7 +135,7 @@ theorem local_landau : ∃ K₀ : ℝ, ∀ (g : ℂ → ℂ) (c₀ : ℂ) (δ M 
     simp only [hm, hφinv]
     refine one_le_analyticOrderNatAt hfin' (hfA z (by simp; linarith)) hz.2 ?_
     have : ∀ᶠ w in nhds z, w ∈ ball (0 : ℂ) 1 :=
-      isOpen_ball.mem_nhds (by simp; linarith)
+      (isOpen_ball (x := (0 : ℂ)) (ε := 1)).mem_nhds (by simp; linarith)
     exact this.mono fun w hw h0 => ⟨by simpa using (le_of_lt (by simpa using hw)), h0⟩
   · rw [hZ, Finset.sum_image (fun x _ y _ h => hφinj h)]
     simp only [hm, hφinv]

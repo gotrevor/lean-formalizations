@@ -231,7 +231,7 @@ lemma prod_one_add_inv_le (h : ℕ) :
   have hle : (∏ p ∈ h.primeFactors, (1 + ginv p)) * ∏ p ∈ h.primeFactors, ((p : ℝ) - 1) ≤
       ∏ p ∈ h.primeFactors, (p : ℝ) := by
     rw [← prod_mul_distrib]
-    refine prod_le_prod (fun p hp => ?_) (fun p hp => ?_)
+    refine prod_le_prod₀ (fun p hp => ?_) (fun p hp => ?_)
     · have : (2 : ℝ) ≤ p := by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).two_le
       unfold ginv; apply mul_nonneg <;> [positivity; linarith]
     · have : (2 : ℝ) ≤ p := by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).two_le
@@ -262,7 +262,7 @@ theorem G_lower {h : ℕ} (h2 : 2 ∣ h) (hh : h ≠ 0) {t y : ℕ} (hty : t * t
     intro l hl
     have hsq : Squarefree l := (mem_filter.mp hl).2
     rw [sum_antidiag_prodPF g1 (g2 h) hsq]
-    exact prod_le_prod (fun p hp => add_nonneg (g1_nonneg (Nat.prime_of_mem_primeFactors hp))
+    exact prod_le_prod₀ (fun p hp => add_nonneg (g1_nonneg (Nat.prime_of_mem_primeFactors hp))
       (g2_nonneg h (Nat.prime_of_mem_primeFactors hp)))
       (fun p hp => g1_add_g2_le_gS h2 (Nat.prime_of_mem_primeFactors hp))
   -- Step 2: coprime pairs of `A` inject into the antidiagonals.
@@ -318,7 +318,7 @@ theorem G_lower {h : ℕ} (h2 : 2 ∣ h) (hh : h ≠ 0) {t y : ℕ} (hty : t * t
       have hp' := Nat.prime_of_mem_primeFactors hp
       have : ¬ p ∣ h := (Nat.Prime.coprime_iff_not_dvd hp').mp
         (Nat.Coprime.coprime_dvd_left (Nat.dvd_of_mem_primeFactors hp) hc)
-      unfold g2' ginv; rw [if_neg this]
+      unfold g2' ginv; rw [ite_eq_right this]
     · obtain ⟨p, hp, hpb, hph⟩ := Nat.Prime.not_coprime_iff_dvd.mp hc
       unfold prodPF
       exact prod_eq_zero (i := p) (Nat.mem_primeFactors.mpr ⟨hp, hpb, hb0⟩) (by unfold g2'; simp [hph])
@@ -345,7 +345,7 @@ theorem G_lower {h : ℕ} (h2 : 2 ∣ h) (hh : h ≠ 0) {t y : ℕ} (hty : t * t
     refine (half_log_le_sum_sqfree_inv t).trans (le_of_eq (sum_congr rfl fun a ha => ?_))
     exact (prodPF_inv_of_squarefree (hAsq a ha)).symm
   have hKS : S ≤ K := sum_le_sum fun a _ =>
-    prod_le_prod (fun p _ => ginv_nonneg p) (fun p hp => ginv_le_g1 (Nat.prime_of_mem_primeFactors hp))
+    prod_le_prod₀ (fun p _ => ginv_nonneg p) (fun p hp => ginv_le_g1 (Nat.prime_of_mem_primeFactors hp))
   have hlog0 : 0 ≤ Real.log t := Real.log_natCast_nonneg t
   have hφh : (0 : ℝ) ≤ (Nat.totient h : ℝ) / h := by positivity
   have hK0 : 0 ≤ K := by linarith

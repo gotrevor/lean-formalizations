@@ -138,8 +138,8 @@ every unit.  Take `N = card Rˣ`: if `p ∣ N`, Cauchy gives a unit `u` of order
 theorem exists_exponent_of_finite_domain (R : Type*) [CommRing R] [IsDomain R] [Fintype R]
     (p : ℕ) [hp : Fact p.Prime] (hchar : (p : R) = 0) :
     ∃ N : ℕ, 0 < N ∧ ¬ (p ∣ N) ∧ ∀ x : R, IsUnit x → x ^ N = 1 := by
-  haveI : CharP R p := (CharP.charP_iff_prime_eq_zero hp.out).mpr hchar
-  haveI : Fintype Rˣ := Fintype.ofFinite _
+  have : CharP R p := (CharP.charP_iff_prime_eq_zero hp.out).mpr hchar
+  have : Fintype Rˣ := Fintype.ofFinite _
   refine ⟨Fintype.card Rˣ, Fintype.card_pos, ?_, ?_⟩
   · intro hdvd
     obtain ⟨u, hu⟩ := exists_prime_orderOf_dvd_card (G := Rˣ) p hdvd
@@ -162,9 +162,9 @@ theorem exists_exponent_of_finite_domain (R : Type*) [CommRing R] [IsDomain R] [
 /-- There is an exponent `N` prime to `p` (and `≥ 1`) making any unit of `𝓞 K` principal at `v`. -/
 theorem exists_principal_exponent (hv : ((p : ℕ) : 𝓞 K) ∈ v.asIdeal) (ε : (𝓞 K)ˣ) :
     ∃ N : ℕ, 0 < N ∧ ¬ (p ∣ N) ∧ W (((ε : 𝓞 K) : K) ^ N - 1) < 1 := by
-  haveI : (v.asIdeal).IsPrime := v.isPrime
-  haveI : Finite (𝓞 K ⧸ v.asIdeal) := Ring.HasFiniteQuotients.finiteQuotient v.ne_bot
-  haveI : Fintype (𝓞 K ⧸ v.asIdeal) := Fintype.ofFinite _
+  have : (v.asIdeal).IsPrime := v.isPrime
+  have : Finite (𝓞 K ⧸ v.asIdeal) := Ring.HasFiniteQuotients.finiteQuotient v.ne_bot
+  have : Fintype (𝓞 K ⧸ v.asIdeal) := Fintype.ofFinite _
   have hchar : ((p : ℕ) : 𝓞 K ⧸ v.asIdeal) = 0 := by
     have h : ((p : ℕ) : 𝓞 K ⧸ v.asIdeal) = Ideal.Quotient.mk v.asIdeal ((p : ℕ) : 𝓞 K) :=
       (map_natCast (Ideal.Quotient.mk v.asIdeal) p).symm
@@ -319,7 +319,7 @@ theorem valuation_pow_pow_char_sub_one {θ : K} (hθ : W (θ - 1) < 1)
       have hψ : W (θ ^ (p ^ j) - 1) < 1 := by
         rw [ih]
         calc W ((p : ℕ) : K) ^ j * W (θ - 1) ≤ 1 * W (θ - 1) :=
-              mul_le_mul_right' (pow_le_one' hWple j) _
+              mul_le_mul_left (pow_le_one' hWple j) _
           _ = W (θ - 1) := one_mul _
           _ < 1 := hθ
       have hψ0 : W (θ ^ (p ^ j) - 1) ≠ 0 := by
@@ -332,7 +332,7 @@ theorem valuation_pow_pow_char_sub_one {θ : K} (hθ : W (θ - 1) < 1)
               mul_lt_mul_of_pos_left hdeep
                 (zero_lt_iff.mpr (pow_ne_zero _ (pow_ne_zero _ hWp)))
           _ ≤ 1 * W ((p : ℕ) : K) :=
-              mul_le_mul_right' (pow_le_one' (pow_le_one' hWple j) _) _
+              mul_le_mul_left (pow_le_one' (pow_le_one' hWple j) _) _
           _ = W ((p : ℕ) : K) := one_mul _
       have hkey := valuation_pow_char_sub_one v hψ (ne_of_gt hψdeep)
       have hsmall : W (θ ^ (p ^ j) - 1) ^ p
@@ -407,7 +407,7 @@ theorem valuation_zpow_sub_one_le_of_dvd {θ : K} (hθ : W (θ - 1) < 1)
   have hψlt : W (θ ^ (p ^ j) - 1) < 1 := by
     rw [hψ]
     calc W ((p : ℕ) : K) ^ j * W (θ - 1) ≤ 1 * W (θ - 1) :=
-          mul_le_mul_right' (pow_le_one' hWple j) _
+          mul_le_mul_left (pow_le_one' hWple j) _
       _ = W (θ - 1) := one_mul _
       _ < 1 := hθ
   have hrw : θ ^ m = (θ ^ (p ^ j)) ^ t := by
@@ -451,7 +451,7 @@ theorem false_of_tendsto_one_of_valuation_ge {f : ℕ → K} {y : K} (hy : W y �
     apply hy
     rw [← hcemb, h, map_zero]
   have hzero : (0 : L) ∈ {z : L | Valued.v.restrict z < c} := by
-    simp only [Set.mem_setOf_eq, map_zero]
+    simp only [Set.mem_ofPred_eq, map_zero]
     exact zero_lt_iff.mpr hcne
   have hsub : Tendsto (fun n ↦ algebraMap K L (f n) - 1) atTop (𝓝 0) := by
     simpa using hloc.sub (tendsto_const_nhds (x := (1 : L)) (f := atTop))
@@ -503,7 +503,7 @@ theorem valuation_prod_one_add_sub_one_lt {ι : Type*} (x : ι → K)
       · exact lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt hxa hQ)
       · rw [map_mul]
         calc W (x a) * W Q ≤ 1 * W Q :=
-              mul_le_mul_right' (le_of_lt (lt_of_lt_of_le hxa hc1)) _
+              mul_le_mul_left (le_of_lt (lt_of_lt_of_le hxa hc1)) _
           _ = W Q := one_mul _
           _ < c := hQ
 
@@ -527,7 +527,7 @@ theorem valuation_prod_one_add_sub_one {ι : Type*} [DecidableEq ι] (x : ι →
   refine Valuation.map_add_eq_of_lt_left _ ?_
   refine lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt hQ ?_)
   rw [map_mul]
-  calc W (x i₀) * W Q ≤ 1 * W Q := mul_le_mul_right' (le_of_lt hlt) _
+  calc W (x i₀) * W Q ≤ 1 * W Q := mul_le_mul_left (le_of_lt hlt) _
     _ = W Q := one_mul _
     _ < W (x i₀) := hQ
 
@@ -545,7 +545,7 @@ theorem valuation_zpow_sub_one_eq (hv : ((p : ℕ) : 𝓞 K) ∈ v.asIdeal) {θ 
   have hψlt : W (θ ^ (p ^ j) - 1) < 1 := by
     rw [hψ]
     calc W ((p : ℕ) : K) ^ j * W (θ - 1) ≤ 1 * W (θ - 1) :=
-          mul_le_mul_right' (pow_le_one' hWple j) _
+          mul_le_mul_left (pow_le_one' hWple j) _
       _ = W (θ - 1) := one_mul _
       _ < 1 := hθ
   have hrw : θ ^ (((p : ℕ) : ℤ) ^ j * t) = (θ ^ (p ^ j)) ^ t := by
@@ -585,7 +585,7 @@ theorem false_of_unique_leading_level (hv : ((p : ℕ) : 𝓞 K) ∈ v.asIdeal) 
     mul_ne_zero (pow_ne_zero _ hWp) (hWθ i₀)
   have hlvllt : W ((p : ℕ) : K) ^ (j i₀) * W (θ i₀ - 1) < 1 := by
     calc W ((p : ℕ) : K) ^ (j i₀) * W (θ i₀ - 1) ≤ 1 * W (θ i₀ - 1) :=
-          mul_le_mul_right' (pow_le_one' hWple _) _
+          mul_le_mul_left (pow_le_one' hWple _) _
       _ = W (θ i₀ - 1) := one_mul _
       _ < 1 := hprin i₀
   -- so the product sits at exactly the leading level, for every `n`
@@ -691,7 +691,7 @@ theorem eq_zero_of_local_tendsto_one (hv : ((p : ℕ) : 𝓞 K) ∈ v.asIdeal) (
     apply hne
     rw [← hcemb, h, map_zero]
   have hzero : (0 : L) ∈ {y : L | Valued.v.restrict y < c} := by
-    simp only [Set.mem_setOf_eq, map_zero]
+    simp only [Set.mem_ofPred_eq, map_zero]
     exact zero_lt_iff.mpr hcne
   have hsub : Tendsto (fun n ↦ F n - 1) atTop (𝓝 0) := by
     simpa using hF.sub (tendsto_const_nhds (x := (1 : L)) (f := atTop))
@@ -744,9 +744,9 @@ theorem exists_prime_above (p : ℕ) [hp : Fact p.Prime] :
     ∃ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K), ((p : ℕ) : 𝓞 K) ∈ v.asIdeal := by
   have hnu : ¬ IsUnit ((p : ℕ) : 𝓞 K) := by
     rw [NumberField.isUnit_iff_norm]
-    have h : ((RingOfIntegers.norm ℚ ((p : ℕ) : 𝓞 K) : ℚ))
+    have h : ((NumberField.RingOfIntegers.norm ℚ ((p : ℕ) : 𝓞 K) : ℚ))
         = (p : ℚ) ^ (finrank ℚ K) := by
-      rw [RingOfIntegers.coe_norm]
+      rw [NumberField.RingOfIntegers.coe_norm]
       push_cast
       rw [show ((p : ℕ) : K) = algebraMap ℚ K (p : ℚ) by push_cast; ring, Algebra.norm_algebraMap]
     rw [h]

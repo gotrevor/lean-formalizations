@@ -292,7 +292,7 @@ theorem exists_mixed_limit (f : ℤ[X]) (hmon : f.Monic) (hd : 1 ≤ f.natDegree
           ((compM ℤ f ^ (c ^ ν)) ^ (Q + 1) - compM ℤ f ^ (c ^ ν)) i j) ∧
       (c : ℤ) ^ (ν - n₀ + 1) ∣ (1 - (compM ℤ f ^ (c ^ ν)) ^ Q).det := by
   classical
-  haveI : Fact c.Prime := ⟨hc⟩
+  have : Fact c.Prime := ⟨hc⟩
   set D := compM (ZMod c) f with hD
   obtain ⟨a, Q, ha, hQ, hper⟩ := exists_period D
   have hn₀ : a ≤ c ^ a :=
