@@ -17,6 +17,14 @@ name = "PrimeNumberTheoremAnd"
 git = "https://github.com/kim-em/PrimeNumberTheoremAnd.git"
 rev = "b47896b36cc6e36559189281330930ecf25fae7a"
 
+# Gauss-map cylinder and digit-law lemmas for the continued-fraction Gilbreath result
+# (`Probability/Gilbreath/CF*`): the mathlib-only `cf/` sub-package of normal-numbers.
+[[require]]
+name = "NormalNumbersCF"
+git = "https://github.com/gotrevor/normal-numbers.git"
+rev = "ac04755e28c3982bbbb346fc90d46769659a3817"
+subDir = "cf"
+
 [[lean_lib]]
 name = "LeanFormalizations"
 

@@ -172,6 +172,18 @@
    "inputRev": "b47896b36cc6e36559189281330930ecf25fae7a",
    "inherited": false,
    "configFile": "lakefile.toml"
+  },
+  {
+   "url": "https://github.com/gotrevor/normal-numbers.git",
+   "type": "git",
+   "subDir": "cf",
+   "scope": "",
+   "rev": "ac04755e28c3982bbbb346fc90d46769659a3817",
+   "name": "NormalNumbersCF",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "ac04755e28c3982bbbb346fc90d46769659a3817",
+   "inherited": false,
+   "configFile": "lakefile.toml"
   }
  ]
 }
