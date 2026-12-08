@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Trevor Morris
 -/
 import LeanFormalizations.Probability.Gilbreath.CFCylinderBridge
-import NormalNumbers.CFDigitLaw
+import NormalNumbersCF.CFDigitLaw
 
 /-!
 # The classical CF cylinder law, proved

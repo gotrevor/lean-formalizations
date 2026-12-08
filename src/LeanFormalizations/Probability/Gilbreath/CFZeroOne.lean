@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Trevor Morris
 -/
 import LeanFormalizations.Probability.Gilbreath.CFReflection
-import NormalNumbers.CFDensity
+import NormalNumbersCF.CFDensity
 import LeanFormalizations.Probability.Gilbreath.ConditionalBlocks
 
 /-!

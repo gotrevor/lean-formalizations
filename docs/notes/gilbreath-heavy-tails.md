@@ -62,11 +62,20 @@ What to audit: the transcription of (i), (ii) and the conclusion in `CHTTheoremO
 `IIDEnvelopeEscape g` says that some law on `ℕ` with positive mass at `0` and `1` gives i.i.d. inputs that are almost surely eventually at most `g n`, yet whose diagonal almost surely escapes.
 
 * `iidEnvelopeEscape_superlinear`: for every `h → ∞`, however slowly, `IIDEnvelopeEscape (n ↦ n · h n)` holds.  The law has sparse atoms at positions `t k` with mass about `1 / (4 t k)`: its mean is infinite, yet `∑ P(X > n h n) < ∞`.
-* `not_iidEnvelopeEscape_linear`: for every constant `C`, `IIDEnvelopeEscape (n ↦ C n)` fails.  An almost-sure linear envelope forces finite mean by the second Borel–Cantelli lemma, so the dichotomy makes the diagonal eventually binary.  This is stated for inputs on a probability space in universe `0`.
+* `not_iidEnvelopeEscape_linear`: for every constant `C`, `IIDEnvelopeEscape (n ↦ C n)` fails.  An almost-sure linear envelope forces finite mean by the second Borel–Cantelli lemma, so the dichotomy makes the diagonal eventually binary.  This is stated in universe `0` (`IIDEnvelopeEscape.{0}`, so the probability space is a `Type`), because the counterexample to escape is the canonical product process on `ℕ → ℕ`.
 
-So among i.i.d. laws, every linear envelope stabilizes the diagonal, with no smallness condition on `C` (CHT needs `δ` small), and every superlinear envelope admits escape.
+So among i.i.d. laws with positive mass at `0` and `1`, every linear envelope stabilizes the diagonal, with no smallness condition on `C` (CHT needs `δ` small), and every superlinear envelope admits escape.  The atom condition matters: i.i.d. inputs uniform on `{0, 2}` are bounded, yet their diagonal is twice the parity diagonal of fair bits, so it equals `2` infinitely often.
 
 `IIDThreshold.lean`.
+
+### Non-identical inputs: CHT Theorem 1.3 fails at slope one half
+
+CHT remark that they "can only prove that the theorem breaks down once the aₙ grow exponentially" (Remark 4.5, inputs uniform on `{0, …, 2^(n+1)}`).  Linear growth already suffices.
+
+* `exists_independent_halfLinear_escape` (`StatementHalfLinear.lean`) proves `IndependentHalfLinearEscape`: there are independent inputs with `X n ≤ ⌊n/2⌋ + 1` for every `n` and every sample, mass at most `1/2` on every 2-separated set at every index, and a diagonal that escapes almost surely.  Each `X n` is a fair bit added to a deterministic offset, equal to `⌊n/2⌋` at sparse times and `0` elsewhere.
+* `not_chtTheoremOneThree_body_of_half_lt`: for `0 < ε ≤ 1/2` and `δ > 1/2`, the body of `CHTTheoremOneThree` at `ε` and `δ`, copied verbatim, is false.  For `ε > 1/2`, hypothesis (ii) cannot hold, because the even and the odd integers are both 2-separated, so every `δ` that Theorem 1.3 can supply for a non-vacuous `ε` satisfies `δ ≤ 1/2`.  This is stated in universe `0` (`Ω : Type`), where the counterexample lives.
+
+The witness is not i.i.d.  For i.i.d. inputs every linear envelope stabilizes (previous section).
 
 ### T2: continued-fraction digits of almost every real escape
 
@@ -76,7 +85,7 @@ For Lebesgue-almost-every `x ∈ (0, 1)`, the diagonal of the Gilbreath array of
 
 Proof idea: the digits are not independent, but T1's reflection argument survives with a constant.  Reversing a digit word fixes the continuant, and the cylinder length `1 / (q (q + q'))` with `q' ≤ q` lies within a factor of `2` of `1 / q²`, so a prefix event and its reversal have Lebesgue measures within a factor of `2` (`CFReflection.lean`).  Bounded conditional density of the Gauss map gives a Knopp-type zero-one law for the failure set (`CFZeroOne.lean`), and an exact Lévy criterion turns reciprocal divergence of the antidiagonal sums into escape (`CFLevyCriterion.lean`, `CFReflectionEscape.lean`).
 
-Dependency: the Gauss-map cylinder lengths, digit law and conditional-density bounds come from the `NormalNumbers.CF*` modules of [`gotrevor/normal-numbers`](https://github.com/gotrevor/normal-numbers), required in `lakefile.toml` at a fixed commit.
+Dependency: the Gauss-map cylinder lengths, digit law and conditional-density bounds come from `NormalNumbersCF`, the mathlib-only continued-fraction sub-package (`cf/`) of [`gotrevor/normal-numbers`](https://github.com/gotrevor/normal-numbers), required in `lakefile.toml` at a fixed commit.
 
 ## Trust summary
 
@@ -88,6 +97,7 @@ Dependency: the Gauss-map cylinder lengths, digit law and conditional-density bo
 | `chtTheoremOneThree` | CHT Theorem 1.3 | proved, axiom-clean; audit the transcription in `CHT.lean` |
 | `iid_ae_eventually_binary_iff_finiteMean_unconditional` | dichotomy, no hypothesis | proved, axiom-clean |
 | `iidEnvelopeEscape_superlinear`, `not_iidEnvelopeEscape_linear` | the envelope threshold is linear | proved, axiom-clean |
+| `exists_independent_halfLinear_escape`, `not_chtTheoremOneThree_body_of_half_lt` | CHT Theorem 1.3 fails for every `δ > 1/2` | proved, axiom-clean |
 | `cf_diag_escapes_infinitelyOften` | T2 | proved, axiom-clean |
 
 `#print axioms`, verified 2026-12-07 (Lean 4.36.0, Mathlib v4.36.0), for each declaration in the table and for `iid_prob_eventually_binary`: `[propext, Classical.choice, Quot.sound]`.  A `sorry` control in the same check printed `[sorryAx]`.

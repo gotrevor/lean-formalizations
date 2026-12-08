@@ -416,7 +416,10 @@ theorem iidEnvelopeEscape_superlinear (h : ℕ → ℕ) (hh : Tendsto h atTop at
 
 /-- **No linear envelope admits i.i.d. escape.**  The canonical
 product process of any candidate law is eventually binary by
-`iid_eventually_binary_of_linearEnvelope`, contradicting its escapes. -/
+`iid_eventually_binary_of_linearEnvelope`, contradicting its escapes.
+Stated in universe `0` (`IIDEnvelopeEscape.{0}`, so `Ω : Type`): the canonical product
+process lives on `ℕ → ℕ`.  Since `IIDEnvelopeEscape` is a statement about every realization,
+the positive result `iidEnvelopeEscape_superlinear` is universe-polymorphic. -/
 theorem not_iidEnvelopeEscape_linear (C : ℕ) : ¬IIDEnvelopeEscape.{0} (fun n ↦ C * n) := by
   rintro ⟨p, hp, h0, h1, hall⟩
   set μ := Measure.infinitePi (fun _ : ℕ ↦ p)
