@@ -2,7 +2,7 @@
 
 *Written by Claude at Trevor Morris's direction.*
 
-Harrington, Klein, Lowrance and Trifonov, *Covering systems where the prime divisors of all moduli are only 2, 3, or 5* (arXiv:2605.18644v1, 18 May 2026), §2, pose four open problems.  This note records answers to Problem 2 and to the first question of Problem 4.  Both are machine-checked in Lean 4 with Mathlib, in this repository under `src/LeanFormalizations/Combinatorics/CoveringSmooth235/` (namespace `LeanFormalizations.CoveringSmooth235`).
+Harrington, Klein, Lowrance and Trifonov, *Covering systems where the prime divisors of all moduli are only 2, 3, or 5* (arXiv:2605.18644v1, 18 May 2026), §2, pose four open problems.  This note records answers to Problem 2 and to the first question of Problem 4, and partial results on Problems 1 and 3 (§3).  All are machine-checked in Lean 4 with Mathlib, in this repository under `src/LeanFormalizations/Combinatorics/CoveringSmooth235/` (namespace `LeanFormalizations.CoveringSmooth235`).
 
 A *distinct covering system* is a finite set of congruences `x ≡ rᵢ (mod mᵢ)` with pairwise distinct moduli `mᵢ > 1` such that every integer satisfies at least one of them.
 
@@ -50,13 +50,36 @@ Under `L = 2^a 3^b 5^c` this mechanism cannot occur.  Two groups coprime to each
 
 * Lean: `Problem4.hklt_problem4_negative` (a distinct covering whose bound is `< 1`) and `Problem4.not_thm19General` (the density form is false), in `src/LeanFormalizations/Combinatorics/CoveringSmooth235/Problem4.lean`.  The identity is `Problem4.hkltBound_two_groups`.  The definitions transcribe the theorem: `hkltBound` (each unordered coprime pair and pairwise coprime triple counted once), `coveredDensity` (the covered fraction of one period), and `Thm19General`.  Exact re-check: `scripts/covering-smooth235/p4/build_cex.py`.
 
+## 3. Partial results on Problems 1 and 3
+
+Problems 1 and 3 are not resolved.  The theorems below are partial results on them, stated in `src/LeanFormalizations/Combinatorics/CoveringSmooth235/Statement.lean`.  Each is about finite systems.  In them, `IsSmoothCovering K S` says that `S` is a distinct covering system whose moduli are all of the form `2^a 3^b 5^c` and all at least `K`, and `lcmModuli S` is the lcm of its moduli.
+
+**Problem 1 (least modulus 9).**  Every `S` with `IsSmoothCovering 9 S` satisfies the following.
+
+* `K9_twentyfive_dvd_lcm`, `K9_twentyseven_dvd_lcm`, `K9_thirtytwo_dvd_lcm`, `K9_sixtyfour_dvd_lcm`, `K9_eightyone_dvd_lcm`: 25, 27, 32, 64 and 81 each divide `lcmModuli S`.
+* `K9_129600_dvd_lcm`: `129600 = 2^6 3^4 5^2` divides `lcmModuli S`.
+* `K9_lcm_ge`: `lcmModuli S ≥ 1296000 = 2^7 3^4 5^3`.
+* `K9_forced_moduli`: each of 9, 10, 12, 15, 16, 18, 20 and 30 is the modulus of some congruence in `S`.
+* `K9_no_one_parity_design`: the residues of the congruences whose modulus is `2^a 3^b` with `a ≥ 1` are not all congruent mod 2.
+
+These are necessary conditions on such a covering; they do not decide whether one exists.  The infinite case of Problem 1 is not addressed.
+
+**Problem 3 (least modulus 8).**
+
+* `K8_not_dvd_2e8_3e2_5e2`: no `S` with `IsSmoothCovering 8 S` has `lcmModuli S ∣ 2^8 3^2 5^2`.
+* `K8_not_dvd_2e8_3e3_5e1`: no `S` with `IsSmoothCovering 8 S` has `lcmModuli S ∣ 2^8 3^3 5`.
+
+These are two of the three maximal proper divisors of `2^8 3^3 5^2`, the lcm of the paper's Theorem 1.11 covering.  The third, `2^7 3^3 5^2`, is not excluded here.
+
+`AxiomCheck.lean` prints the axioms of each theorem in this section (see "How to build"); each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+
 ## What is not claimed
 
 * **Problem 4, second question** (which weaker conditions suffice) is open here, and the following are only partial records.
   * `Problem4.Thm19UpToPrimes k` is the prime-count family of candidate conditions.  `k = 3` is the paper's own remark that the proof works for any three primes; it is entered as the cited hypothesis `HKLT2026Thm19ThreePrimes`, and its proof is not re-derived here.  The case analysis in the paper's §4 is the step that most needs an expert check.  `k = 68` is false (`not_thm19UpToPrimes_68`).
   * The threshold between 3 and 67 is not determined.  A simulated-annealing search over systems with moduli dividing `N ≤ 9240` (at most five primes) found no violation (`p4/sa.js`).
   * The case where every modulus is a prime power is believed to satisfy Theorem 1.9 (independence across primes plus Bonferroni), but it is not proved and is not stated in this repository.
-* **Problems 1 and 3** are not resolved.  For Problem 3, the cases `L ∣ 2^8 3^2 5^2` and `L ∣ 2^8 3^3 5` are excluded (`K8_not_dvd_2e8_3e2_5e2`, `K8_not_dvd_2e8_3e3_5e1`, in `Statement.lean`).  `L ∣ 2^7 3^3 5^2` is open.
+* **Problems 1 and 3** are not resolved.  §3 records the partial results proved here.
 * **Prior work.**  A web search for later work on arXiv:2605.18644 and on these two questions found nothing that settles them.  This was a web search only, not a citation-index check.
 
 ## How to build
@@ -66,4 +89,4 @@ Lean 4 with Mathlib at the versions pinned in `lean-toolchain` and `lake-manifes
     lake build LeanFormalizations.Combinatorics.CoveringSmooth235.AxiomCheckProblems
     lake build LeanFormalizations.Combinatorics.CoveringSmooth235.AxiomCheck
 
-The first builds both results and prints the axioms of every Problem 2 and Problem 4 declaration named above; the second does the same for the Problem 3 exclusions.  The modules they import are also part of the default `lake build`.  The Problem 2 certificate has 14 chunk files, which build in parallel in roughly 15–40 seconds each.
+The first builds both results and prints the axioms of every Problem 2 and Problem 4 declaration named above; the second does the same for the Problem 1 and Problem 3 results of §3.  The modules they import are also part of the default `lake build`.  The Problem 2 certificate has 14 chunk files, which build in parallel in roughly 15–40 seconds each.
